@@ -1,0 +1,4395 @@
+/**
+ * 管理画面CSS
+ *
+ * @package    Formii
+ * @subpackage Formii/admin/css
+ * @since      1.0.0
+ */
+
+/* ========================================
+ * T312: デザイントークン（Phase 15）
+ * ======================================== */
+
+.formii-admin {
+
+	/* --- Color: Canvas & Surface ------------------------------------ */
+	--formii-bg: #f6f9fc; /* canvas-soft (DESIGN.md colors.canvas-soft) */
+	--formii-surface: #fff;
+	--formii-surface-2: #f6f9fc; /* canvas-soft */
+	--formii-surface-card: #efe9de; /* 機能カード背景 (colors.surface-card) */
+	--formii-surface-dark: #0d253d; /* deep navy (DESIGN.md colors.ink) */
+	--formii-on-dark: #f6f9fc; /* canvas-soft on dark */
+	--formii-on-dark-soft: #a09d96; /* ダーク背景上セカンダリ */
+
+	/* --- Color: Border ---------------------------------------------- */
+
+	/* 装飾罫線（カード枠・テーブル行罫線）専用。入力枠には使わない。 */
+	--formii-border: #e3e8ee; /* hairline (DESIGN.md colors.hairline) */
+
+	/* 操作可能領域の境界（入力枠・チェックボックス枠）。対白 3.06:1 で
+	   WCAG 1.4.11（非テキストコントラスト 3:1）を満たす。 */
+	--formii-border-strong: #8a94a6;
+
+	/* --- Color: Text ------------------------------------------------ */
+	--formii-text: #0d253d; /* ink (DESIGN.md colors.ink) */
+	--formii-text-sub: #273951; /* ink-secondary */
+	--formii-muted: #6c6a64; /* ミュート（対白 5.41:1） */
+
+	/* --- Color: Accent (indigo primary) ----------------------------- */
+	--formii-accent: #533afd; /* primary (DESIGN.md colors.primary) */
+	--formii-accent-2: #2e2b8c; /* primary-press (DESIGN.md colors.primary-press) */
+	--formii-accent-soft: #ede9ff; /* primary subdued */
+
+	/* --- Color: Semantic -------------------------------------------- */
+
+	/* *-soft 上の文字色として 4.5:1 を満たす濃度。図形（バッジのドット・
+	   アイコン）は視認性より識別性が要るため *-dot の明るい色を使う。 */
+	--formii-success: #0f7a4d;
+	--formii-success-dot: #0f9d58;
+	--formii-success-soft: #e8f6ee;
+	--formii-warn: #9a5b00;
+	--formii-warn-dot: #c77700;
+	--formii-warn-soft: #fdf3e0;
+	--formii-danger: #b42318;
+	--formii-danger-soft: #fde8e8;
+
+	/* --- Color: Chip ------------------------------------------------ */
+	--formii-chip-neutral-bg: #ede9ff; /* インジゴニュートラル */
+	--formii-chip-neutral-fg: #273951;
+	--formii-chip-neutral-border: #e3e8ee;
+	--formii-chip-teal-bg: #e0f2fe;
+	--formii-chip-teal-fg: #0369a1;
+	--formii-chip-teal-border: #cfe8f9;
+
+	/* --- Typography ------------------------------------------------- */
+	--formii-font-sans: "Hiragino Sans", "BIZ UDPGothic", "Noto Sans JP", "Meiryo", system-ui, -apple-system, sans-serif;
+	/* stylelint-disable-next-line value-keyword-case -- フォント名は固有名詞のため元の表記を保つ。 */
+	--formii-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+	/* 基準 14px・比率 1.2 から導出したタイポグラフィスケール。
+	   既存 font-size の一括置換は影響が大きいため定義のみ先行する。 */
+	--formii-fs-caption: 12px;
+	--formii-fs-body: 14px;
+	--formii-fs-body-lg: 16px;
+	--formii-fs-h3: 20px;
+	--formii-fs-h2: 24px;
+	--formii-fs-h1: 28px;
+	--formii-lh-caption: 18px;
+	--formii-lh-body: 22px;
+	--formii-lh-body-lg: 26px;
+	--formii-lh-h3: 28px;
+	--formii-lh-h2: 32px;
+	--formii-lh-h1: 36px;
+	--formii-ls-heading: -0.015em;
+	--formii-fw-normal: 400;
+	--formii-fw-medium: 500;
+	--formii-fw-bold: 600;
+
+	/* --- Radius（DESIGN.md rounded.* 準拠） ------------------------- */
+	--formii-radius-xs: 4px;  /* rounded.xs — tags, table chrome */
+	--formii-radius-sm: 6px;  /* rounded.sm */
+	--formii-radius-md: 8px;  /* rounded.md — compact cards, alerts */
+	--formii-radius-lg: 12px;  /* rounded.lg — pricing/feature cards */
+	--formii-radius-xl: 16px;  /* rounded.xl — dashboard chrome */
+
+	/* セマンティックトークン（Stripi-Inspired DESIGN.md v2） */
+	--formii-radius-input: 6px;   /* rounded.sm — フォーム要素 */
+	--formii-radius-btn: 9999px; /* rounded.pill — 全ボタン */
+
+	/* --- Shadow ----------------------------------------------------- */
+
+	/* y:blur = 1:2、影色は深紺 rgb(13, 37, 61) の4段に統一する。 */
+	--formii-shadow-1: 0 1px 2px rgba(13, 37, 61, 0.06);
+	--formii-shadow-2: 0 4px 8px rgba(13, 37, 61, 0.08), 0 1px 2px rgba(13, 37, 61, 0.04);
+	--formii-shadow-3: 0 12px 24px rgba(13, 37, 61, 0.1), 0 2px 4px rgba(13, 37, 61, 0.06);
+	--formii-shadow-4: 0 24px 48px rgba(13, 37, 61, 0.16), 0 4px 8px rgba(13, 37, 61, 0.08);
+
+	/* 旧名は4段へのエイリアスとして残す（参照箇所が多いため）。 */
+	--formii-shadow-card: var(--formii-shadow-2);
+	--formii-shadow-frame: var(--formii-shadow-3);
+
+	/* --- Focus ring ------------------------------------------------- */
+
+	/* 内側の白リングで背景から分離し、外側は実色インジゴ（対白 6.19:1）。
+	   半透明リングは実効コントラストが 1.32:1 しか出ないため使わない。 */
+	--formii-focus-ring: 0 0 0 2px #fff, 0 0 0 4px #533afd;
+
+	/* --- Spacing ---------------------------------------------------- */
+	--formii-space-1: 4px;
+	--formii-space-2: 8px;
+	--formii-space-3: 12px;
+	--formii-space-4: 16px;
+	--formii-space-5: 20px;
+	--formii-space-6: 24px;
+	--formii-space-8: 32px;
+
+	/* --- Motion ----------------------------------------------------- */
+	--formii-dur-instant: 100ms;
+	--formii-dur-fast: 150ms;
+	--formii-dur-base: 200ms;
+	--formii-dur-slow: 250ms;
+	--formii-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+	--formii-ease-decelerate: cubic-bezier(0, 0, 0, 1); /* 入場 */
+	--formii-ease-accelerate: cubic-bezier(0.3, 0, 1, 1); /* 退場 */
+	--formii-ease-emphasis: cubic-bezier(0.2, 0, 0, 1.2);
+	--formii-stagger: 40ms;
+	--formii-shift-sm: 4px;
+	--formii-shift-md: 8px;
+	--formii-shift-lg: 16px;
+
+	font-family: var(--formii-font-sans);
+	color: var(--formii-text);
+
+	/* 日本語を文節単位で折り返し、行末に1〜2文字だけの行を残さない（未対応ブラウザは通常の折り返し） */
+	word-break: auto-phrase;
+	text-wrap: pretty;
+}
+
+/* Font Awesome のフォントを読み込めなかったときは、私用領域の文字が四角（豆腐）で
+   描かれないようアイコンを描かない（class-formii-admin.php のインライン JS が
+   html 要素に .formii-fa-unavailable を付ける）。
+   content:none だと高さが 0 になりボタン等の寸法が変わるため、私用領域外の
+   ノーブレークスペースに置き換えて、アイコン1個分の空白（幅 1.25em）を保つ。 */
+.formii-fa-unavailable :is(.fa, .fas, .far, .fab, .fa-solid, .fa-regular, .fa-brands, .fa-classic)::before {
+	content: "\00a0";
+}
+
+/* ========================================
+ * Buttons（FormiiButton）
+ * ======================================== */
+
+.formii-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 14px;
+	height: 36px; /* lh 18 + padding 8×2 + border 1×2 */
+	font-family: var(--formii-font-sans);
+	font-size: 12.5px;
+	font-weight: 500;
+	line-height: 1;
+	border-radius: var(--formii-radius-btn);
+	border: 1px solid transparent;
+	cursor: pointer;
+	transition:
+		background-color var(--formii-dur-fast) var(--formii-ease-standard),
+		color var(--formii-dur-fast) var(--formii-ease-standard),
+		border-color var(--formii-dur-fast) var(--formii-ease-standard);
+	text-decoration: none;
+	white-space: nowrap;
+	box-shadow: none;
+}
+
+.formii-btn:focus-visible {
+	outline: none;
+	box-shadow: var(--formii-focus-ring);
+}
+
+.formii-btn:disabled,
+.formii-btn[disabled] {
+	opacity: 0.55;
+	cursor: not-allowed;
+	pointer-events: none;
+}
+
+.formii-btn i {
+	font-size: 11px;
+	flex-shrink: 0;
+
+	/* FA solid のグリフは字面が上寄りのため、視覚中心を 0.5px 下げて
+	   隣接するラベルのベースラインと揃える。 */
+	transform: translateY(0.5px);
+}
+
+.formii-btn--primary {
+	background: var(--formii-accent);
+	color: #fff;
+	border-color: var(--formii-accent);
+}
+
+.formii-btn--primary:hover {
+	background: var(--formii-accent-2);
+	border-color: var(--formii-accent-2);
+	color: #fff;
+}
+
+.formii-btn--secondary {
+	background: var(--formii-surface);
+	color: var(--formii-text);
+	border-color: var(--formii-border-strong);
+}
+
+.formii-btn--secondary:hover {
+	background: var(--formii-surface-2);
+	color: var(--formii-text);
+}
+
+.formii-btn--ghost {
+	background: transparent;
+	color: var(--formii-text-sub);
+	border-color: transparent;
+}
+
+.formii-btn--ghost:hover {
+	background: var(--formii-surface-2);
+	color: var(--formii-text);
+}
+
+.formii-btn--danger {
+	background: var(--formii-danger);
+	color: #fff;
+	border-color: var(--formii-danger);
+}
+
+.formii-btn--danger:hover {
+	background: #9b1a11;
+	border-color: #9b1a11;
+	color: #fff;
+}
+
+.formii-btn--ghost-danger {
+	background: transparent;
+	color: var(--formii-danger);
+	border-color: transparent;
+	font-weight: 400;
+}
+
+.formii-btn--ghost-danger:hover {
+	background: #fef2f2;
+	color: var(--formii-danger);
+}
+
+/* ========================================
+ * Inputs（FormiiInput / FormiiTextarea / FormiiSelect）
+ * ======================================== */
+
+.formii-input,
+.formii-textarea,
+.formii-select {
+	display: block;
+	width: 100%;
+
+	/* 高さ 40px = line-height 22 + padding 8×2 + border 1×2。 */
+	padding: 8px 12px;
+	font-family: var(--formii-font-sans);
+	font-size: 13px;
+	line-height: 22px;
+	color: var(--formii-text);
+	background: var(--formii-surface);
+
+	/* 操作可能領域の境界は装飾罫線ではなく border-strong を使う。 */
+	border: 1px solid var(--formii-border-strong);
+	border-radius: var(--formii-radius-input);
+	transition:
+		background var(--formii-dur-fast) var(--formii-ease-standard),
+		border-color var(--formii-dur-fast) var(--formii-ease-standard),
+		box-shadow var(--formii-dur-fast) var(--formii-ease-standard);
+	box-sizing: border-box;
+}
+
+.formii-input:focus,
+.formii-textarea:focus,
+.formii-select:focus {
+	outline: none;
+
+	/*
+	 * ここは background ショートハンドにしてはいけない。
+	 * .formii-select は矢印を background-image で描いているが、
+	 * :focus の方が詳細度が高いためショートハンドだと background-image が
+	 * none に戻され、フォーカスした瞬間に矢印が消える。
+	 */
+	background-color: var(--formii-surface);
+	border-color: var(--formii-accent);
+	box-shadow: var(--formii-focus-ring);
+}
+
+/* WP 管理画面 forms.css は input[type="text"]/[date] 等に border:#949494・radius:2px を
+   詳細度 (0,1,1) で当てるため、.formii-input(0,1,0) では負けてテキスト/日付入力に
+   フォーム要素トークンが効かない。.formii-admin 配下に限定して詳細度を (0,2,x) に上げ、
+   サービスサイト(LP)と同じ hair 枠・6px を確実に適用する。 */
+.formii-admin .formii-input,
+.formii-admin .formii-textarea,
+.formii-admin .formii-select,
+.formii-admin .formii-form-builder__name-input {
+	border: 1px solid var(--formii-border-strong);
+	border-radius: var(--formii-radius-input);
+	background: var(--formii-surface);
+}
+
+.formii-admin .formii-input:focus,
+.formii-admin .formii-textarea:focus,
+.formii-admin .formii-select:focus,
+.formii-admin .formii-form-builder__name-input:focus {
+
+	/* WP 管理画面 forms.css / ブラウザ既定の type 別フォーカス（例:
+     input[type="date"]:focus, 詳細度 0,2,1）を確実に上書きし、黒っぽい
+     アウトラインを消す。フォーカス視認性はインジゴの box-shadow リングで担保。 */
+	outline: none;
+	border-color: var(--formii-accent);
+	box-shadow: var(--formii-focus-ring);
+}
+
+/* WP 管理画面 forms.css の .wp-core-ui select:hover { border-color:#1e1e1e }
+   （ほぼ黒、詳細度 0,2,1）が、プラグインの select のホバー時に黒枠として
+   現れる。検索などの text input は WP の select:hover 対象外のため黒くならず、
+   select だけ枠が黒くなり不統一だった。詳細度 (0,3,0) で上書きし、ホバーは
+   控えめな hair-strong 枠にして黒枠を解消・input と体裁を揃える。 */
+.formii-admin .formii-select:hover,
+.formii-admin .formii-form-select:hover {
+	border-color: var(--formii-border-strong);
+}
+
+/* フォームビルダーの管理UI入力（設定タブ・フィールド設定パネル）は
+   .formii-form-input/.textarea/.select を使う。input[type=text] のため
+   WP forms.css(0,1,1) に負けるので .formii-admin スコープ(0,2,0)で
+   操作可能領域の枠トーン（hair-strong・6px）を確実に当てる。 */
+.formii-admin .formii-form-input,
+.formii-admin .formii-form-textarea,
+.formii-admin .formii-form-select {
+	border: 1px solid var(--formii-border-strong);
+	border-radius: var(--formii-radius-input);
+}
+
+.formii-admin .formii-form-input:focus,
+.formii-admin .formii-form-textarea:focus,
+.formii-admin .formii-form-select:focus {
+	outline: none;
+	border-color: var(--formii-accent);
+	box-shadow: var(--formii-focus-ring);
+}
+
+/* フォームプレビューは公開フォームのミラーのため枠線 hair-input を維持
+   （詳細度 0,3,0 で上の管理UI用ルールに勝つ）。 */
+.formii-admin .formii-form-preview .formii-form-input,
+.formii-admin .formii-form-preview .formii-form-textarea,
+.formii-admin .formii-form-preview .formii-form-select {
+	border-color: var(--formii-border-strong);
+}
+
+.formii-textarea {
+	min-height: 100px;
+	resize: vertical;
+	line-height: 1.6;
+}
+
+.formii-select {
+	appearance: none;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%234b5563' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 11px center;
+	padding-right: 32px;
+	cursor: pointer;
+}
+
+/* WP 管理画面 forms.css は select:disabled に独自の矢印 background-image を、
+   汎用 select:disabled に background ショートハンド（background-repeat を初期値
+   repeat に戻す）を当てるため、処理中（disabled）に矢印 SVG が敷き詰められる。
+   .formii-admin スコープ（通常 0,2,0 / disabled 0,3,0）で WP を上書きし、
+   単一の矢印を no-repeat・固定サイズで常に表示する（disabled も同一意匠）。 */
+.formii-admin .formii-select,
+.formii-admin .formii-select:disabled {
+	appearance: none;
+	-webkit-appearance: none;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%234b5563' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 11px center;
+	background-size: 12px 8px;
+	padding-right: 32px;
+}
+
+/* ========================================
+ * Toggle（FormiiToggle）
+ * ======================================== */
+
+.formii-toggle {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	cursor: pointer;
+}
+
+.formii-toggle__track {
+	position: relative;
+	width: 36px;
+	height: 20px;
+	background: var(--formii-border-strong);
+	border-radius: 999px;
+	transition: background 0.2s ease;
+	flex-shrink: 0;
+}
+
+.formii-toggle__track::after {
+	content: "";
+	position: absolute;
+	top: 2px;
+	left: 2px;
+	width: 16px;
+	height: 16px;
+	background: #fff;
+	border-radius: 50%;
+	transition: transform 0.2s ease;
+}
+
+.formii-toggle__input {
+	position: absolute;
+	opacity: 0;
+	width: 0;
+	height: 0;
+}
+
+.formii-toggle__input:checked + .formii-toggle__track {
+	background: var(--formii-accent);
+}
+
+.formii-toggle__input:checked + .formii-toggle__track::after {
+	transform: translateX(16px);
+}
+
+.formii-toggle__input:focus-visible + .formii-toggle__track {
+	box-shadow: var(--formii-focus-ring);
+}
+
+.formii-toggle__label {
+	font-size: 13px;
+	color: var(--formii-text-sub);
+}
+
+/* ========================================
+ * RangeSlider（FormiiRangeSlider）
+ * ======================================== */
+
+.formii-range-slider {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.formii-range-slider__track {
+	flex: 1;
+	height: 6px;
+	background: var(--formii-border);
+	border-radius: 999px;
+	appearance: none;
+	cursor: pointer;
+	outline: none;
+}
+
+.formii-range-slider__track::-webkit-slider-thumb {
+	appearance: none;
+	width: 14px;
+	height: 14px;
+	background: #fff;
+	border: 2px solid var(--formii-accent);
+	border-radius: 50%;
+	cursor: pointer;
+	transition: border-color 0.15s ease;
+}
+
+.formii-range-slider__track:focus-visible {
+	box-shadow: var(--formii-focus-ring);
+}
+
+.formii-range-slider__value {
+	font-family: var(--formii-font-mono);
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--formii-accent);
+	min-width: 28px;
+	text-align: right;
+}
+
+/* ========================================
+ * Badge（FormiiBadge）
+ * ======================================== */
+
+.formii-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	padding: 3px 8px;
+	border-radius: 999px;
+	font-family: var(--formii-font-sans);
+	font-size: 11.5px;
+	font-weight: 600;
+
+	/* 高さ 24px = line-height 18 + padding 3×2。 */
+	line-height: var(--formii-lh-caption);
+
+	/* 表の列が狭くても「未読」などが1文字ずつ折り返さないようにする。 */
+	white-space: nowrap;
+
+	/* ステータス変更（楽観的更新・失敗時ロールバック）の色遷移を短く滑らかにする。 */
+	transition: background 100ms linear, color 100ms linear;
+}
+
+.formii-badge::before {
+	content: "";
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	flex-shrink: 0;
+
+	/* 大文字・かなの視覚中心に対しドットがやや下がって見えるため補正する。 */
+	transform: translateY(-0.5px);
+}
+
+.formii-badge--unread {
+	background: var(--formii-accent-soft);
+	color: var(--formii-accent);
+}
+
+.formii-badge--unread::before {
+	background: var(--formii-accent);
+}
+
+/* 既読: 完了（緑）と紛らわしくないようティール/シアン系にする。 */
+.formii-badge--read {
+	background: #ecfeff;
+	color: #0e7490;
+}
+
+.formii-badge--read::before {
+	background: #06b6d4;
+}
+
+.formii-badge--deleted {
+	display: inline-block;
+	margin-left: 5px;
+	padding: 2px 6px;
+	border-radius: 3px;
+	background: var(--formii-surface-2, #fafbfc);
+	border: 1px solid var(--formii-border);
+	color: var(--formii-muted, #4b5563);
+	font-size: 11px;
+	font-weight: 500;
+	vertical-align: middle;
+	white-space: nowrap;
+}
+
+/* ========================================
+ * Section Card（FormiiSection）
+ * ======================================== */
+
+.formii-section {
+	background: var(--formii-surface);
+	border: 1px solid var(--formii-border);
+	border-radius: var(--formii-radius-xl);
+	box-shadow: var(--formii-shadow-card);
+	margin-bottom: var(--formii-space-6);
+}
+
+.formii-section__header {
+	display: flex;
+	align-items: center;
+	gap: var(--formii-space-3);
+	padding: var(--formii-space-5) var(--formii-space-6);
+	border-bottom: 1px solid var(--formii-border);
+}
+
+.formii-section__icon-chip {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 34px;
+	height: 34px;
+	border-radius: var(--formii-radius-lg);
+	background: var(--formii-accent-soft);
+	border: 1px solid var(--formii-accent-soft);
+	color: var(--formii-accent);
+	font-size: 14px;
+	flex-shrink: 0;
+}
+
+.formii-section__icon-chip--neutral {
+	background: var(--formii-chip-neutral-bg);
+	border-color: var(--formii-chip-neutral-border);
+	color: var(--formii-chip-neutral-fg);
+}
+
+.formii-section__icon-chip--teal {
+	background: var(--formii-chip-teal-bg);
+	border-color: var(--formii-chip-teal-border);
+	color: var(--formii-chip-teal-fg);
+}
+
+.formii-section__title-group {
+	flex: 1;
+	min-width: 0;
+}
+
+.formii-section__title {
+	margin: 0;
+	font-family: var(--formii-font-sans);
+	font-size: 18px;
+	font-weight: 600;
+	color: var(--formii-text);
+	letter-spacing: -0.01em;
+}
+
+.formii-section__caption {
+	margin: 2px 0 0;
+	font-size: 12px;
+	color: var(--formii-muted);
+}
+
+.formii-section__status {
+	font-family: var(--formii-font-mono);
+	font-size: 10.5px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: var(--formii-muted);
+}
+
+.formii-section__body {
+	padding: 0;
+}
+
+/* ========================================
+ * Field Row（FormiiRow）
+ * ======================================== */
+
+.formii-row {
+	display: grid;
+	grid-template-columns: minmax(220px, 300px) 1fr;
+	gap: var(--formii-space-4);
+	align-items: start;
+	padding: var(--formii-space-5) var(--formii-space-6);
+}
+
+.formii-row + .formii-row {
+	border-top: 1px dashed var(--formii-border);
+}
+
+.formii-row--wide-label {
+	grid-template-columns: minmax(260px, 360px) 1fr;
+}
+
+/* スタック行: ラベルの下にコントロールを全幅で配置する。
+   幅の広いカード型（アップグレード案内など）を狭いコントロール列に
+   押し込むと折り返しで崩れるため、1 カラムに切り替えて全幅で見せる。 */
+.formii-row--stacked {
+	grid-template-columns: 1fr;
+}
+
+.formii-row__label-group {
+	padding-top: 2px;
+}
+
+.formii-row__label {
+	display: block;
+	font-size: 12.5px;
+	font-weight: 600;
+	color: var(--formii-text);
+	margin-bottom: 3px;
+}
+
+.formii-row__help {
+	font-size: 11.5px;
+	color: var(--formii-muted);
+	line-height: 1.5;
+}
+
+.formii-row__control {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+/* ========================================
+ * Page Hero（FormiiPageHero）
+ * ======================================== */
+
+.formii-page-hero {
+	margin-bottom: var(--formii-space-8);
+}
+
+.formii-breadcrumbs {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin-bottom: var(--formii-space-3);
+	font-size: 11px;
+	font-weight: 500;
+	letter-spacing: 0.04em;
+	color: var(--formii-muted);
+}
+
+.formii-breadcrumbs i {
+	font-size: 9px;
+}
+
+.formii-breadcrumbs__item--current {
+	color: var(--formii-text-sub);
+}
+
+.formii-page-hero__head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: var(--formii-space-4);
+}
+
+.formii-page-hero__title {
+	margin: 0;
+	font-family: var(--formii-font-sans);
+	font-size: 28px;
+	font-weight: 500;
+	color: var(--formii-text);
+	letter-spacing: -0.015em;
+	line-height: 1.2;
+}
+
+.formii-page-hero__description {
+	margin: var(--formii-space-2) 0 0;
+	font-size: 13px;
+	color: var(--formii-text-sub);
+	line-height: 1.6;
+}
+
+.formii-page-hero__actions {
+	display: flex;
+	align-items: center;
+	gap: var(--formii-space-2);
+	flex-shrink: 0;
+}
+
+/* ========================================
+ * Section Nav（FormiiSectionNav）
+ * ======================================== */
+
+.formii-two-col-layout {
+	display: grid;
+	grid-template-columns: 220px 1fr;
+	gap: var(--formii-space-6);
+	align-items: start;
+	max-width: 960px;
+}
+
+.formii-section-nav {
+	position: sticky;
+	top: 32px;
+}
+
+.formii-section-nav__list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.formii-section-nav__item {
+	display: flex;
+	align-items: center;
+	gap: var(--formii-space-2);
+	padding: var(--formii-space-2) var(--formii-space-3);
+	border-radius: var(--formii-radius-sm);
+	font-size: 13px;
+	color: var(--formii-text-sub);
+	cursor: pointer;
+	text-decoration: none;
+	transition: background 0.15s ease, color 0.15s ease;
+	border: none;
+	background: none;
+	width: 100%;
+	text-align: left;
+}
+
+.formii-section-nav__item:hover {
+	background: var(--formii-surface-2);
+	color: var(--formii-text);
+}
+
+.formii-section-nav__item--active {
+	background: var(--formii-accent-soft);
+	color: var(--formii-accent);
+	font-weight: 600;
+}
+
+.formii-section-nav__item i {
+	font-size: 12px;
+	width: 14px;
+	text-align: center;
+	flex-shrink: 0;
+}
+
+.formii-section-nav__num {
+	font-family: var(--formii-font-mono);
+	font-size: 10px;
+	color: var(--formii-muted);
+	margin-left: auto;
+}
+
+/* ========================================
+ * Save Bar（FormiiSaveBar）
+ * ======================================== */
+
+.formii-save-bar {
+	position: sticky;
+	bottom: 0;
+	z-index: 100;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: var(--formii-space-3) var(--formii-space-6);
+	background: rgba(255, 255, 255, 0.82);
+	backdrop-filter: blur(12px);
+	border-top: 1px solid var(--formii-border);
+	margin-top: var(--formii-space-8);
+}
+
+@supports not (backdrop-filter: blur(12px)) {
+
+	.formii-save-bar {
+		background: rgba(255, 255, 255, 0.96);
+	}
+}
+
+.formii-save-bar__indicator {
+	display: flex;
+	align-items: center;
+	gap: var(--formii-space-2);
+	font-size: 13px;
+
+	/* テキストは深い赤で注意を喚起する。 */
+	color: var(--formii-danger);
+}
+
+/* 円（アイコン）もパレットの危険色（--formii-danger）で統一する。 */
+.formii-save-bar__indicator > i,
+.formii-save-bar__indicator .fa-circle-exclamation {
+	color: var(--formii-danger, #b42318);
+}
+
+/*
+ * 保存完了の表示。成功のお知らせ（.formii-notice--success）と同じ配色の
+ * アラート風にする。枠線は inset の影で描き、未保存時と高さを変えない。
+ */
+.formii-save-bar--saved {
+	background: var(--formii-success-soft, #e8f6ee);
+	backdrop-filter: none;
+	border-top-color: transparent;
+	border-radius: var(--formii-radius-md);
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--formii-success, #0f7a4d) 30%, transparent);
+}
+
+@supports not (color: color-mix(in srgb, red 30%, transparent)) {
+
+	.formii-save-bar--saved {
+		box-shadow: inset 0 0 0 1px rgba(15, 122, 77, 0.3);
+	}
+}
+
+/* 未保存時のボタン（高さ 36px）が無くても同じ高さを保つ。 */
+.formii-save-bar--saved .formii-save-bar__indicator {
+	min-height: 36px;
+}
+
+.formii-save-bar--saved .formii-save-bar__indicator,
+.formii-save-bar--saved .formii-save-bar__indicator > i {
+	color: var(--formii-success, #0f7a4d);
+}
+
+.formii-save-bar__dot {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: var(--formii-danger, #b42318);
+	flex-shrink: 0;
+}
+
+.formii-save-bar__actions {
+	display: flex;
+	align-items: center;
+	gap: var(--formii-space-2);
+}
+
+/* ========================================
+ * Empty State（FormiiEmptyState）
+ * ======================================== */
+
+.formii-empty-state {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 60px 20px;
+	text-align: center;
+}
+
+.formii-empty-state__icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 72px;
+	height: 72px;
+	border-radius: 50%;
+	background: var(--formii-chip-neutral-bg);
+	border: 1px solid var(--formii-chip-neutral-border);
+	color: var(--formii-chip-neutral-fg);
+	font-size: 28px;
+	margin-bottom: var(--formii-space-5);
+}
+
+.formii-empty-state__title {
+	margin: 0 0 var(--formii-space-2);
+	font-family: var(--formii-font-sans);
+	font-size: 18px;
+	font-weight: 600;
+	color: var(--formii-text);
+}
+
+.formii-empty-state__description {
+	margin: 0 0 var(--formii-space-5);
+	font-size: 13px;
+	color: var(--formii-text-sub);
+	max-width: 360px;
+	line-height: 1.6;
+}
+
+/* ========================================
+ * Dialog（FormiiDialog / ConfirmDialog 共通）
+ *
+ * M-6: 開閉は opacity + transform（translateY / scale）のみで表現する。
+ * 背後のページはぼかさない・縮小しない。@keyframes は使わず transition のみ。
+ * ======================================== */
+
+.formii-dialog-overlay {
+	position: fixed;
+	inset: 0;
+	background: rgba(15, 17, 21, 0.45);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 100000;
+	padding: var(--formii-space-4);
+	opacity: 0;
+	transition: opacity var(--formii-dur-fast) linear;
+}
+
+.formii-dialog-overlay.is-open {
+	opacity: 1;
+}
+
+.formii-dialog {
+	background: var(--formii-surface);
+	border-radius: var(--formii-radius-lg);
+	box-shadow: var(--formii-shadow-4);
+	max-width: 500px;
+	width: 100%;
+	opacity: 0;
+	transform: translateY(8px) scale(0.98);
+	transition:
+		opacity var(--formii-dur-fast) var(--formii-ease-decelerate),
+		transform var(--formii-dur-fast) var(--formii-ease-decelerate);
+}
+
+.formii-dialog.is-open {
+	opacity: 1;
+	transform: translateY(0) scale(1);
+}
+
+/* 閉じるときだけ加速イージングへ切り替え、開くときと質感を変える. */
+.formii-dialog.is-closing {
+	transition:
+		opacity var(--formii-dur-fast) var(--formii-ease-accelerate),
+		transform var(--formii-dur-fast) var(--formii-ease-accelerate);
+}
+
+.formii-dialog--large {
+	max-width: 800px;
+}
+
+.formii-dialog__header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: var(--formii-space-5) var(--formii-space-6);
+	border-bottom: 1px solid var(--formii-border);
+}
+
+.formii-dialog__header h2 {
+	margin: 0;
+	font-family: var(--formii-font-sans);
+	font-size: 18px;
+	font-weight: 600;
+	color: var(--formii-text);
+}
+
+.formii-dialog__close {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	background: none;
+	border: none;
+	border-radius: var(--formii-radius-sm);
+	color: var(--formii-muted);
+	font-size: 18px;
+	cursor: pointer;
+	transition:
+		background var(--formii-dur-fast) var(--formii-ease-standard),
+		color var(--formii-dur-fast) var(--formii-ease-standard);
+	padding: 0;
+}
+
+.formii-dialog__close:hover {
+	background: var(--formii-surface-2);
+	color: var(--formii-text);
+}
+
+.formii-dialog__body {
+	padding: var(--formii-space-6);
+}
+
+.formii-dialog__body p {
+	margin: 0;
+	line-height: 1.6;
+	color: var(--formii-text-sub);
+}
+
+.formii-dialog__footer {
+	display: flex;
+	justify-content: flex-end;
+	gap: var(--formii-space-2);
+	padding: var(--formii-space-4) var(--formii-space-6);
+	border-top: 1px solid var(--formii-border);
+	background: var(--formii-surface-2);
+	border-radius: 0 0 var(--formii-radius-lg) var(--formii-radius-lg);
+}
+
+.formii-dialog__footer .button {
+	margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.formii-dialog-overlay,
+	.formii-dialog,
+	.formii-dialog.is-open,
+	.formii-dialog.is-closing {
+		transition: opacity var(--formii-dur-fast) linear;
+		transform: none;
+	}
+}
+
+/* ========================================
+ * Status select（既存クラス互換・新トークン適用）
+ * ======================================== */
+
+/* ========================================
+ * Responsive
+ * ======================================== */
+
+@media screen and (max-width: 1023px) {
+
+	/* 1fr だと子要素の最小幅（約404px）まで列が広がり横スクロールが出るため、0 まで縮められるようにする。 */
+	.formii-two-col-layout {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.formii-section-nav {
+		position: static;
+	}
+
+	.formii-section-nav__list {
+		flex-direction: row;
+		flex-wrap: wrap;
+		gap: 4px;
+	}
+
+	.formii-section-nav__item {
+		width: auto;
+	}
+
+	.formii-section-nav__num {
+		display: none;
+	}
+}
+
+@media screen and (max-width: 767px) {
+
+	.formii-row {
+		grid-template-columns: 1fr;
+	}
+
+	.formii-page-hero__head {
+		flex-direction: column;
+	}
+
+	.formii-page-hero__title {
+		font-size: 22px;
+	}
+
+	.formii-save-bar {
+		flex-direction: column;
+		gap: var(--formii-space-3);
+		align-items: stretch;
+	}
+
+	.formii-save-bar__actions {
+		justify-content: flex-end;
+	}
+
+	/* 未保存時は文言の下にボタン行が並ぶため、その分（行間＋ボタン 36px）も確保する。 */
+	.formii-save-bar--saved .formii-save-bar__indicator {
+		min-height: calc(1lh + var(--formii-space-3) + 36px);
+	}
+}
+
+/* ========================================
+ * プラグイン管理画面の基本スタイル（既存）
+ * ======================================== */
+
+.wrap#formii-inquiry-list-root,
+.wrap#formii-form-builder-root,
+.wrap#formii-settings-root {
+	max-width: 1200px;
+	margin: 20px auto;
+}
+
+/* 危険なアクション用のボタン */
+.button-danger {
+	background: #dc3232;
+	border-color: #dc3232;
+	color: #fff;
+}
+
+.button-danger:hover {
+	background: #c62d2d;
+	border-color: #c62d2d;
+	color: #fff;
+}
+
+/* 問い合わせ詳細のスタイル */
+.formii-inquiry-detail {
+	max-height: 600px;
+	overflow-y: auto;
+}
+
+.formii-inquiry-detail__section {
+	margin-bottom: 30px;
+}
+
+.formii-inquiry-detail__section:last-child {
+	margin-bottom: 0;
+}
+
+.formii-inquiry-detail__section-title {
+	margin: 0 0 15px;
+	padding-bottom: 10px;
+	border-bottom: 2px solid #e5e5e5;
+	font-size: 16px;
+	font-weight: 600;
+	color: #23282d;
+}
+
+.formii-inquiry-detail__table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.formii-inquiry-detail__table th,
+.formii-inquiry-detail__table td {
+	padding: 12px;
+	text-align: left;
+	border-bottom: 1px solid #e5e5e5;
+}
+
+.formii-inquiry-detail__table th {
+	width: 200px;
+	font-weight: 600;
+	color: #555;
+	background-color: #f9f9f9;
+}
+
+.formii-inquiry-detail__table td {
+	color: #333;
+}
+
+.formii-inquiry-detail__table tr:last-child th,
+.formii-inquiry-detail__table tr:last-child td {
+	border-bottom: none;
+}
+
+.formii-inquiry-detail__user-agent {
+	word-break: break-all;
+	font-size: 13px;
+	color: #666;
+}
+
+/* ステータスバッジ */
+.formii-status-badge {
+	display: inline-block;
+	padding: 4px 10px;
+	border-radius: 3px;
+	font-size: 12px;
+	font-weight: 600;
+	text-transform: uppercase;
+}
+
+.formii-status-badge--unread {
+	background-color: #e3f2fd;
+	color: #1976d2;
+}
+
+.formii-status-badge--read {
+	background-color: #f1f8e9;
+	color: #558b2f;
+}
+
+.formii-status-badge--replied {
+	background-color: #f3e5f5;
+	color: #7b1fa2;
+}
+
+/* フォームステータストグルボタン */
+.formii-status-toggle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 60px;
+	padding: 6px 12px;
+	border: none;
+	border-radius: 20px;
+	font-size: 12px;
+	font-weight: 600;
+	cursor: pointer;
+
+	/* all は幅・高さ・余白まで巻き込むため、実際に変化する色だけを指定する。 */
+	transition:
+		background-color var(--formii-dur-base) var(--formii-ease-standard),
+		color var(--formii-dur-base) var(--formii-ease-standard);
+}
+
+.formii-status-toggle:focus {
+	outline: 2px solid #0073aa;
+	outline-offset: 2px;
+}
+
+.formii-status-toggle:disabled {
+	cursor: not-allowed;
+	opacity: 0.7;
+}
+
+.formii-status-toggle--published {
+	background-color: #d4edda;
+	color: #155724;
+}
+
+.formii-status-toggle--published:hover:not(:disabled) {
+	background-color: #c3e6cb;
+}
+
+.formii-status-toggle--draft {
+	background-color: #f8d7da;
+	color: #721c24;
+}
+
+.formii-status-toggle--draft:hover:not(:disabled) {
+	background-color: #f5c6cb;
+}
+
+/* ページネーションスタイル */
+.formii-pagination {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 15px;
+	margin-top: 16px;
+	padding: 4px 0;
+}
+
+.formii-pagination__info {
+	font-size: 14px;
+	color: #666;
+}
+
+.formii-pagination__info strong {
+	color: #333;
+	margin: 0 2px;
+}
+
+.formii-pagination__controls {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+}
+
+.formii-pagination__button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 32px;
+	height: 32px;
+	padding: 0 8px;
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	background: #fff;
+	color: #333;
+	font-size: 14px;
+	cursor: pointer;
+
+	/* all は幅・高さ・余白まで巻き込むため、実際に変化する色だけを指定する。 */
+	transition:
+		border-color var(--formii-dur-base) var(--formii-ease-standard),
+		color var(--formii-dur-base) var(--formii-ease-standard),
+		background-color var(--formii-dur-base) var(--formii-ease-standard);
+}
+
+.formii-pagination__button:hover:not(:disabled) {
+	border-color: #0073aa;
+	color: #0073aa;
+}
+
+.formii-pagination__button:disabled {
+	background: #f5f5f5;
+	color: #999;
+	cursor: not-allowed;
+}
+
+.formii-pagination__button--current {
+	background: #0073aa;
+	border-color: #0073aa;
+	color: #fff;
+}
+
+.formii-pagination__button--current:hover:not(:disabled) {
+	background: #0073aa;
+	border-color: #0073aa;
+	color: #fff;
+}
+
+.formii-pagination__pages {
+	display: flex;
+	align-items: center;
+	gap: 3px;
+}
+
+.formii-pagination__ellipsis {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	color: #999;
+}
+
+/* レスポンシブ対応 */
+@media screen and (max-width: 600px) {
+
+	.formii-pagination {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.formii-pagination__info {
+		text-align: center;
+	}
+
+	.formii-pagination__controls {
+		justify-content: center;
+	}
+}
+
+/* ========================================
+ * ローディングスピナー
+ * ======================================== */
+
+.formii-loading {
+	display: inline-flex;
+	flex-direction: row;
+	align-items: center;
+	gap: 8px;
+	padding: 16px 0;
+	color: var(--formii-muted, #6c6a64);
+	font-size: 13px;
+}
+
+.formii-spinner {
+	font-size: 18px;
+	color: var(--formii-accent, #533afd);
+	flex-shrink: 0;
+	line-height: 1;
+}
+
+/* データなし表示（旧 .formii-no-data の破線ボックス）は
+   .formii-empty-state に一本化した。参照は 0 件のため定義ごと削除する。 */
+
+/* ========================================
+ * フィルターパネル
+ * ======================================== */
+
+.formii-filter-panel {
+	margin-bottom: 16px;
+	padding: 14px 16px;
+	background: #fff;
+	border: 1px solid #e0e0e0;
+	border-radius: 6px;
+}
+
+.formii-filter-row {
+	display: flex;
+	gap: 12px;
+	flex-wrap: wrap;
+	align-items: flex-end;
+}
+
+.formii-filter-field {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.formii-filter-field label {
+	font-size: 11px;
+	font-weight: 700;
+	color: #666;
+	text-transform: uppercase;
+	letter-spacing: 0.4px;
+}
+
+.formii-filter-field input,
+.formii-filter-field select {
+	font-size: 13px;
+	border: 1px solid var(--formii-border);
+	border-radius: var(--formii-radius-input, 6px);
+	background: var(--formii-surface);
+	color: var(--formii-text);
+}
+
+/* フォーカス時は LP と同じインジゴ枠＋フォーカスリング */
+.formii-filter-field input:focus,
+.formii-filter-field select:focus {
+	border-color: var(--formii-accent);
+	box-shadow: var(--formii-focus-ring);
+	outline: none;
+}
+
+.formii-filter-field--search input {
+	width: 190px;
+}
+
+.formii-filter-actions {
+	display: flex;
+	gap: 6px;
+	align-items: flex-end;
+	padding-bottom: 1px;
+}
+
+.formii-filter-error {
+	margin-top: 8px;
+	padding: 7px 12px;
+	background-color: #fff0f0;
+	border: 1px solid #f5c2c7;
+	border-radius: 4px;
+	color: #c62828;
+	font-size: 13px;
+}
+
+/* ========================================
+ * 問い合わせ一覧ページヘッダー
+ * ======================================== */
+
+.formii-inquiry-list__header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 16px;
+	padding-bottom: 12px;
+	border-bottom: 1px solid #e8e8e8;
+}
+
+.formii-inquiry-list__header h2 {
+	margin: 0;
+	font-size: 20px;
+	font-weight: 600;
+	color: #1d2327;
+}
+
+/* ========================================
+ * 設定ページ セクションタイトル
+ * ======================================== */
+
+.formii-section-title {
+	padding: 0 !important;
+	background: transparent !important;
+}
+
+.formii-section-title h2 {
+	margin: 28px 0 4px;
+	padding: 8px 12px;
+	font-size: 13px;
+	font-weight: 700;
+	color: #1d2327;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+	background: linear-gradient(135deg, #f0f6fc 0%, #e8f0fe 100%);
+	border-left: 3px solid #2271b1;
+	border-radius: 0 4px 4px 0;
+}
+
+/* ========================================
+ * Phase 15.4 — フィルターバー (T328)
+ * ======================================== */
+
+.formii-filter-bar {
+	margin-bottom: 16px;
+	padding: 18px 20px;
+	background: var(--formii-surface, #fff);
+	border: 1px solid var(--formii-border);
+	border-radius: var(--formii-radius-lg, 12px);
+	box-shadow: var(--formii-shadow-card, 0 1px 0 rgba(15, 17, 21, 0.02), 0 14px 30px -22px rgba(15, 17, 21, 0.14));
+}
+
+.formii-filter-bar__fields {
+	display: flex;
+	gap: 10px;
+	flex-wrap: wrap;
+	align-items: flex-end;
+}
+
+.formii-filter-bar__field {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.formii-filter-bar__label {
+	font-size: 11px;
+	font-weight: 600;
+	color: var(--formii-text-sub, #555863);
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+}
+
+/* フィルターバーの入力/セレクトのフォーカスを、検索 input（.formii-input）と
+   同じインジゴ枠＋フォーカスリングに統一する。ネイティブ <select> はブラウザ/WP
+   既定のフォーカスアウトライン（黒っぽい枠）が出ることがあるため、:focus /
+   :focus-visible とも outline を明示的に消し、border・box-shadow も揃える
+   （高詳細度で確実に上書き）。 */
+.formii-filter-bar__field .formii-select:focus,
+.formii-filter-bar__field .formii-select:focus-visible,
+.formii-filter-bar__field .formii-input:focus,
+.formii-filter-bar__field .formii-input:focus-visible {
+	outline: none;
+	border-color: var(--formii-accent, #533afd);
+	box-shadow: var(--formii-focus-ring, 0 0 0 3px rgba(83, 58, 253, 0.15));
+}
+
+.formii-filter-bar__actions {
+	display: flex;
+	gap: 6px;
+	align-items: flex-end;
+	padding-bottom: 1px;
+}
+
+.formii-filter-bar__error {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 8px 0 0;
+	padding: 7px 12px;
+	background: var(--formii-danger-soft, #fde8e8);
+	border: 1px solid rgba(180, 35, 24, 0.18);
+	border-radius: var(--formii-radius-xs, 6px);
+	color: var(--formii-danger, #b42318);
+	font-size: 13px;
+}
+
+/* FormiiInput エラー状態 */
+.formii-input--error {
+	border-color: var(--formii-danger, #b42318) !important;
+}
+
+/* 日付逆転などの入力エラーは class だけでなく aria-invalid でも赤枠にする
+   （スクリーンリーダー・テストの両方から検出できるようにする）。 */
+.formii-admin [aria-invalid="true"] {
+	border-color: var(--formii-danger, #b42318);
+}
+
+/* ========================================
+ * 件数表示バー（フィルタバーとテーブルの間）
+ * ======================================== */
+
+.formii-count-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 10px;
+	color: var(--formii-text-sub, #555863);
+	font-size: 13px;
+}
+
+.formii-count-bar__chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.formii-count-bar__chip {
+	display: inline-flex;
+	align-items: center;
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: var(--formii-surface-2, #f4f5f7);
+	color: var(--formii-text-sub, #555863);
+	font-size: 12px;
+}
+
+/* ========================================
+ * Phase 15.4 — 問い合わせ一覧テーブル (T328/T329)
+ * ======================================== */
+
+.formii-table-wrap {
+
+	/* 進捗バー（.formii-table__progress）の位置基準。 */
+	position: relative;
+	overflow-x: auto;
+	margin-bottom: 16px;
+	border: 1px solid var(--formii-border);
+	border-radius: var(--formii-radius-lg, 12px);
+	box-shadow: var(--formii-shadow-card);
+}
+
+.formii-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 13px;
+	background: var(--formii-surface, #fff);
+
+	/* padding 0 の親（.formii-table-wrap）に密着するため、
+	   入れ子の角丸は親と同じ半径にする。 */
+	border-radius: var(--formii-radius-lg);
+	overflow: hidden;
+}
+
+.formii-table thead {
+	background: var(--formii-surface-2, #fafbfc);
+	border-bottom: 1px solid var(--formii-border);
+}
+
+/* 高さ 35px = line-height 18 + padding 8×2 + border-bottom 1。
+   日本語見出しに uppercase と字間追加は効かず間延びするだけのため無効化する。 */
+.formii-table thead th {
+	padding: 8px 12px;
+	font-size: 12px;
+	line-height: var(--formii-lh-caption);
+	font-weight: 600;
+	color: var(--formii-text-sub, #555863);
+	text-transform: none;
+	letter-spacing: 0;
+	text-align: left;
+	white-space: nowrap;
+}
+
+.formii-table tbody tr {
+	border-bottom: 1px solid var(--formii-border);
+	transition: background var(--formii-dur-instant) var(--formii-ease-standard);
+}
+
+.formii-table tbody tr:last-child {
+	border-bottom: none;
+}
+
+.formii-table tbody tr:hover {
+	background: var(--formii-surface-2, #fafbfc);
+}
+
+/* 未読は背景色だけに頼らず、太字と行頭のインジゴ罫線でも識別できるようにする
+   （色覚特性・低コントラスト環境でも区別がつく）。 */
+.formii-table tbody tr.formii-table__row--unread {
+	background: var(--formii-accent-soft, #ede9ff);
+	border-left: 3px solid var(--formii-accent);
+
+	/* var(--formii-fw-bold) と同値（600）。色以外の識別として重要なため
+	   リテラルで固定し、変数変更時の意図しない巻き込みを避ける。 */
+	font-weight: 600;
+}
+
+.formii-table tbody tr.formii-table__row--unread:hover {
+	background: #ddd8ff;
+}
+
+/* 高さ 49px = padding 8×2 + 行内ボタン 32 + border-bottom 1。
+   スケルトン行（下部の T5 定義）の 49px と一致させる。 */
+.formii-table td {
+	padding: 8px 12px;
+	color: var(--formii-text);
+	vertical-align: middle;
+}
+
+.formii-table__col-check {
+	width: 36px;
+}
+
+/* チェックの列は行のチェックボックスを縦軸中心に揃える
+   （thead th は text-align:left のため詳細度 0,2,1 で上書き）。 */
+.formii-table th.formii-table__col-check,
+.formii-table td.formii-table__col-check {
+	text-align: center;
+}
+
+/* テーブルのチェックボックス枠色をプラグイン統一トーン（hairline-input）に
+   揃える。WP 既定の濃い #8c8f94 を .formii-admin スコープ(0,2,1)で上書きし、
+   チェック時の色もブランドのインジゴにする。 */
+.formii-admin .formii-table input[type="checkbox"] {
+	border-color: var(--formii-border-strong);
+	accent-color: var(--formii-accent, #533afd);
+}
+
+/* WP 既定の細いアウトラインでは背景から分離しないため、
+   ボタンと同じ2重リングでフォーカス位置を示す。 */
+.formii-admin .formii-table input[type="checkbox"]:focus-visible {
+	outline: none;
+	box-shadow: var(--formii-focus-ring);
+}
+
+.formii-table__col-id {
+	width: 50px;
+}
+
+.formii-table__col-status {
+	width: 130px;
+}
+
+.formii-table__col-actions {
+	width: 180px;
+}
+
+/* 自動レイアウトの表では、日本語の列は最小内容幅が1文字分しかなく、
+   メール・日時・操作列の幅が足りないと1文字ずつ縦に折り返す。
+   名前・フォーム名・メール列に最小幅 96px（--formii-space-8 × 3）を確保し、
+   収まらない分は .formii-table-wrap の横スクロールに逃がす。 */
+.formii-table__col-form,
+.formii-table__col-name,
+.formii-table__col-email {
+	min-width: calc(var(--formii-space-8) * 3);
+}
+
+/* 長いメールアドレスが改行位置なしで列幅を占有しないよう、任意の位置で折り返す。 */
+.formii-table__col-email {
+	overflow-wrap: anywhere;
+}
+
+/* ID・日時は桁が縦に揃うよう等幅数字を使う。 */
+.formii-table__cell-mono {
+	font-family: var(--formii-font-mono, "JetBrains Mono", ui-monospace, monospace);
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+	color: var(--formii-text-sub, #555863);
+}
+
+.formii-table__cell-date {
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+	color: var(--formii-text-sub, #555863);
+	white-space: nowrap;
+}
+
+.formii-table__actions {
+	display: flex;
+	gap: 6px;
+	flex-wrap: nowrap;
+}
+
+/* 行内のボタンは sm 相当（高さ 32px = lh 16 + padding 7×2 + border 1×2）。
+   padding 7px は 32px を成立させるためのグリッド例外。 */
+.formii-table__actions .formii-btn {
+	height: 32px;
+	padding: 7px 12px;
+	line-height: 16px;
+}
+
+/* ========================================
+ * テーブルのローディング表示（スケルトン／進捗バー）
+ * ======================================== */
+
+/* 行の実行高（49px）と一致させることで、実データへの差し替え時に
+   レイアウトが跳ねない。光沢ループは付けない（注意を奪うため）。 */
+.formii-table-skeleton {
+	display: flex;
+	flex-direction: column;
+	gap: 1px;
+	opacity: 1;
+	transition: opacity var(--formii-dur-instant) var(--formii-ease-accelerate);
+}
+
+.formii-table-skeleton.is-hiding {
+	opacity: 0;
+}
+
+.formii-table-skeleton__row {
+	height: 49px;
+	background: var(--formii-border);
+}
+
+/* カード型スケルトン（フォームキャンバス等）。光沢ループは付けない。 */
+.formii-card-skeleton {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.formii-card-skeleton__card {
+	height: 120px;
+	border-radius: var(--formii-radius-lg, 12px);
+	background: var(--formii-border);
+}
+
+/* 実データはスケルトンと入れ替わりでフェードインする。 */
+.formii-table.is-entering {
+	opacity: 0;
+}
+
+.formii-table.is-entered {
+	opacity: 1;
+	transition: opacity var(--formii-dur-fast) var(--formii-ease-decelerate);
+}
+
+/* スケルトン→実データのクロスフェード（M-1）。位置・拡大縮小は動かさず
+   opacity のみで切り替える（レイアウトシフト0の維持）。 */
+.formii-fade-out {
+	opacity: 0;
+	transition: opacity 100ms var(--formii-ease-accelerate, ease);
+}
+
+.formii-fade-in {
+	opacity: 1;
+	transition: opacity 150ms var(--formii-ease-decelerate, ease);
+}
+
+/* 再取得中であることを、テーブル上端の 2px バーだけで控えめに示す。 */
+.formii-table__progress {
+	position: absolute;
+	inset-inline: 0;
+	top: 0;
+	height: 2px;
+	overflow: hidden;
+	background: var(--formii-accent-soft);
+	opacity: 0;
+	transition: opacity var(--formii-dur-instant) linear;
+	pointer-events: none;
+}
+
+.formii-table__progress.is-visible {
+	opacity: 1;
+}
+
+.formii-table__progress::after {
+	content: "";
+	position: absolute;
+	inset-block: 0;
+	width: 33%;
+	background: var(--formii-accent);
+	animation: formii-progress-shuttle 1200ms cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes formii-progress-shuttle {
+
+	from {
+		transform: translateX(-100%);
+	}
+
+	to {
+		transform: translateX(400%);
+	}
+}
+
+/* ========================================
+ * Phase 14 T304 — 問い合わせ詳細モーダル刷新
+ * ======================================== */
+
+/* エラー表示 */
+.formii-detail-error {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 14px 16px;
+	background: var(--formii-danger-soft, #fdecea);
+	border-radius: var(--formii-radius-md);
+	color: var(--formii-danger, #b91c1c);
+	font-size: 14px;
+	margin-bottom: 12px;
+}
+
+/* メタヘッダーバー（送信日時 + ステータス） */
+.formii-detail-meta {
+	margin-bottom: 20px;
+	padding: 12px 16px;
+	background: var(--formii-surface-2, #f0f1f5);
+	border-radius: var(--formii-radius-md);
+}
+
+.formii-detail-meta__list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 20px;
+	margin: 0;
+	padding: 0;
+}
+
+.formii-detail-meta__item {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.formii-detail-meta__item dt {
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: var(--formii-muted, #4b5563);
+	white-space: nowrap;
+}
+
+.formii-detail-meta__item dd {
+	margin: 0;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 13px;
+	color: var(--formii-text, #1a1b23);
+}
+
+.formii-detail-meta__item dd i {
+	color: var(--formii-muted, #4b5563);
+	font-size: 12px;
+}
+
+/* セクション間スペーシング */
+.formii-detail-layout {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+/* フィールド値テキスト */
+.formii-detail-value {
+	font-size: 14px;
+	color: var(--formii-text, #1a1b23);
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+/* コードスタイルのモノスペース値（IP アドレスなど） */
+.formii-detail-mono {
+	font-family: var(--formii-font-mono, "JetBrains Mono", monospace);
+	font-size: 13px;
+	background: var(--formii-surface-2, #f0f1f5);
+	padding: 2px 6px;
+	border-radius: var(--formii-radius-xs, 6px);
+	color: var(--formii-text, #1a1b23);
+}
+
+/* User-Agent の折り返し */
+.formii-detail-ua {
+	font-size: 12px;
+	color: var(--formii-muted, #4b5563);
+	word-break: break-all;
+	line-height: 1.5;
+}
+
+/* 添付ファイルグリッド */
+
+/* セクション見出しと左右を揃えるための余白付きグリッド。
+   複数ファイル時は自動で折り返す（1件でも整った幅で表示）。 */
+.formii-attachment-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+	gap: 10px;
+	padding: 16px 24px;
+}
+
+.formii-attachment-card {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 10px 12px;
+	background: var(--formii-surface, #fff);
+	border: 1px solid var(--formii-border, #e2e4ea);
+	border-radius: var(--formii-radius-md);
+	text-decoration: none;
+	color: var(--formii-text, #1a1b23);
+	font-size: 13px;
+	min-width: 0;
+	transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.formii-attachment-card:hover {
+	background: var(--formii-accent-soft, #eef2ff);
+	border-color: var(--formii-accent, #533afd);
+	box-shadow: 0 2px 8px rgba(83, 58, 253, 0.1);
+}
+
+/* 左のアイコンチップ */
+.formii-attachment-card__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	width: 34px;
+	height: 34px;
+	border-radius: var(--formii-radius-sm, 8px);
+	background: var(--formii-accent-soft, #eef2ff);
+	color: var(--formii-accent, #533afd);
+	font-size: 16px;
+}
+
+/* 中央: ファイル名（省略）＋サイズを縦積み */
+.formii-attachment-card__meta {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+	flex: 1;
+}
+
+.formii-attachment-card__name {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-weight: 500;
+	color: var(--formii-text, #1a1b23);
+}
+
+.formii-attachment-card__size {
+	font-size: 11px;
+	color: var(--formii-muted, #6b7280);
+}
+
+/* 右のダウンロードアイコン */
+.formii-attachment-card__dl {
+	flex-shrink: 0;
+	font-size: 13px;
+	color: var(--formii-muted, #9ca3af);
+	transition: color 0.15s;
+}
+
+.formii-attachment-card:hover .formii-attachment-card__dl {
+	color: var(--formii-accent, #533afd);
+}
+
+/* 保存期間経過で自動削除された添付の注記 */
+.formii-attachment-deleted-note {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 12px 0 0;
+	font-size: 13px;
+	color: var(--formii-muted, #9ca3af);
+}
+
+.formii-attachment-deleted-note i {
+	font-size: 12px;
+}
+
+/* ダイアログボディのスクロール */
+.formii-dialog--large .formii-dialog__body {
+	max-height: calc(100vh - 200px);
+	overflow-y: auto;
+}
+
+/* ========================================
+ * Phase 15 T330 — BulkActions スティッキーバー
+ * ======================================== */
+
+/* プラグイン全体のカード意匠（.formii-filter-bar 等）に合わせ、下部中央に
+   浮かぶ角丸カード（radius-xl・hair 枠・shadow-frame）として表示する。
+   画面端に貼り付く帯ではなく、コンソール全体と統一感のあるフローティングバー。 */
+.formii-bulk-bar {
+	position: fixed;
+	left: 50%;
+	bottom: 20px;
+	z-index: 200;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--formii-space-2, 8px);
+	flex-wrap: wrap;
+	max-width: calc(100vw - 32px);
+
+	/* 左右端に余白をとり、件数チップ・削除などの内容物と枠の間に空白を設ける。 */
+	padding: 10px 20px;
+	background: var(--formii-surface, #fff);
+	border: 1px solid var(--formii-border, #e3e8ee);
+	border-radius: var(--formii-radius-xl, 16px);
+	box-shadow: var(--formii-shadow-frame);
+
+	/* 非表示（退場）側。行き過ぎイージングは 12px 程度の移動に対し
+	   約20%の超過となり過剰なため使わない。退場は加速で素早く消す。 */
+	transform: translate(-50%, calc(100% + 28px));
+	opacity: 0;
+	transition:
+		transform var(--formii-dur-fast) var(--formii-ease-accelerate),
+		opacity var(--formii-dur-fast) var(--formii-ease-accelerate);
+}
+
+/* 入場は減速寄りの standard でゆっくり止める。 */
+.formii-bulk-bar--visible {
+	transform: translate(-50%, 0);
+	opacity: 1;
+	transition:
+		transform var(--formii-dur-slow) var(--formii-ease-standard),
+		opacity var(--formii-dur-slow) var(--formii-ease-standard);
+}
+
+/* 選択件数（プラグインのチップ意匠＝インジゴのソフトピル） */
+.formii-bulk-bar__count {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 12px;
+	border-radius: var(--formii-radius-btn, 9999px);
+	background: var(--formii-accent-soft, #ede9ff);
+	color: var(--formii-accent, #533afd);
+	font-size: 12.5px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.formii-bulk-bar__count i {
+	font-size: 12px;
+	color: var(--formii-accent, #533afd);
+}
+
+/* グループ（select + ボタン） */
+.formii-bulk-bar__group {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+/* 機能カテゴリ間の区切り線（件数｜ステータス変更｜エクスポート｜削除） */
+.formii-bulk-bar__divider {
+	flex-shrink: 0;
+	align-self: center;
+	width: 1px;
+	height: 22px;
+	background: var(--formii-border, #e3e8ee);
+	margin: 0 2px;
+}
+
+/* バー内セレクト（明るいプラグイン標準の .formii-select に準拠） */
+
+/* WP 管理画面の .wp-core-ui select（font-size:14px・min-height:40px・
+   line-height:2.71、詳細度 0,1,1）が効くため、.formii-admin スコープ（0,2,0）
+   で上書きしないと反映されない。バー内のボタン・件数チップ（12.5px・高さ34px）
+   に揃える。 */
+.formii-admin .formii-bulk-bar__select {
+	font-size: 12.5px;
+	line-height: 1.5;
+	height: 34px;
+	min-height: 0;
+	padding: 0 28px 0 10px;
+	border-radius: var(--formii-radius-input, 6px);
+}
+
+.formii-bulk-bar .formii-btn {
+	height: 34px;
+
+	/* font-size は指定せず、標準ボタン（.formii-btn = 12.5px）に合わせる。
+	   以前は 13px で周辺より大きく見えていたため上書きを撤去。 */
+}
+
+/* 小画面では折り返して縦積み（フローティングカードのまま中央維持） */
+@media (max-width: 640px) {
+
+	.formii-bulk-bar {
+		flex-direction: column;
+		align-items: stretch;
+		gap: var(--formii-space-2, 8px);
+		width: calc(100vw - 24px);
+	}
+
+	.formii-bulk-bar__divider {
+		display: none;
+	}
+
+	.formii-bulk-bar__group {
+		justify-content: space-between;
+	}
+}
+
+/* ========================================
+ * Phase 15 T336 — formii-notice
+ * ======================================== */
+
+/* 通知バナー (notice notice-* の代替) */
+.formii-notice {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	padding: 12px 16px;
+	border-radius: var(--formii-radius-md);
+	font-size: 14px;
+	line-height: 1.5;
+	margin-bottom: 16px;
+}
+
+.formii-notice > i {
+	flex-shrink: 0;
+	margin-top: 2px;
+	font-size: 16px;
+}
+
+/* メッセージ本文（残り幅を占有し、閉じるボタンを右端へ押しやる） */
+.formii-notice__message {
+	flex: 1 1 auto;
+	min-width: 0;
+	font-weight: 500;
+}
+
+/* 閉じる（×）ボタン。控えめなアイコンボタンで右端に配置。 */
+.formii-notice__dismiss {
+	flex-shrink: 0;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 24px;
+	margin-left: 4px;
+	padding: 0;
+	border: none;
+	border-radius: 6px;
+	background: transparent;
+	color: inherit;
+	opacity: 0.7;
+	cursor: pointer;
+	transition: opacity 0.15s ease, background 0.15s ease;
+}
+
+.formii-notice__dismiss:hover {
+	opacity: 1;
+	background: color-mix(in srgb, currentcolor 12%, transparent);
+}
+
+/* ========================================
+ * Toast — 一括操作などの成功通知（画面下部に固定）
+ * スクロール位置を変えずに、操作した位置（下部バー付近）で結果を知らせる。
+ * ======================================== */
+.formii-toast {
+	position: fixed;
+	left: 50%;
+	bottom: 24px;
+	z-index: 250;
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	max-width: min(92vw, 480px);
+	padding: 11px 12px 11px 14px;
+
+	/* バーと同じカード意匠（hair 枠＋radius-lg＋shadow-frame）で統一。 */
+	border-radius: var(--formii-radius-lg, 12px);
+	background: var(--formii-surface, #fff);
+	border: 1px solid var(--formii-border, #e3e8ee);
+	box-shadow: var(--formii-shadow-frame);
+	font-size: 13.5px;
+	font-weight: 500;
+	line-height: 1.5;
+	color: var(--formii-text, #0d253d);
+
+	/* 退場（既定）側。@keyframes による入場は連続表示のときに中断できず、
+	   行き過ぎイージングも過剰なため、状態クラス＋transition に置き換える。 */
+	transform: translate(-50%, 8px);
+	opacity: 0;
+	transition:
+		transform var(--formii-dur-fast) var(--formii-ease-accelerate),
+		opacity var(--formii-dur-fast) var(--formii-ease-accelerate);
+}
+
+/* 表示状態。成功トースト（.formii-toast--success）と行操作の失敗トースト
+   （.formii-toast--error）はどちらも表示クラスとして扱う。 */
+.formii-toast--success,
+.formii-toast--error {
+	transform: translate(-50%, 0);
+	opacity: 1;
+	transition:
+		transform var(--formii-dur-base) var(--formii-ease-decelerate),
+		opacity var(--formii-dur-base) var(--formii-ease-decelerate);
+}
+
+/* アイコンは丸チップ（.formii-section__icon-chip と同系）で意匠を統一。 */
+.formii-toast__icon {
+	flex-shrink: 0;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	font-size: 13px;
+}
+
+.formii-toast--success .formii-toast__icon {
+	background: var(--formii-success-soft, #e8f6ee);
+	color: var(--formii-success, #0f9d58);
+}
+
+/* 行操作（ステータス変更・スター・削除）の失敗トースト。 */
+.formii-toast--error .formii-toast__icon {
+	background: var(--formii-danger-soft, #fdecea);
+	color: var(--formii-danger, #b91c1c);
+}
+
+.formii-toast__message {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.formii-toast__dismiss {
+	flex-shrink: 0;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 22px;
+	height: 22px;
+	padding: 0;
+	border: none;
+	border-radius: 6px;
+	background: transparent;
+	color: var(--formii-muted, #64748d);
+	cursor: pointer;
+	opacity: 0.7;
+	transition: opacity 0.15s ease, background 0.15s ease;
+}
+
+.formii-toast__dismiss:hover {
+	opacity: 1;
+	background: var(--formii-surface-2, #f6f9fc);
+}
+
+.formii-notice__dismiss:focus-visible {
+	outline: none;
+	box-shadow: 0 0 0 2px #fff, 0 0 0 4px currentColor;
+}
+
+.formii-notice--error {
+	background: var(--formii-danger-soft, #fdecea);
+	border: 1px solid color-mix(in srgb, var(--formii-danger, #b91c1c) 30%, transparent);
+	color: var(--formii-danger, #b91c1c);
+}
+
+.formii-notice--warning {
+	background: var(--formii-warn-soft, #fdf3e0);
+	border: 1px solid color-mix(in srgb, var(--formii-warn, #c77700) 30%, transparent);
+	color: var(--formii-warn, #c77700);
+}
+
+.formii-notice--success {
+	background: var(--formii-success-soft, #ecfdf5);
+	border: 1px solid color-mix(in srgb, var(--formii-success, #16a34a) 30%, transparent);
+	color: var(--formii-success, #16a34a);
+}
+
+/* フォールバック: color-mix 未対応ブラウザ */
+@supports not (color: color-mix(in srgb, red 30%, transparent)) {
+
+	.formii-notice--error {
+		border-color: rgba(185, 28, 28, 0.3);
+	}
+
+	.formii-notice--warning {
+		border-color: rgba(199, 119, 0, 0.3);
+	}
+
+	.formii-notice--success {
+		border-color: rgba(22, 163, 74, 0.3);
+	}
+}
+
+/* ========================================
+ * フォーム一覧テーブル
+ * ======================================== */
+
+/* フォーム名セル */
+.formii-forms-table__name {
+	font-size: 13px;
+	color: var(--formii-text);
+}
+
+/* 受付状態の札（Formii Pro の受付期間・定員で管理しているフォームだけ）
+   受付中＝緑、開始前＝青、終了・定員到達＝灰色。 */
+.formii-availability-badge {
+	display: inline-flex;
+	align-items: center;
+	margin-left: var(--formii-space-2);
+	padding: 0 var(--formii-space-2);
+	border: 1px solid transparent;
+	border-radius: var(--formii-radius-xs);
+	font-size: var(--formii-fs-caption);
+	line-height: var(--formii-lh-caption);
+	white-space: nowrap;
+	vertical-align: middle;
+}
+
+.formii-availability-badge--open {
+	background: var(--formii-success-soft);
+	color: var(--formii-success);
+	border-color: var(--formii-success-soft);
+}
+
+.formii-availability-badge--before {
+	background: var(--formii-chip-teal-bg);
+	color: var(--formii-chip-teal-fg);
+	border-color: var(--formii-chip-teal-border);
+}
+
+.formii-availability-badge--after {
+	background: var(--formii-surface-2);
+	color: var(--formii-muted);
+	border-color: var(--formii-border);
+}
+
+.formii-availability-badge--full {
+	background: var(--formii-surface-2);
+	color: var(--formii-muted);
+	border-color: var(--formii-border);
+}
+
+/* ショートコードセル */
+.formii-forms-table__shortcode {
+	font-family: var(--formii-font-mono, "JetBrains Mono", monospace);
+	font-size: 12px;
+	color: var(--formii-text-sub, #555863);
+	background: var(--formii-surface-2, #fafbfc);
+	padding: 3px 8px;
+	border-radius: var(--formii-radius-xs, 6px);
+	border: 1px solid var(--formii-border);
+	user-select: all;
+}
+
+/* 更新日列幅 */
+.formii-forms-table__col-date {
+	width: 100px;
+}
+
+/* ステータストグルバッジ（テーブル用） */
+.formii-form-card__status {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	padding: 4px 10px;
+	border-radius: var(--formii-radius-xs, 6px);
+	font-size: 12px;
+	font-weight: 500;
+	white-space: nowrap;
+	border: 1px solid transparent;
+	cursor: pointer;
+	transition: background 0.15s, color 0.15s;
+	flex-shrink: 0;
+}
+
+.formii-form-card__status:focus-visible {
+	outline: none;
+	box-shadow: var(--formii-focus-ring);
+}
+
+.formii-form-card__status:disabled {
+	opacity: 0.55;
+	cursor: not-allowed;
+}
+
+.formii-form-card__status--published {
+	background: var(--formii-success-soft, #e8f6ee);
+	color: var(--formii-success, #0f9d58);
+	border-color: color-mix(in srgb, var(--formii-success, #0f9d58) 25%, transparent);
+}
+
+.formii-form-card__status--published:hover:not(:disabled) {
+	background: #d0edd9;
+
+	/* 濃い背景でも文字のコントラスト比 4.5:1 以上を保つため、文字色も1段濃くする（5.25:1）。 */
+	color: #0c6b43;
+}
+
+.formii-form-card__status--draft {
+	background: var(--formii-surface-2, #fafbfc);
+	color: var(--formii-muted, #4b5563);
+	border-color: var(--formii-border);
+}
+
+.formii-form-card__status--draft:hover:not(:disabled) {
+	background: var(--formii-border);
+	color: var(--formii-text-sub, #555863);
+}
+
+/* @supports fallback for color-mix */
+@supports not (color: color-mix(in srgb, red 25%, transparent)) {
+
+	.formii-form-card__status--published {
+		border-color: rgba(15, 157, 88, 0.25);
+	}
+}
+
+/* ── T333 FormEditorPage ── */
+.formii-editor-page {
+	display: flex;
+	flex-direction: column;
+	min-height: 100%;
+}
+
+.formii-editor-bar {
+	position: sticky;
+	top: 32px; /* WP admin bar height */
+	z-index: 100;
+	display: flex;
+	align-items: center;
+	gap: var(--formii-space-3, 12px);
+	padding: var(--formii-space-3, 12px) var(--formii-space-5, 20px);
+	background: var(--formii-surface, #fff);
+	border-bottom: 1px solid var(--formii-border);
+
+	/* ヘッダーボックス上端を角丸化し、プラグイン全体のカード意匠
+	   （.formii-section 等の角丸）と統一する。bar が編集エリアの
+	   最上部要素のため上側 2 角のみ丸め、下はタブ・本文へ連続させる。 */
+	border-radius: var(--formii-radius-lg, 12px) var(--formii-radius-lg, 12px) 0 0;
+
+	/* 下端に伸びる影は不要（ユーザー要望）。仕切りは tabs の border-bottom で足りる。 */
+}
+
+.formii-editor-bar__left {
+	display: flex;
+	align-items: center;
+	gap: var(--formii-space-3, 12px);
+	flex: 1;
+	min-width: 0;
+}
+
+.formii-editor-bar__name {
+	flex: 1;
+	min-width: 0;
+	max-width: 360px;
+	font-family: var(--formii-font-sans);
+	font-size: 0.9375rem;
+	font-weight: 600;
+	color: var(--formii-text, #1a1b23);
+	background: transparent;
+	border: 1px solid transparent;
+	border-radius: var(--formii-radius-sm, 6px);
+	padding: 5px 8px;
+	line-height: 1.4;
+	transition: border-color 0.15s, background 0.15s;
+}
+
+.formii-editor-bar__name:hover {
+	border-color: var(--formii-border);
+}
+
+.formii-editor-bar__name:focus {
+	outline: none;
+	border-color: var(--formii-accent, #533afd);
+	background: var(--formii-surface-raised, #f8f9fc);
+	box-shadow: 0 0 0 3px rgba(83, 58, 253, 0.15);
+}
+
+/* フォーム名称インプットは input[type="text"] のため WP 管理画面 forms.css
+   （border:#8c8f94・radius:小、詳細度 0,1,1）に負け、枠線・角丸・余白・太さが
+   他の管理 UI 入力（.formii-input 等の hair 枠・6px）と食い違う。
+   .formii-admin スコープ（0,2,x）に上げ、標準インプットのトークンで統一する。 */
+.formii-admin .formii-editor-bar__name {
+	background: var(--formii-surface, #fff);
+	border: 1px solid var(--formii-border, #e3e8ee);
+	border-radius: var(--formii-radius-input, 6px);
+	padding: 8px 11px;
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.5;
+	color: var(--formii-text, #0d253d);
+}
+
+.formii-admin .formii-editor-bar__name:focus {
+	border-color: var(--formii-accent, #533afd);
+	background: var(--formii-surface, #fff);
+	box-shadow: var(--formii-focus-ring, 0 0 0 3px rgba(83, 58, 253, 0.15));
+}
+
+.formii-editor-bar__status {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 0.8125rem;
+	color: var(--formii-muted);
+	white-space: nowrap;
+	flex-shrink: 0;
+}
+
+/* 「未保存の変更があります」状態（ドットを含む）のときだけテキストを赤にする。
+   「保存中…」は他状態のためミュートのまま維持する。 */
+.formii-editor-bar__status:has(.formii-editor-bar__dot) {
+	color: var(--formii-danger, #b42318);
+}
+
+/* 「保存しました」状態（チェックアイコンを含む）はテキスト・アイコンを緑にして
+   保存完了をポジティブに示す。 */
+.formii-editor-bar__status:has(.fa-circle-check) {
+	color: var(--formii-success, #0f9d58);
+}
+
+.formii-editor-bar__status .fa-circle-check {
+	color: var(--formii-success, #0f9d58);
+}
+
+.formii-editor-bar__dot {
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+
+	/* 未保存を示す円。パレットの危険色（--formii-danger）で統一する。
+	   停止手段の無い点滅（5秒超の自動再生）は行わない。未保存であることは
+	   下部固定の SaveBar が常在することで伝わる。 */
+	background: var(--formii-danger, #b42318);
+	flex-shrink: 0;
+}
+
+/* モーション低減設定では位置・拡大縮小の変化だけを止め、
+   不透明度と色の変化は残す（状態の変化自体は伝える必要があるため）。 */
+@media (prefers-reduced-motion: reduce) {
+
+	.formii-toast,
+	.formii-toast--success,
+	.formii-toast--error,
+	.formii-bulk-bar,
+	.formii-bulk-bar--visible {
+		transform: translateX(-50%);
+		transition-property: opacity;
+	}
+
+	.formii-table__progress::after {
+		animation: none;
+		width: 100%;
+	}
+
+	/* スケルトン→実データのクロスフェードは無効化し、瞬時に切り替える。 */
+	.formii-fade-out,
+	.formii-fade-in {
+		animation: none;
+		transition: none;
+	}
+}
+
+.formii-editor-bar__actions {
+	display: flex;
+	align-items: center;
+	gap: var(--formii-space-2, 8px);
+	flex-shrink: 0;
+}
+
+.formii-editor-bar__error {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+
+	/* 失敗理由の文言を表示するため、長文でもバーを押し広げないよう折り返す */
+	max-width: 360px;
+	font-size: 0.8125rem;
+	color: #dc2626;
+}
+
+/* エディターバー内のブレッドクラム: inputに合わせてサイズアップ */
+.formii-editor-bar .formii-breadcrumbs {
+	font-size: 14px;
+	margin-bottom: 0;
+	text-transform: none;
+	letter-spacing: 0;
+}
+
+.formii-editor-bar .formii-breadcrumbs i {
+	font-size: 12px;
+}
+
+/* ── Editor tabs ── */
+.formii-editor-tabs {
+	display: flex;
+	gap: 2px;
+	padding: 0 var(--formii-space-5, 20px);
+	border-bottom: 1px solid var(--formii-border);
+	background: var(--formii-surface, #fff);
+}
+
+.formii-editor-tabs__tab {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 10px 14px;
+	font-family: var(--formii-font-sans);
+	font-size: 0.875rem;
+	font-weight: 500;
+	color: var(--formii-muted);
+	background: none;
+	border: none;
+	border-bottom: 2px solid transparent;
+	margin-bottom: -1px;
+	cursor: pointer;
+	transition: color 0.15s, border-color 0.15s;
+}
+
+.formii-editor-tabs__tab:hover {
+	color: var(--formii-text, #1a1b23);
+}
+
+.formii-editor-tabs__tab:focus-visible {
+	outline: 2px solid var(--formii-accent, #533afd);
+	outline-offset: -2px;
+	border-radius: 4px 4px 0 0;
+}
+
+.formii-editor-tabs__tab--active {
+	color: var(--formii-accent, #533afd);
+	border-bottom-color: var(--formii-accent, #533afd);
+}
+
+/* ── Editor content ── */
+.formii-editor-content {
+	flex: 1;
+	padding: var(--formii-space-5, 20px);
+}
+
+/* ── Settings tab: 2-column layout ── */
+.formii-editor-settings-layout {
+	display: grid;
+	grid-template-columns: 1fr 272px;
+	gap: var(--formii-space-5, 20px);
+	align-items: start;
+	max-width: 1080px;
+}
+
+.formii-editor-settings-layout__main {
+	display: flex;
+	flex-direction: column;
+	gap: var(--formii-space-6, 24px);
+	min-width: 0;
+}
+
+.formii-editor-settings-layout__aside {
+	position: sticky;
+	top: calc(32px + 52px + 42px); /* WP admin bar + editor bar + tabs */
+}
+
+/* ── Settings aside panel ── */
+.formii-settings-aside {
+	display: flex;
+	flex-direction: column;
+	gap: var(--formii-space-4, 16px);
+}
+
+.formii-settings-aside__section {
+	background: var(--formii-surface, #fff);
+	border: 1px solid var(--formii-border);
+	border-radius: var(--formii-radius-lg, 10px);
+	overflow: hidden;
+}
+
+.formii-settings-aside__section-title {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	margin-top: 0;
+	padding: 12px 16px;
+	font-family: var(--formii-font-sans);
+	font-size: 0.8125rem;
+	font-weight: 600;
+	letter-spacing: 0.03em;
+	text-transform: uppercase;
+	color: var(--formii-text-sub, #555863);
+	border-bottom: 1px solid var(--formii-border);
+	background: var(--formii-surface-2, #fafbfc);
+}
+
+.formii-settings-aside__section-title i {
+	color: var(--formii-accent, #533afd);
+	font-size: 0.75rem;
+}
+
+/* Summary list */
+.formii-settings-aside__summary {
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	padding: 0;
+}
+
+.formii-settings-aside__summary-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 10px 16px;
+	font-size: 0.8125rem;
+	border-bottom: 1px solid var(--formii-border);
+}
+
+.formii-settings-aside__summary-row:last-child {
+	border-bottom: none;
+}
+
+.formii-settings-aside__summary-row dt {
+	color: var(--formii-text-sub, #555863);
+	font-weight: 500;
+	flex-shrink: 0;
+}
+
+.formii-settings-aside__summary-row dd {
+	margin: 0;
+	text-align: right;
+}
+
+.formii-settings-aside__summary-val {
+	color: var(--formii-text);
+	font-weight: 500;
+	font-size: 0.8rem;
+	max-width: 100px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.formii-settings-aside__badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 22px;
+	height: 22px;
+	padding: 0 7px;
+	border-radius: 11px;
+	font-size: 0.75rem;
+	font-weight: 600;
+	background: var(--formii-accent-soft, #ede9ff);
+	color: var(--formii-accent, #533afd);
+}
+
+.formii-settings-aside__pill {
+	display: inline-flex;
+	align-items: center;
+	height: 20px;
+	padding: 0 8px;
+	border-radius: 10px;
+	font-size: 0.6875rem;
+	font-weight: 500;
+}
+
+.formii-settings-aside__pill--on {
+	background: var(--formii-success-soft, #e8f6ee);
+	color: var(--formii-success, #0f9d58);
+}
+
+.formii-settings-aside__pill--off {
+	background: var(--formii-chip-neutral-bg, #f1f2f6);
+	color: var(--formii-muted, #4b5563);
+}
+
+/* Tips list */
+.formii-settings-aside__tips {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.formii-settings-aside__tip {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	padding: 10px 16px;
+	font-size: 0.8rem;
+	color: var(--formii-text-sub, #555863);
+	border-bottom: 1px solid var(--formii-border);
+	line-height: 1.45;
+}
+
+.formii-settings-aside__tip:last-child {
+	border-bottom: none;
+}
+
+.formii-settings-aside__tip i {
+	margin-top: 2px;
+	color: var(--formii-accent, #533afd);
+	font-size: 0.75rem;
+	flex-shrink: 0;
+	width: 14px;
+	text-align: center;
+}
+
+/* ステータスパネル（エディターサイドバー） */
+.formii-status-panel {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 0 16px 14px;
+}
+
+.formii-status-panel__desc {
+	margin: 0;
+	font-size: 11.5px;
+	color: var(--formii-muted, #4b5563);
+	line-height: 1.6;
+}
+
+.formii-status-panel__shortcode {
+	display: block;
+
+	/* button 要素にしたため、ブラウザ既定の装飾を打ち消す。 */
+	width: 100%;
+	margin: 0;
+	text-align: left;
+	cursor: pointer;
+	font-family: var(--formii-font-mono, "JetBrains Mono", monospace);
+	font-size: 12px;
+	color: var(--formii-text-sub, #555863);
+	background: var(--formii-surface-2, #fafbfc);
+	padding: 7px 10px;
+	border-radius: var(--formii-radius-xs, 6px);
+	border: 1px solid var(--formii-border);
+	user-select: all;
+	word-break: break-all;
+}
+
+@media (max-width: 1100px) {
+
+	.formii-editor-settings-layout {
+		grid-template-columns: 1fr 240px;
+	}
+}
+
+@media (max-width: 782px) {
+
+	.formii-editor-settings-layout {
+		grid-template-columns: 1fr;
+	}
+
+	.formii-editor-settings-layout__aside {
+		position: static;
+	}
+}
+
+@media (max-width: 782px) {
+
+	.formii-editor-bar {
+		flex-wrap: wrap;
+		top: 46px; /* WP mobile admin bar */
+	}
+
+	.formii-editor-bar__left {
+		flex-wrap: wrap;
+	}
+
+	.formii-editor-bar__name {
+		max-width: 100%;
+	}
+
+	.formii-editor-bar__status {
+		display: none;
+	}
+
+	/* 操作ボタン欄は縮めて折り返し、バーの幅を超えないようにする。 */
+	.formii-editor-bar__actions {
+		flex-wrap: wrap;
+		flex-shrink: 1;
+		min-width: 0;
+		width: 100%;
+		justify-content: flex-end;
+	}
+
+	.formii-editor-bar__error {
+		max-width: 100%;
+	}
+
+	/* タブは余白を詰め、タブ名を1行で表示する。 */
+	.formii-editor-tabs {
+		padding: 0 var(--formii-space-3, 12px);
+	}
+
+	.formii-editor-tabs__tab {
+		flex-shrink: 0;
+		padding: 10px;
+		white-space: nowrap;
+	}
+}
+
+/* ==========================================================================
+   ThanksPageSettings — サンクスページ設定セクション
+   ========================================================================== */
+
+.formii-thanks-page-settings {
+	background: var(--formii-surface, #fff);
+	border: 1px solid var(--formii-border);
+	border-radius: var(--formii-radius-md, 10px);
+	overflow: hidden;
+}
+
+.formii-thanks-page-settings__title {
+	font-size: 1.0625rem;
+	font-weight: 500;
+	color: var(--formii-text);
+	margin: 0;
+	padding: 12px 16px 0;
+	font-family: var(--formii-font-sans, system-ui, sans-serif);
+}
+
+.formii-thanks-page-settings__description {
+	font-size: 0.8125rem;
+	color: var(--formii-muted, #4b5563);
+	margin: 4px 0 0;
+	padding: 0 16px 12px;
+	border-bottom: 1px solid var(--formii-border);
+}
+
+/* fieldset リセット + 余白 */
+.formii-thanks-page-settings__fieldset,
+.formii-thanks-page-settings__group {
+	border: none;
+	margin: 0;
+	padding: 8px 16px 0;
+}
+
+.formii-thanks-page-settings__legend {
+	float: none;
+	width: 100%;
+	font-size: 0.8125rem;
+	font-weight: 500;
+	color: var(--formii-text-sub, #555863);
+	padding: 0;
+	margin-bottom: 6px;
+}
+
+/* ラジオグループ: カード型選択肢 */
+.formii-thanks-page-settings__radio-group {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.formii-thanks-page-settings__radio-label {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 10px 14px;
+	border-radius: var(--formii-radius-sm, 8px);
+	border: 1px solid var(--formii-border);
+	cursor: pointer;
+	background: var(--formii-surface, #fff);
+	transition: border-color 0.15s, background 0.15s;
+	font-size: 0.875rem;
+	color: var(--formii-text-sub, #555863);
+	font-weight: 400;
+}
+
+.formii-thanks-page-settings__radio-label:has(.formii-thanks-page-settings__radio:checked) {
+	border-color: var(--formii-accent, #533afd);
+	background: var(--formii-accent-soft, #ede9ff);
+	color: var(--formii-text);
+}
+
+.formii-thanks-page-settings__radio-label:hover:not(:has(.formii-thanks-page-settings__radio:checked)) {
+	border-color: var(--formii-border-strong);
+	background: var(--formii-surface-2, #fafbfc);
+}
+
+.formii-thanks-page-settings__radio {
+	width: 16px;
+	height: 16px;
+	flex-shrink: 0;
+	margin: 0;
+	accent-color: var(--formii-accent, #533afd);
+	cursor: pointer;
+}
+
+.formii-thanks-page-settings__radio-text {
+	flex: 1;
+	font-size: 0.875rem;
+}
+
+/* 入力フィールド行 */
+.formii-thanks-page-settings__field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 16px;
+}
+
+.formii-thanks-page-settings__label {
+	display: block;
+	font-size: 0.8125rem;
+	font-weight: 500;
+	color: var(--formii-text-sub, #555863);
+}
+
+.formii-thanks-page-settings__input,
+.formii-thanks-page-settings__textarea {
+	display: block;
+	width: 100%;
+	padding: 8px 12px;
+	border: 1px solid var(--formii-border-strong);
+	border-radius: var(--formii-radius-input, 4px);
+	font-size: 0.875rem;
+	color: var(--formii-text);
+	background: var(--formii-surface, #fff);
+	box-sizing: border-box;
+	font-family: var(--formii-font-sans, system-ui, sans-serif);
+	line-height: 1.5;
+	transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.formii-thanks-page-settings__input:focus,
+.formii-thanks-page-settings__textarea:focus {
+	outline: none;
+	border-color: var(--formii-accent, #533afd);
+	box-shadow: var(--formii-focus-ring, 0 0 0 3px rgba(83, 58, 253, 0.16));
+}
+
+.formii-thanks-page-settings__input--error,
+.formii-thanks-page-settings__textarea--error {
+	border-color: var(--formii-danger, #b42318);
+}
+
+.formii-thanks-page-settings__textarea {
+	resize: vertical;
+	min-height: 120px;
+}
+
+/* エラーメッセージ */
+.formii-thanks-page-settings__error {
+	font-size: 0.8125rem;
+	color: var(--formii-danger, #b42318);
+	margin: 0;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+/* ヘルプテキスト */
+.formii-thanks-page-settings__help {
+	font-size: 0.75rem;
+	color: var(--formii-muted, #4b5563);
+	margin: 0;
+}
+
+/* メタ行: ヘルプ + 文字数カウンターの並列表示 */
+.formii-thanks-page-settings__meta {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 8px;
+}
+
+.formii-thanks-page-settings__character-count {
+	font-size: 0.75rem;
+	color: var(--formii-muted, #4b5563);
+	margin: 0;
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+
+/* ========================================
+ * Phase 20 — プラン・ライセンス UI
+ * ======================================== */
+
+/* ── アップグレードプロンプト共通 ── */
+
+.formii-upgrade-prompt {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	border-radius: var(--formii-radius-md);
+	border: 1px solid rgba(199, 119, 0, 0.25);
+}
+
+/* インラインバリアント: セクション内・コンパクト */
+.formii-upgrade-prompt--inline {
+	padding: 10px 14px;
+	background: var(--formii-warn-soft, #fdf3e0);
+}
+
+/* バナーバリアント: ページ上部の全幅通知 */
+.formii-upgrade-prompt--banner {
+	padding: 14px 20px;
+	margin-bottom: 20px;
+	background: linear-gradient(135deg, #fdf3e0 0%, #fff8ec 100%);
+	border-color: rgba(199, 119, 0, 0.3);
+	box-shadow:
+		0 1px 0 rgba(199, 119, 0, 0.08),
+		0 4px 12px -4px rgba(199, 119, 0, 0.12);
+}
+
+/* ブロックバリアント: カード型・中央揃え */
+.formii-upgrade-prompt--block {
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	padding: 32px 24px;
+	background: var(--formii-surface-2, #fafbfc);
+	border-color: var(--formii-border);
+	border-style: dashed;
+}
+
+/* サイドバー内（narrow context）用: padding を縮小 */
+.formii-upgrade-prompt--sidebar {
+	padding: 16px;
+}
+
+.formii-upgrade-prompt__icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	border-radius: var(--formii-radius-sm, 8px);
+	background: rgba(199, 119, 0, 0.12);
+	color: var(--formii-warn, #c77700);
+	font-size: 15px;
+	flex-shrink: 0;
+}
+
+.formii-upgrade-prompt--block .formii-upgrade-prompt__icon {
+	width: 52px;
+	height: 52px;
+	border-radius: 50%;
+	font-size: 20px;
+	margin-bottom: 4px;
+}
+
+.formii-upgrade-prompt__body {
+	flex: 1;
+	min-width: 0;
+}
+
+.formii-upgrade-prompt__title {
+	margin: 0;
+	font-size: 13.5px;
+	font-weight: 600;
+	color: var(--formii-text);
+	line-height: 1.4;
+}
+
+.formii-upgrade-prompt--block .formii-upgrade-prompt__title {
+	font-size: 15px;
+	margin-bottom: 4px;
+}
+
+.formii-upgrade-prompt__description {
+	margin: 3px 0 0;
+	font-size: 12.5px;
+	color: var(--formii-text-sub, #555863);
+	line-height: 1.5;
+}
+
+.formii-upgrade-prompt--block .formii-upgrade-prompt__description {
+	font-size: 13px;
+	margin-bottom: 8px;
+}
+
+.formii-upgrade-prompt__cta {
+	flex-shrink: 0;
+}
+
+.formii-upgrade-prompt--block .formii-upgrade-prompt__cta {
+	margin-top: 16px;
+}
+
+.formii-upgrade-prompt__close {
+	background: none;
+	border: none;
+	cursor: pointer;
+	color: var(--formii-muted, #6c6a64);
+	padding: 4px 6px;
+	line-height: 1;
+	font-size: 14px;
+	flex-shrink: 0;
+	margin-left: 4px;
+	transition: color 0.15s;
+}
+
+.formii-upgrade-prompt__close:hover {
+	color: var(--formii-text);
+}
+
+/* 狭い画面: ボタンを本文の下の行に送り、横へのはみ出しと本文の押し込みを防ぐ */
+@media screen and (max-width: 767px) {
+
+	.formii-upgrade-prompt--inline,
+	.formii-upgrade-prompt--banner {
+		flex-wrap: wrap;
+	}
+
+	/* アイコン36px＋間隔12pxの分を引いた幅を本文に割り当てる */
+	.formii-upgrade-prompt--inline .formii-upgrade-prompt__body,
+	.formii-upgrade-prompt--banner .formii-upgrade-prompt__body {
+		flex-basis: calc(100% - 48px);
+	}
+}
+
+/* ── プランバッジ（必要プラン表示） ── */
+
+.formii-plan-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 2px 9px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.01em;
+	background: var(--formii-accent-soft, #ede9ff);
+	color: var(--formii-accent, #533afd);
+	border: 1px solid rgba(83, 58, 253, 0.2);
+	margin-left: 6px;
+}
+
+/* ── 機能ステータスバッジ ── */
+
+.formii-feature-status {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	padding: 3px 10px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 500;
+	white-space: nowrap;
+}
+
+.formii-feature-status i {
+	font-size: 11px;
+}
+
+/* 利用可能: 緑 */
+.formii-feature-status--on {
+	background: var(--formii-success-soft, #e8f6ee);
+	color: var(--formii-success, #0f9d58);
+}
+
+/* ロック中: 個人プラン必要 */
+.formii-feature-status--off {
+	background: var(--formii-chip-neutral-bg, #f1f2f6);
+	color: var(--formii-muted, #4b5563);
+}
+
+.formii-feature-status--requires-personal {
+	background: var(--formii-accent-soft, #ede9ff);
+	color: var(--formii-accent, #533afd);
+}
+
+.formii-feature-status--requires-small_business {
+	background: #f3e8ff;
+	color: #6d28d9;
+}
+
+.formii-feature-status--requires-business {
+	background: #fef3c7;
+	color: #b45309;
+}
+
+/* ── プランカード ── */
+
+.formii-plan-card__header {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	margin-bottom: 20px;
+	padding-bottom: 20px;
+	border-bottom: 1px solid var(--formii-border);
+}
+
+/* プラン別アイコンカラー */
+.formii-plan-card__icon-wrap {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 52px;
+	height: 52px;
+	border-radius: var(--formii-radius-lg, 10px);
+	background: var(--formii-accent-soft, #ede9ff);
+	border: 1px solid rgba(83, 58, 253, 0.15);
+	flex-shrink: 0;
+}
+
+.formii-plan-card--free .formii-plan-card__icon-wrap {
+	background: var(--formii-chip-neutral-bg, #f1f2f6);
+	border-color: var(--formii-chip-neutral-border, #e4e6ec);
+}
+
+.formii-plan-card--personal .formii-plan-card__icon-wrap {
+	background: var(--formii-accent-soft, #ede9ff);
+	border-color: rgba(83, 58, 253, 0.18);
+}
+
+.formii-plan-card--small_business .formii-plan-card__icon-wrap {
+	background: #f3e8ff;
+	border-color: rgba(109, 40, 217, 0.18);
+}
+
+.formii-plan-card--business .formii-plan-card__icon-wrap {
+	background: #fef3c7;
+	border-color: rgba(180, 83, 9, 0.18);
+}
+
+.formii-plan-card--free .formii-plan-card__icon {
+	color: var(--formii-chip-neutral-fg, #374151);
+}
+
+.formii-plan-card--personal .formii-plan-card__icon {
+	color: var(--formii-accent, #533afd);
+}
+
+.formii-plan-card--small_business .formii-plan-card__icon {
+	color: #6d28d9;
+}
+
+.formii-plan-card--business .formii-plan-card__icon {
+	color: #b45309;
+}
+
+.formii-plan-card__info {
+	flex: 1;
+	min-width: 0;
+}
+
+.formii-plan-card__limit {
+	margin: 0;
+	font-size: 13px;
+	color: var(--formii-text-sub, #555863);
+	line-height: 1.5;
+}
+
+.formii-plan-card__limit-reached {
+	color: var(--formii-danger, #b42318);
+	font-weight: 500;
+}
+
+.formii-plan-card__footer {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	margin-top: 20px;
+	padding-top: 16px;
+	border-top: 1px solid var(--formii-border);
+}
+
+/* ── 機能一覧テーブル ── */
+
+.formii-plan-features-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 13px;
+}
+
+.formii-plan-features-table__head {
+	padding: 8px 0;
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: var(--formii-muted, #4b5563);
+	border-bottom: 1px solid var(--formii-border);
+	text-align: left;
+}
+
+.formii-plan-features-table__head--status {
+	text-align: right;
+}
+
+.formii-plan-features-table tbody tr {
+	border-bottom: 1px solid var(--formii-border);
+	transition: background 0.1s;
+}
+
+.formii-plan-features-table tbody tr:last-child {
+	border-bottom: none;
+}
+
+.formii-plan-features-table tbody tr:hover {
+	background: var(--formii-surface-2, #fafbfc);
+}
+
+.formii-plan-features-table td {
+	padding: 10px 0;
+	vertical-align: middle;
+}
+
+.formii-plan-features-table__label {
+	color: var(--formii-text-sub, #555863);
+	font-weight: 500;
+}
+
+.formii-plan-features-table__status {
+	text-align: right;
+}
+
+/* ── プラン比較表 ── */
+
+.formii-plan-comparison {
+	padding: 0 24px 24px;
+}
+
+/* ==========================================================================
+   プランカード（サービスサイトの料金カード意匠）
+   ========================================================================== */
+.formii-plan-cards {
+	display: grid;
+
+	/* 4プランを 2×2 で表示（各カード幅を確保し日本語の折り返しを防ぐ）。 */
+	grid-template-columns: repeat(2, 1fr);
+	gap: 16px;
+	padding: 8px 0 28px;
+}
+
+@media ( max-width: 680px ) {
+
+	.formii-plan-cards {
+		grid-template-columns: 1fr;
+	}
+}
+
+.formii-plan-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	background: var(--formii-surface, #fff);
+	border: 1px solid var(--formii-border, #e3e8ee);
+	border-radius: var(--formii-radius-xl, 16px);
+	box-shadow: var(--formii-shadow-card);
+	padding: 24px 22px;
+}
+
+/* おすすめ: ブランド枠＋浮き上がり */
+.formii-plan-card--recommended {
+	border: 2px solid var(--formii-accent, #533afd);
+	box-shadow: 0 18px 40px -20px rgba(83, 58, 253, 0.35);
+}
+
+/* 現在のプラン: 淡インジゴ地 */
+.formii-plan-card--current {
+	background: var(--formii-accent-soft, #ede9ff);
+	border-color: var(--formii-accent, #533afd);
+}
+
+.formii-plan-card__ribbon {
+	position: absolute;
+	top: -12px;
+	left: 50%;
+	transform: translateX(-50%);
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	padding: 4px 12px;
+	border-radius: 9999px;
+	background: linear-gradient(135deg, #4a32df 0%, #6f5cf0 100%);
+	color: #fff;
+	font-size: 11px;
+	font-weight: 700;
+	white-space: nowrap;
+	box-shadow: 0 4px 10px rgba(83, 58, 253, 0.3);
+}
+
+.formii-plan-card__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	border-radius: var(--formii-radius-md, 8px);
+	font-size: 17px;
+	margin-bottom: 12px;
+	background: var(--formii-accent-soft, #ede9ff);
+	color: var(--formii-accent, #533afd);
+}
+
+.formii-plan-card__icon--free {
+	background: #eef1f6;
+	color: #64748d;
+}
+
+.formii-plan-card__icon--personal {
+	background: #e6f0ff;
+	color: #2563eb;
+}
+
+.formii-plan-card__icon--small_business {
+	background: #ede9ff;
+	color: #533afd;
+}
+
+.formii-plan-card__icon--business {
+	background: #fdf0d9;
+	color: #b7791f;
+}
+
+.formii-plan-card__name {
+	margin: 0;
+	font-size: 17px;
+	font-weight: 700;
+	color: var(--formii-text, #0d253d);
+	letter-spacing: -0.01em;
+
+	/* 以前は上方の重複ブロックにあり、ここに同じ宣言が無いため効いていた値。 */
+	line-height: 1.2;
+}
+
+.formii-plan-card__tagline {
+	margin: 6px 0 0;
+	min-height: 2.6em;
+	font-size: 12.5px;
+	line-height: 1.6;
+	color: var(--formii-muted, #64748d);
+}
+
+.formii-plan-card__price {
+	margin: 14px 0 0;
+	display: flex;
+	align-items: baseline;
+	gap: 3px;
+}
+
+.formii-plan-card__currency {
+	font-size: 14px;
+	color: var(--formii-muted, #64748d);
+}
+
+.formii-plan-card__amount {
+	font-size: 30px;
+	font-weight: 700;
+	color: var(--formii-text, #0d253d);
+	font-variant-numeric: tabular-nums;
+}
+
+.formii-plan-card__per {
+	font-size: 13px;
+	color: var(--formii-muted, #64748d);
+}
+
+.formii-plan-card__forms {
+	margin: 4px 0 0;
+	font-size: 12.5px;
+	color: var(--formii-muted, #64748d);
+}
+
+/* フォーム数・ドメイン数を2行に分ける */
+.formii-plan-card__forms-line {
+	display: block;
+}
+
+.formii-plan-card__cta,
+.formii-plan-card__current {
+	margin-top: 16px;
+	width: 100%;
+	justify-content: center;
+	text-align: center;
+	box-sizing: border-box;
+}
+
+.formii-plan-card__current {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	padding: 9px 12px;
+	border-radius: var(--formii-radius-btn, 9999px);
+	background: transparent;
+	border: 1px dashed var(--formii-accent, #533afd);
+	color: var(--formii-accent, #533afd);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.formii-plan-card__features {
+	list-style: none;
+	margin: 18px 0 0;
+	padding: 18px 0 0;
+	border-top: 1px solid var(--formii-border, #e3e8ee);
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.formii-plan-card--current .formii-plan-card__features {
+	border-top-color: rgba(83, 58, 253, 0.2);
+}
+
+.formii-plan-card__features li {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	font-size: 13px;
+	line-height: 1.5;
+	color: var(--formii-text-sub, #273951);
+}
+
+.formii-plan-card__features li i {
+	margin-top: 3px;
+	font-size: 11px;
+	color: var(--formii-accent, #533afd);
+	flex: none;
+}
+
+/* 現在のプラン: 目立つカード（Current Plan & License セクション内） */
+.formii-current-plan__tagline {
+	margin: 12px 0 0;
+	font-size: 13px;
+	line-height: 1.6;
+	color: var(--formii-text-sub, #273951);
+}
+
+.formii-current-plan__highlights {
+	list-style: none;
+	margin: 12px 0 0;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 18px;
+}
+
+.formii-current-plan__highlights li {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	font-size: 13px;
+	color: var(--formii-text-sub, #273951);
+}
+
+.formii-current-plan__highlights li i {
+	font-size: 11px;
+	color: var(--formii-accent, #533afd);
+}
+
+/* 詳細な機能比較（既定は折りたたみ・カードで十分な場合の煩雑さ回避） */
+.formii-plan-comparison__details {
+	margin-top: 4px;
+	text-align: center; /* summary（inline-flex）を横中央に */
+}
+
+.formii-plan-comparison__summary {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 9px 16px;
+	border: 1px solid var(--formii-border-strong);
+	border-radius: var(--formii-radius-btn, 9999px);
+	background: var(--formii-surface, #fff);
+	color: var(--formii-text-sub, #273951);
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+	list-style: none;
+	transition: border-color 0.12s, color 0.12s;
+}
+
+.formii-plan-comparison__summary::-webkit-details-marker {
+	display: none;
+}
+
+.formii-plan-comparison__summary:hover {
+	border-color: var(--formii-accent, #533afd);
+	color: var(--formii-accent, #533afd);
+}
+
+.formii-plan-comparison__summary i {
+	font-size: 12px;
+	color: var(--formii-accent, #533afd);
+}
+
+.formii-plan-comparison__details[open] > .formii-plan-comparison__summary {
+	margin-bottom: 16px;
+}
+
+.formii-plan-comparison__scroll {
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+	text-align: left; /* details の中央寄せをテーブルに波及させない */
+}
+
+.formii-plan-comparison__table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 13px;
+	min-width: 560px;
+}
+
+/* ヘッダー行：プラン列 */
+.formii-plan-comparison__feature-head {
+	width: 36%;
+	padding: 0 0 16px;
+	border-bottom: 2px solid var(--formii-border);
+}
+
+.formii-plan-comparison__plan-head {
+	width: 16%;
+	padding: 16px 8px 16px;
+	text-align: center;
+	vertical-align: middle;
+	border-bottom: 2px solid var(--formii-border);
+}
+
+.formii-plan-comparison__plan-head--current {
+	border-bottom-color: var(--formii-accent, #533afd);
+	background: linear-gradient(to bottom, var(--formii-accent-soft, #ede9ff), transparent);
+	border-radius: var(--formii-radius-sm, 8px) var(--formii-radius-sm, 8px) 0 0;
+}
+
+/* プランアイコン */
+.formii-plan-comparison__plan-icon-wrap {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	border-radius: var(--formii-radius-sm, 8px);
+	margin: 0 auto 6px;
+	background: #f3f4f6;
+	border: 1px solid #e5e7eb;
+	font-size: 14px;
+	color: #6b7280;
+}
+
+.formii-plan-comparison__plan-head--personal .formii-plan-comparison__plan-icon-wrap {
+	background: #dbeafe;
+	border-color: rgba(29, 78, 216, 0.18);
+	color: #1d4ed8;
+}
+
+.formii-plan-comparison__plan-head--small_business .formii-plan-comparison__plan-icon-wrap {
+	background: var(--formii-accent-soft);
+	border-color: rgba(83, 58, 253, 0.18);
+	color: var(--formii-accent);
+}
+
+.formii-plan-comparison__plan-head--business .formii-plan-comparison__plan-icon-wrap {
+	background: #fef3c7;
+	border-color: rgba(180, 83, 9, 0.18);
+	color: #b45309;
+}
+
+.formii-plan-comparison__plan-name {
+	display: block;
+	font-size: 13px;
+	font-weight: 700;
+	color: var(--formii-text);
+	line-height: 1.3;
+	margin-bottom: 4px;
+}
+
+/* 「現在のプラン」バッジ */
+.formii-plan-comparison__current-badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 2px 7px;
+	border-radius: 999px;
+	font-size: 10px;
+	font-weight: 600;
+	background: var(--formii-accent, #533afd);
+	color: #fff;
+	white-space: nowrap;
+	margin-top: 6px;
+}
+
+
+/* データ行 */
+.formii-plan-comparison__table tbody tr {
+	border-bottom: 1px solid var(--formii-border);
+	transition: background 0.1s;
+}
+
+.formii-plan-comparison__table tbody tr:hover {
+	background: var(--formii-surface-2, #fafbfc);
+}
+
+.formii-plan-comparison__row-label {
+	padding: 10px 8px 10px 0;
+	color: var(--formii-text-sub, #555863);
+	font-weight: 500;
+	text-align: left;
+}
+
+.formii-plan-comparison__feature-name {
+	display: block;
+}
+
+.formii-plan-comparison__feature-desc {
+	display: block;
+	font-size: 11px;
+	color: var(--formii-muted, #8a8d99);
+	font-weight: 400;
+	margin-top: 2px;
+	line-height: 1.4;
+}
+
+.formii-plan-comparison__cell {
+	padding: 10px 8px;
+	text-align: center;
+	vertical-align: middle;
+}
+
+.formii-plan-comparison__cell--current {
+	background: var(--formii-accent-soft, #ede9ff);
+}
+
+/* ✓ チェックアイコン（LP と同じくブランドのインジゴ） */
+.formii-plan-comparison__check {
+	font-size: 14px;
+	color: var(--formii-accent, #533afd);
+}
+
+/* — ダッシュ */
+.formii-plan-comparison__dash {
+	font-size: 14px;
+	color: var(--formii-border-strong);
+	font-weight: 300;
+}
+
+/* フォーム数の値 */
+.formii-plan-comparison__limit-value {
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--formii-text);
+}
+
+/* フッター（アップグレードボタン行） */
+.formii-plan-comparison__cell--cta {
+	padding: 16px 12px 20px;
+	border-bottom: none;
+	text-align: center;
+}
+
+.formii-plan-comparison__cell--cta.formii-plan-comparison__cell--current {
+	border-radius: 0 0 var(--formii-radius-sm, 8px) var(--formii-radius-sm, 8px);
+}
+
+.formii-plan-comparison__upgrade-btn {
+	width: auto;
+	min-width: 0;
+	justify-content: center;
+	font-size: 12px;
+	padding: 6px 12px;
+	height: auto;
+	white-space: nowrap;
+}
+
+.formii-plan-comparison__divider td {
+	background-color: rgba(0, 0, 0, 0.04);
+	color: var(--formii-muted, #6c6a64);
+	font-size: 0.8em;
+	font-weight: 500;
+	padding: 6px 12px;
+	border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+
+	.formii-plan-comparison__divider td {
+		background-color: rgba(255, 255, 255, 0.06);
+		color: #9ca3af;
+		border-top-color: rgba(255, 255, 255, 0.1);
+	}
+}
+
+/* ===== テスト環境モードバナー ===== */
+.formii-dev-mode-banner {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 10px 16px;
+	background: #fff8e1;
+	border-left: 4px solid #f59e0b;
+	color: #92400e;
+	font-size: 13px;
+	margin-bottom: 0;
+	box-sizing: border-box;
+	width: 100%;
+}
+
+.formii-dev-mode-banner i {
+	color: #f59e0b;
+	flex-shrink: 0;
+}
+
+/* ===== 現在ご利用中のプラン ===== */
+.formii-current-plan {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	padding: var(--formii-space-5, 20px) var(--formii-space-6, 24px);
+}
+
+.formii-current-plan__identity {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.formii-current-plan__icon-chip {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	border-radius: var(--formii-radius-sm, 8px);
+	background: #f3f4f6;
+	border: 1px solid #e5e7eb;
+	font-size: 14px;
+	color: #6b7280;
+	flex-shrink: 0;
+}
+
+.formii-current-plan__icon-chip--personal {
+	background: #dbeafe;
+	border-color: rgba(29, 78, 216, 0.18);
+	color: #1d4ed8;
+}
+
+.formii-current-plan__icon-chip--small_business {
+	background: var(--formii-accent-soft);
+	border-color: rgba(83, 58, 253, 0.18);
+	color: var(--formii-accent);
+}
+
+.formii-current-plan__icon-chip--business {
+	background: #fef3c7;
+	border-color: rgba(180, 83, 9, 0.18);
+	color: #b45309;
+}
+
+.formii-current-plan__name {
+	font-size: 15px;
+	font-weight: 700;
+	color: var(--formii-text, #141413);
+}
+
+/* 現在のプラン名の上に小さなラベル（「現在ご利用中のプラン」）を添える */
+.formii-current-plan__meta {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.formii-current-plan__label {
+	font-size: 12px;
+	font-weight: 500;
+	color: var(--formii-muted, #8a8d99);
+}
+
+/* 「現在のプラン」＋「ライセンスキー」を1枚に統合したパネル。
+   上段=プラン表示 / 下段=ライセンス操作 を区切り線で分ける。 */
+.formii-license-panel {
+	display: flex;
+	flex-direction: column;
+}
+
+.formii-license-panel__license {
+	border-top: 1px solid var(--formii-border);
+}
+
+
+/* ==========================================================================
+   Formii Pro 案内ページ（無料版に表示する Pro 導線）
+   ========================================================================== */
+.formii-pro-page {
+	max-width: 960px;
+}
+
+/* ヒーロー: インジゴのグラデーション背景で Pro を印象づける */
+.formii-pro-hero {
+	position: relative;
+	margin: 16px 0 24px;
+	padding: 36px 40px;
+	border-radius: 16px;
+	overflow: hidden;
+	background: linear-gradient(135deg, #4a32df 0%, #533afd 46%, #6f5cf0 100%);
+	color: #fff;
+	box-shadow: 0 12px 30px rgba(83, 58, 253, 0.25);
+}
+
+/* 装飾: 右上の淡い光 */
+.formii-pro-hero::after {
+	content: "";
+	position: absolute;
+	top: -80px;
+	right: -60px;
+	width: 260px;
+	height: 260px;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.12);
+	pointer-events: none;
+}
+
+.formii-pro-hero__badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 12px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.18);
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+}
+
+.formii-pro-hero__title {
+	margin: 14px 0 10px;
+	padding: 0;
+	font-size: 28px;
+	font-weight: 800;
+	color: #fff;
+	line-height: 1.2;
+}
+
+.formii-pro-hero__intro {
+	max-width: 620px;
+	margin: 0 0 22px;
+	font-size: 14px;
+	line-height: 1.75;
+	color: rgba(255, 255, 255, 0.92);
+	word-break: auto-phrase;
+}
+
+/* 2文目は文中で改行させない（幅に収まる範囲でひとまとまり表示） */
+.formii-pro-hero__intro-line {
+	display: inline-block;
+}
+
+.formii-pro-hero__cta {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 11px 22px;
+	border-radius: 10px;
+	background: #fff;
+	color: #533afd;
+	font-size: 14px;
+	font-weight: 700;
+	text-decoration: none;
+	transition: transform 0.15s ease, box-shadow 0.15s ease;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.formii-pro-hero__cta:hover,
+.formii-pro-hero__cta:focus {
+	transform: translateY(-1px);
+	box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+	color: #533afd;
+}
+
+.formii-pro-hero__cta i {
+	font-size: 12px;
+}
+
+.formii-pro-hero__cta--ghost {
+	background: transparent;
+	color: var(--formii-accent, #533afd);
+	border: 1px solid var(--formii-accent, #533afd);
+	box-shadow: none;
+}
+
+.formii-pro-hero__cta--ghost:hover,
+.formii-pro-hero__cta--ghost:focus {
+	background: var(--formii-accent, #533afd);
+	color: #fff;
+}
+
+/* ── プランティア紹介（各ターゲット層へ訴求） ── */
+.formii-pro-tiers-intro {
+	margin: 4px 0 20px;
+	text-align: center;
+}
+
+.formii-pro-tiers-intro__title {
+	margin: 0 0 6px;
+	padding: 0;
+	font-size: 20px;
+	font-weight: 700;
+	color: var(--formii-text, #141413);
+	line-height: 1.3;
+}
+
+.formii-pro-tiers-intro__lead {
+	max-width: 640px;
+	margin: 0 auto;
+	font-size: 13px;
+	line-height: 1.7;
+	color: var(--formii-muted);
+	word-break: auto-phrase;
+}
+
+/* 3ティアのグリッド。上位は下位を内包する構造を視覚的に示す。
+   align-items: stretch で3枚の高さを最も高いカードに揃える。 */
+.formii-pro-tiers {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+	align-items: stretch;
+	margin-top: 18px;
+}
+
+.formii-pro-tier {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	padding: 22px 20px;
+	background: #fff;
+	border: 1px solid var(--formii-border, #e5e5e2);
+	border-radius: 14px;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+
+	/* 日本語を文節境界で折り返し、語中での不自然な改行を避ける
+	   （未対応ブラウザは通常折り返しにフォールバック） */
+	word-break: auto-phrase;
+}
+
+.formii-pro-tier:hover {
+	border-color: var(--formii-accent, #533afd);
+	box-shadow: 0 8px 20px rgba(99, 102, 241, 0.12);
+	transform: translateY(-2px);
+}
+
+/* おすすめティアは強調（インジゴ枠 + 影） */
+.formii-pro-tier--featured {
+	border-color: #533afd;
+	border-width: 2px;
+	box-shadow: 0 10px 26px rgba(99, 102, 241, 0.18);
+}
+
+.formii-pro-tier__ribbon {
+	position: absolute;
+	top: -12px;
+	left: 50%;
+	transform: translateX(-50%);
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 14px;
+	border-radius: 999px;
+	background: linear-gradient(135deg, #4a32df, #6f5cf0);
+	color: #fff;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	white-space: nowrap;
+	box-shadow: 0 4px 10px rgba(83, 58, 253, 0.3);
+}
+
+.formii-pro-tier__ribbon i {
+	font-size: 10px;
+}
+
+.formii-pro-tier__header {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	padding-bottom: 12px;
+	border-bottom: 1px solid var(--formii-border, #e5e5e2);
+}
+
+.formii-pro-tier__name {
+	font-size: 17px;
+	font-weight: 700;
+	color: var(--formii-accent, #533afd);
+	line-height: 1.3;
+}
+
+.formii-pro-tier__audience {
+	font-size: 12px;
+	font-weight: 400;
+	color: var(--formii-muted);
+}
+
+.formii-pro-tier__headline {
+	margin: 14px 0 0;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.55;
+	color: var(--formii-text, #141413);
+}
+
+.formii-pro-tier__includes {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 12px 0 0;
+	font-size: 12px;
+	font-weight: 500;
+	color: var(--formii-accent, #533afd);
+}
+
+.formii-pro-tier__includes i {
+	font-size: 11px;
+}
+
+.formii-pro-tier__features {
+	list-style: none;
+	margin: 14px 0 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.formii-pro-tier__feature {
+	display: flex;
+	align-items: flex-start;
+	gap: 11px;
+	margin: 0;
+}
+
+.formii-pro-tier__feature-icon {
+	flex: 0 0 auto;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	border-radius: 9px;
+	background: rgba(99, 102, 241, 0.1);
+	color: var(--formii-accent, #533afd);
+	font-size: 14px;
+}
+
+.formii-pro-tier__feature-text {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.formii-pro-tier__feature-title {
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--formii-text, #141413);
+	line-height: 1.4;
+}
+
+.formii-pro-tier__feature-desc {
+	font-size: 12px;
+	line-height: 1.55;
+	color: var(--formii-muted);
+}
+
+.formii-pro-page__footer-cta {
+	margin: 26px 0 8px;
+	text-align: center;
+}
+
+/* このセクション内のCTAのみ font-weight を一段軽く（hero のCTAは維持） */
+.formii-pro-page__footer-cta .formii-pro-hero__cta {
+	font-weight: 600;
+}
+
+@media screen and (max-width: 1120px) {
+
+	.formii-pro-tiers {
+		grid-template-columns: 1fr;
+		max-width: 560px;
+		margin-left: auto;
+		margin-right: auto;
+	}
+}
+
+@media screen and (max-width: 782px) {
+
+	.formii-pro-hero {
+		padding: 28px 22px;
+	}
+}

@@ -1,0 +1,911 @@
+/**
+ * フロントエンドCSS
+ *
+ * @package    Formii
+ * @subpackage Formii/public/css
+ * @since      1.0.0
+ */
+
+/* フォームの基本スタイル
+ * 出力フォームの最低限スタイル。サイト側テーマで上書きしやすいよう
+ * アクセント等は CSS 変数化し、値はコンテナ単位に閉じている。
+ */
+.formii-form-container {
+
+	/* DESIGN.md トークン（逆輸入・#533afd 統一）。値はコンテナ単位に閉じテーマで上書き可。 */
+	--formii-accent: #533afd;
+	--formii-accent-hover: #4434d4;
+	--formii-accent-press: #2e2b8c;
+	--formii-accent-subtle: #eef0ff;
+	--formii-border: #cbd2dc;
+
+	/* 入力欄など操作部品の境界線。WCAG 1.4.11 の 3:1 を満たすため ink-mute を使う（白に対して 4.75:1）。 */
+	--formii-border-input: #64748d;
+	--formii-text: #0d253d;
+	--formii-muted: #64748d;
+	--formii-danger: #b42318;
+	--formii-danger-soft: #fdecec;
+	--formii-success: #0f7a4d;
+	--formii-success-soft: #e7f4ee;
+	--formii-text-sub: #4a4f5c;
+	--formii-radius: 6px;
+	--formii-radius-pill: 9999px;
+
+	/* モーショントークン（admin 側と共通の値） */
+	--formii-dur-instant: 100ms;
+	--formii-dur-fast: 150ms;
+	--formii-dur-base: 200ms;
+	--formii-dur-slow: 250ms;
+	--formii-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+	--formii-ease-decelerate: cubic-bezier(0, 0, 0, 1); /* 入場 */
+	--formii-ease-accelerate: cubic-bezier(0.3, 0, 1, 1); /* 退場 */
+	--formii-ease-emphasis: cubic-bezier(0.2, 0, 0, 1.2);
+	--formii-stagger: 40ms;
+	--formii-shift-md: 8px;
+	max-width: 600px;
+	margin: 0 auto;
+	padding: 20px;
+	color: var(--formii-text);
+	font-size: 16px;
+	line-height: 1.6;
+
+	/* 日本語を文節単位で折り返し、行末に1〜2文字だけの行を残さない（未対応ブラウザは通常の折り返し） */
+	word-break: auto-phrase;
+	text-wrap: pretty;
+}
+
+/* フォーム要素は border-box に統一（width:100% + padding のはみ出し防止） */
+.formii-form-container *,
+.formii-form-container *::before,
+.formii-form-container *::after {
+	box-sizing: border-box;
+}
+
+/* 送信完了メッセージ（フォームと同一トークンで洗練した完了パネル） */
+.formii-form-success {
+	padding: 28px 24px;
+	margin-bottom: 20px;
+	background-color: var(--formii-success-soft, #e7f4ee);
+	border: 1px solid #a7f3d0;
+	border-radius: var(--formii-radius);
+	color: var(--formii-success, #0f7a4d);
+	text-align: center;
+	line-height: 1.6;
+}
+
+/* 依存のないチェックアイコン（マークアップ不要・CSS のみ） */
+.formii-form-success::before {
+	content: "✓";
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	margin: 0 auto 14px;
+	border-radius: 50%;
+	background-color: var(--formii-success, #0f7a4d);
+	color: #fff;
+	font-size: 22px;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.formii-form-success p {
+	margin: 0;
+	font-size: 16px;
+}
+
+/* 自動返信を上限のために送らなかったときのお知らせ（完了パネルの中に添える） */
+.formii-form-success .formii-form-notice {
+	margin-top: 14px;
+	padding-top: 14px;
+	border-top: 1px solid #a7f3d0;
+	color: var(--formii-text);
+	font-size: 14px;
+	text-align: left;
+}
+
+/* サンクスページの [formii_notice] で単独に出すお知らせ */
+.formii-thanks-notice {
+
+	/* .formii-form-container の外に出るためトークンが届かない。使うトークンをここでも定義する
+	 * （値は .formii-form-container と同じ）。 */
+	--formii-text: #0d253d;
+	--formii-success-soft: #e7f4ee;
+	--formii-radius: 6px;
+	margin: 0 0 1.5em;
+	padding: 14px 16px;
+	border: 1px solid #a7f3d0;
+	border-radius: var(--formii-radius);
+	background-color: var(--formii-success-soft);
+	color: var(--formii-text);
+	font-size: 14px;
+}
+
+/* 受付期間外・定員到達時にフォームの代わりに出す文言（Formii Pro の受付期間・定員） */
+.formii-form-closed {
+	padding: 20px 24px;
+	background: var(--formii-accent-subtle);
+	border: 1px solid var(--formii-border);
+	border-radius: var(--formii-radius);
+	color: var(--formii-text);
+	line-height: 1.7;
+}
+
+.formii-form-closed:focus {
+	outline: 2px solid var(--formii-accent);
+	outline-offset: 2px;
+}
+
+.formii-form-closed__note {
+	margin: 12px 0 0;
+	color: var(--formii-text-sub);
+	font-size: 0.875em;
+}
+
+.formii-form-field {
+	margin-bottom: 20px;
+}
+
+.formii-form-label {
+	display: block;
+	margin-bottom: 6px;
+	font-weight: 600;
+}
+
+.formii-required {
+	display: inline-block;
+	margin-left: 8px;
+	padding: 2px 8px;
+	border-radius: var(--formii-radius-pill, 9999px);
+	background: var(--formii-danger-soft, #fdecec);
+	color: var(--formii-danger, #b42318);
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.5;
+	vertical-align: middle;
+}
+
+.formii-field-description {
+	margin: 5px 0;
+	font-size: 14px;
+	color: #666;
+}
+
+.formii-form-input,
+.formii-form-textarea,
+.formii-form-select {
+	width: 100%;
+	padding: 10px 12px;
+	border: 1px solid var(--formii-border-input);
+	border-radius: var(--formii-radius);
+	font-size: 16px;
+	line-height: 1.5;
+	color: inherit;
+	background-color: #fff;
+}
+
+/* select のみ: ネイティブの矢印は位置も太さも制御できないため SVG に差し替える。
+   右側は矢印の領域として padding-right で空ける。
+   矢印色は --formii-muted と同値（data URI 内では var() が展開されない）。 */
+.formii-form-select {
+	padding-right: 40px;
+	appearance: none;
+	-webkit-appearance: none;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 14px center;
+	background-size: 18px 18px;
+}
+
+/* フォーカス表示は transition を持たず、キーボード・マウスいずれの
+   フォーカスでも枠線色の変化とリング（box-shadow）で即座に分かる。 */
+.formii-form-input:focus,
+.formii-form-input:focus-visible,
+.formii-form-textarea:focus,
+.formii-form-textarea:focus-visible,
+.formii-form-select:focus,
+.formii-form-select:focus-visible {
+	outline: none;
+	border-color: var(--formii-accent);
+	box-shadow: 0 0 0 3px rgba(83, 58, 253, 0.35);
+}
+
+/* ファイルアップロード入力: ネイティブの選択ボタンを整えて他フィールドと体裁を揃える。 */
+.formii-form-input[type="file"] {
+	padding: 8px 12px;
+	line-height: 1.5;
+	cursor: pointer;
+}
+
+.formii-form-input[type="file"]::file-selector-button {
+	margin-right: 12px;
+	padding: 6px 14px;
+	border: 1px solid var(--formii-border-input);
+	border-radius: 6px;
+	background: #f1f2f6;
+	color: #1e1f2e;
+	font-size: 14px;
+	font-weight: 500;
+	cursor: pointer;
+	transition: background 0.15s ease;
+}
+
+.formii-form-input[type="file"]::file-selector-button:hover {
+	background: #e4e6ec;
+}
+
+.formii-form-error {
+	color: var(--formii-danger, #b42318);
+	font-size: 14px;
+	margin-top: 5px;
+	display: block;
+}
+
+/* フォーム全体のバリデーションエラー（送信時に誤りがある場合、最上部に表示） */
+.formii-form-validation-error {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 20px;
+
+	/* 送信時にこのバナーへスクロールする際、上端に 20px の余白を残す。 */
+	scroll-margin-top: 20px;
+	padding: 12px 16px;
+	border: 1px solid #f5c2c2;
+	border-radius: var(--formii-radius);
+	background: #fde8e8;
+	color: var(--formii-danger, #b42318);
+	font-size: 15px;
+	font-weight: 500;
+}
+
+.formii-form-validation-error__icon {
+	flex-shrink: 0;
+	width: 20px;
+	height: 20px;
+}
+
+.formii-field-invalid {
+	border-color: var(--formii-danger, #b42318);
+	box-shadow: 0 0 0 1px var(--formii-danger, #b42318);
+}
+
+/* ラジオボタン・チェックボックス */
+.formii-radio-group,
+.formii-checkbox-group {
+	margin-top: 8px;
+}
+
+.formii-radio-label,
+.formii-checkbox-label {
+	display: flex;
+	align-items: center;
+	min-height: 44px;
+	margin-bottom: 8px;
+	cursor: pointer;
+}
+
+.formii-radio-label input[type="radio"],
+.formii-checkbox-label input[type="checkbox"] {
+	margin-right: 8px;
+	width: 18px;
+	height: 18px;
+
+	/* チェック時の色をブランドのインジゴに統一（既定の OS 青を上書き）。 */
+	accent-color: var(--formii-accent);
+	flex-shrink: 0;
+	cursor: pointer;
+}
+
+/* 同意チェックボックス（.formii-consent-label 内）。通常の checkbox と意匠を
+   揃えつつ、同意文が折り返しても先頭行にチェックボックスを合わせる。 */
+.formii-consent-label {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	cursor: pointer;
+	line-height: 1.6;
+}
+
+.formii-consent-checkbox {
+	width: 18px;
+	height: 18px;
+	margin-top: 2px;
+	accent-color: var(--formii-accent);
+	flex-shrink: 0;
+	cursor: pointer;
+}
+
+.formii-submit-loading {
+	margin-left: 8px;
+}
+
+/* 送信ボタンの上に適度な余白（最終フィールドと分離） */
+.formii-form-submit-wrapper {
+	margin-top: 56px;
+}
+
+.formii-form-submit {
+
+	/* position は擬似要素のローディング表示の基準に使う。 */
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	background-color: var(--formii-accent);
+	color: #fff;
+	padding: 14px 40px;
+	border: none;
+	border-radius: var(--formii-radius-pill, 9999px);
+	font-size: 16px;
+	line-height: 1;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background-color 0.15s ease, transform 0.05s ease;
+}
+
+.formii-form-submit:hover {
+	background-color: var(--formii-accent-hover, #4434d4);
+}
+
+.formii-form-submit:active {
+	background-color: var(--formii-accent-press, #2e2b8c);
+	transform: translateY(1px);
+}
+
+.formii-form-submit:disabled {
+	background-color: #c7c9d3;
+	cursor: not-allowed;
+}
+
+/* キーボード操作でフォーカスした送信ボタン・ラジオ・チェックボックス・同意
+   チェックボックスは、代替の視覚表現を持たないため 2px のインジゴのアウトラ
+   インで可視化する（WCAG 2.1 AA 2.4.7）。マウスクリック時（:focus-visible
+   にならない場合）は下のルールでアウトラインを抑制する。 */
+.formii-form-submit:focus-visible,
+.formii-radio-label input[type="radio"]:focus-visible,
+.formii-checkbox-label input[type="checkbox"]:focus-visible,
+.formii-consent-checkbox:focus-visible {
+	outline: 2px solid var(--formii-accent);
+	outline-offset: 2px;
+}
+
+.formii-form-submit:focus:not(:focus-visible),
+.formii-radio-label input[type="radio"]:focus:not(:focus-visible),
+.formii-checkbox-label input[type="checkbox"]:focus:not(:focus-visible),
+.formii-consent-checkbox:focus:not(:focus-visible) {
+	outline: none;
+}
+
+/* エラーモーダル */
+.formii-error-modal-overlay {
+
+	/* モーダルは body 直下に追加され .formii-form-container のトークンが届かないため、
+	 * モーダル内で使うトークンをここでも定義する（値は .formii-form-container と同じ）。 */
+	--formii-accent: #533afd;
+	--formii-accent-hover: #4434d4;
+	--formii-accent-subtle: #eef0ff;
+	--formii-border: #cbd2dc;
+	--formii-border-input: #64748d;
+	--formii-text: #0d253d;
+	--formii-text-sub: #4a4f5c;
+	--formii-ease-decelerate: cubic-bezier(0, 0, 0, 1);
+	display: none;
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-color: rgba(0, 0, 0, 0.5);
+	z-index: 9999;
+	align-items: center;
+	justify-content: center;
+}
+
+.formii-error-modal-overlay.formii-modal-active {
+	display: flex;
+}
+
+.formii-error-modal {
+	background: #fff;
+	border-radius: 12px;
+	max-width: 440px;
+	width: 90%;
+	padding: 0;
+	box-shadow: 0 20px 48px rgba(13, 37, 61, 0.18);
+	animation: formii-modal-fade-in 150ms var(--formii-ease-decelerate);
+}
+
+@keyframes formii-modal-fade-in {
+
+	from {
+		opacity: 0;
+	}
+
+	to {
+		opacity: 1;
+	}
+}
+
+.formii-error-modal-header {
+	padding: 24px 24px 8px;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.formii-error-modal-icon {
+	font-size: 22px;
+	line-height: 1;
+}
+
+.formii-error-modal-title {
+	margin: 0;
+	font-size: 17px;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	color: var(--formii-text);
+}
+
+.formii-error-modal-body {
+	padding: 4px 24px 8px;
+	color: var(--formii-text-sub, #4a4f5c);
+	font-size: 15px;
+	line-height: 1.7;
+}
+
+.formii-error-modal-footer {
+	padding: 8px 24px 22px;
+	display: flex;
+	justify-content: flex-end;
+}
+
+.formii-error-modal-button {
+	background-color: var(--formii-accent);
+	color: #fff;
+	border: none;
+	border-radius: var(--formii-radius-pill, 9999px);
+	padding: 10px 28px;
+	font-size: 15px;
+	font-weight: 600;
+	cursor: pointer;
+	transition:
+		background-color 0.15s ease,
+		transform 0.05s ease,
+		box-shadow 0.15s ease;
+}
+
+.formii-error-modal-button:hover {
+	background-color: var(--formii-accent-hover, #4434d4);
+}
+
+.formii-error-modal-button:active {
+	transform: translateY(1px);
+}
+
+/* モーダル表示時に OK ボタンへプログラム的にフォーカスするため、
+   :focus-visible ではなく :focus でフォーカスリングを表示する。
+   硬い outline（二重枠に見える）ではなく、柔らかいインジゴのハローにする。 */
+.formii-error-modal-button:focus {
+	outline: none;
+	box-shadow:
+		0 0 0 3px var(--formii-accent-subtle, #eef0ff),
+		0 0 0 4px rgba(83, 58, 253, 0.45);
+}
+
+/* 確認画面（フォーム本体と同一トークンで統一した 1 枚カード） */
+.formii-confirmation-screen {
+	margin-top: 20px;
+	background-color: #fff;
+	border: 1px solid var(--formii-border);
+	border-radius: var(--formii-radius);
+	overflow: hidden;
+	box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+
+.formii-confirmation-header {
+	padding: 24px 24px 20px;
+	background-color: #f7f8fb;
+	border-bottom: 1px solid var(--formii-border);
+	text-align: center;
+}
+
+.formii-confirmation-title {
+	margin: 0 0 8px 0;
+	font-size: 20px;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	color: var(--formii-text);
+}
+
+.formii-confirmation-description {
+	margin: 0;
+	font-size: 14px;
+	color: var(--formii-muted);
+	line-height: 1.6;
+}
+
+.formii-confirmation-body {
+	padding: 4px 24px;
+	background-color: #fff;
+}
+
+.formii-confirmation-table {
+	width: 100%;
+	border-collapse: collapse;
+	margin-bottom: 0;
+}
+
+.formii-confirmation-table tr {
+	border-bottom: 1px solid var(--formii-border);
+}
+
+.formii-confirmation-table tr:last-child {
+	border-bottom: none;
+}
+
+.formii-confirmation-label {
+	width: 34%;
+	padding: 15px 8px;
+	font-weight: 600;
+	font-size: 14px;
+	color: var(--formii-text);
+	text-align: left;
+	vertical-align: top;
+}
+
+.formii-confirmation-value {
+	width: 66%;
+	padding: 15px 8px;
+	color: var(--formii-text);
+	vertical-align: top;
+	overflow-wrap: anywhere;
+}
+
+.formii-confirmation-footer {
+	padding: 20px 24px 24px;
+	background-color: #fff;
+	border-top: 1px solid var(--formii-border);
+	display: flex;
+	gap: 12px;
+	justify-content: center;
+}
+
+/* ボタン共通スタイル（フォーム送信ボタンと同一のトークン・寸法に統一） */
+.formii-button {
+	padding: 12px 28px;
+	border: 1px solid transparent;
+	border-radius: var(--formii-radius-pill, 9999px);
+	font-size: 16px;
+	line-height: 18px;
+	font-weight: 600;
+	cursor: pointer;
+	transition:
+		background-color 0.15s ease,
+		border-color 0.15s ease,
+		transform 0.05s ease;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.formii-button:active:not(:disabled) {
+	transform: translateY(1px);
+}
+
+.formii-button:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+.formii-button:focus-visible {
+	outline: 2px solid var(--formii-accent);
+	outline-offset: 2px;
+}
+
+/* プライマリボタン */
+.formii-button-primary {
+	background-color: var(--formii-accent);
+	color: #fff;
+}
+
+.formii-button-primary:hover:not(:disabled) {
+	background-color: var(--formii-accent-hover, #4434d4);
+}
+
+/* セカンダリボタン */
+.formii-button-secondary {
+	background-color: #fff;
+	color: var(--formii-text);
+	border-color: var(--formii-border);
+}
+
+.formii-button-secondary:hover:not(:disabled) {
+	background-color: #f6f7f9;
+	border-color: #c2c5d1;
+}
+
+/* ボタンアイコン */
+.formii-button-icon {
+	font-size: 18px;
+}
+
+/* ボタンローディング */
+.formii-button-loading {
+	margin-left: 8px;
+}
+
+/* レスポンシブ対応 */
+@media screen and (max-width: 768px) {
+
+	.formii-confirmation-label,
+	.formii-confirmation-value {
+		display: block;
+		width: 100%;
+	}
+
+	.formii-confirmation-label {
+		padding-bottom: 8px;
+	}
+
+	.formii-confirmation-value {
+		padding-top: 8px;
+	}
+
+	.formii-confirmation-footer {
+		flex-direction: column;
+	}
+
+	.formii-button {
+		width: 100%;
+		justify-content: center;
+	}
+}
+
+/* ==========================================================================
+   日本固有フィールド
+   ========================================================================== */
+
+/* 郵便番号フィールド */
+.formii-postal-code-wrapper {
+	position: relative;
+}
+
+.formii-postal-code-input {
+	max-width: 150px;
+	font-family: monospace;
+	letter-spacing: 0.1em;
+}
+
+.formii-postal-code-input.formii-loading {
+	background-color: #f5f5f5;
+	cursor: wait;
+}
+
+.formii-postal-code-hint {
+	display: block;
+	margin-top: 4px;
+	font-size: 12px;
+	color: #666;
+}
+
+.formii-postal-message {
+	margin-top: 4px;
+	padding: 6px 10px;
+	border-radius: 4px;
+	font-size: 13px;
+}
+
+.formii-postal-message--success {
+	background-color: var(--formii-success-soft, #e7f4ee);
+	color: var(--formii-success, #0f7a4d);
+	border: 1px solid #bfe8d5;
+}
+
+.formii-postal-message--error {
+	background-color: #f8d7da;
+	color: #721c24;
+	border: 1px solid #f5c6cb;
+}
+
+/* 姓・名 / フリガナ（2 入力の複合フィールド） */
+.formii-name-group {
+	display: flex;
+	gap: 12px;
+}
+
+.formii-name-part {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+}
+
+.formii-name-sublabel {
+	font-size: 13px;
+	font-weight: 500;
+	color: #555;
+}
+
+/* 入力確認付きメール（本入力＋確認再入力） */
+.formii-email-confirm {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+/* 生年月日（年/月/日の3セレクト） */
+.formii-birthdate-group {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	flex-wrap: wrap;
+}
+
+.formii-birthdate-part {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.formii-birthdate-part select {
+	width: auto;
+	min-width: 72px;
+}
+
+.formii-birthdate-unit {
+	font-size: 13px;
+	color: #555;
+}
+
+/* 住所フィールド */
+.formii-address-wrapper {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.formii-address-row {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.formii-address-sublabel {
+	font-size: 13px;
+	font-weight: 500;
+	color: #555;
+}
+
+/* サブフィールド直下のエラーは行の gap で間隔が付くため、余白を重ねない。 */
+.formii-address-row .formii-form-error {
+	margin-top: 0;
+}
+
+.formii-address-input {
+	width: 100%;
+}
+
+/* ==========================================================================
+   評価（レーティング）フィールド — 星デザイン
+   Font Awesome に依存せず ::before(★) で描画する（フロントに FA を読み込まない方針）。
+   HTML は Formii Pro が描画し、見た目は無料コアのフォーム基本 CSS が受け持つ。
+   ========================================================================== */
+.formii-rating-group {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	margin-top: 6px;
+}
+
+/* ラジオ本体は視覚的に隠す（スクリーンリーダー・キーボード操作は維持） */
+.formii-rating-radio {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+.formii-rating-star-label {
+	display: inline-flex;
+	cursor: pointer;
+	padding: 2px;
+	line-height: 1;
+}
+
+.formii-rating-star::before {
+	content: "\2606"; /* ☆ 未選択: 白抜き */
+	font-size: 30px;
+	line-height: 1;
+
+	/*
+	 * 未選択の星は「選べる」ことを形だけで示す UI 部品のため、
+	 * WCAG 2.1 AA の非テキストコントラスト 1.4.11（3:1）が掛かる。
+	 * 意匠の指定値 #94a3b8 は白背景に対し 2.56:1 で基準を満たさないため、
+	 * 色相を保ったまま基準を満たす最小の暗さ（3.12:1）へ寄せている。
+	 */
+	color: #8593a6;
+	transition: color 0.12s ease;
+}
+
+/* 選択済み・ホバー中は塗り星＋琥珀色 */
+.formii-rating-star--on::before,
+.formii-rating-star--hover::before {
+	content: "\2605"; /* ★ */
+	color: #b45309;
+}
+
+/* キーボードフォーカスを可視化 */
+.formii-rating-radio:focus-visible + .formii-rating-star::before {
+	outline: 2px solid #0073aa;
+	outline-offset: 2px;
+	border-radius: 2px;
+}
+
+.formii-rating-hint {
+	margin-left: 8px;
+	font-size: 13px;
+	color: #666;
+}
+
+/* 電話番号フィールド */
+.formii-phone-input {
+	max-width: 200px;
+	font-family: monospace;
+	letter-spacing: 0.05em;
+}
+
+.formii-phone-input.formii-phone-error {
+	border-color: var(--formii-danger, #b42318);
+	background-color: #fff8f8;
+}
+
+.formii-phone-error-message {
+	margin-top: 4px;
+	font-size: 13px;
+	color: var(--formii-danger, #b42318);
+}
+
+/* レスポンシブ対応 */
+@media screen and (max-width: 768px) {
+
+	.formii-postal-code-input {
+		max-width: 100%;
+	}
+
+	.formii-phone-input {
+		max-width: 100%;
+	}
+}
+
+/* prefers-reduced-motion: 位置・拡大縮小の動きを止め、不透明度の変化のみ残す。
+   JS 側の scrollIntoView({ behavior: 'smooth' }) 相当の挙動も抑止する。 */
+@media (prefers-reduced-motion: reduce) {
+
+	.formii-error-modal,
+	.formii-form-success,
+	.formii-confirmation-screen,
+	.formii-form {
+		animation: none;
+	}
+
+	.formii-form-container {
+		scroll-behavior: auto;
+	}
+
+	.formii-form-submit:active {
+		transform: none;
+	}
+
+	.formii-error-modal-button,
+	.formii-button {
+		transition: opacity var(--formii-dur-instant, 100ms) linear;
+	}
+}

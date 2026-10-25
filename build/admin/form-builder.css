@@ -1,0 +1,260 @@
+/* SpotlightTour — スポットライト型プロダクトツアー */
+
+/* ===== 暗幕オーバーレイ（4枚の固定要素でターゲット周囲を囲む） ===== */
+.formii-spotlight-overlay-top,
+.formii-spotlight-overlay-bottom,
+.formii-spotlight-overlay-left,
+.formii-spotlight-overlay-right {
+	position: fixed;
+	background: rgba(0, 0, 0, 0.55);
+	z-index: 99999;
+	pointer-events: auto;
+
+	/* button要素化に伴うデフォルトスタイルの打ち消し */
+	border: 0;
+	margin: 0;
+	padding: 0;
+	cursor: default;
+	font: inherit;
+}
+
+/* ===== ターゲット枠（ハイライト） ===== */
+.formii-spotlight-highlight {
+	position: fixed;
+	border: 2px solid #533afd; /* インジゴプライマリ */
+	border-radius: 4px;
+	pointer-events: none;
+	z-index: 100000;
+	box-shadow: 0 0 0 2px rgba(83, 58, 253, 0.3);
+	transition: top 0.2s ease, left 0.2s ease, width 0.2s ease, height 0.2s ease;
+}
+
+/* ===== ポップオーバー ===== */
+.formii-tour-popover {
+
+	/* createPortal で .formii-admin スコープ外にレンダリングされるため変数を補完 */
+	--formii-accent: #533afd;
+	--formii-accent-2: #2e2b8c;
+	--formii-surface: #fff;
+	--formii-surface-2: #f6f9fc;
+	--formii-text: #0d253d;
+	--formii-border-strong: #a8c3de;
+	--formii-radius-btn: 4px;
+	--formii-font-sans: -apple-system, blinkmacsystemfont, "Segoe UI", roboto, sans-serif;
+	--formii-focus-ring: 0 0 0 3px rgba(83, 58, 253, 0.3);
+
+	position: fixed;
+	z-index: 100001;
+	background: #fff;
+	border-radius: 12px;
+	box-shadow:
+		0 4px 24px rgba(20, 20, 19, 0.16),
+		0 1px 4px rgba(20, 20, 19, 0.1);
+	width: 320px;
+	max-width: calc(100vw - 32px);
+	max-height: calc(100vh - 32px);
+	padding: 0;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	animation: formii-tour-fadein 0.18s ease;
+
+	/* .formii-admin の折り返し指定が継承されないため補完（日本語を文節単位で折り返す） */
+	word-break: auto-phrase;
+	text-wrap: pretty;
+}
+
+@keyframes formii-tour-fadein {
+
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+/* 上配置（ターゲットの上に表示） */
+.formii-tour-popover--top {
+	transform-origin: bottom center;
+}
+
+/* 下配置（ターゲットの下に表示） */
+.formii-tour-popover--bottom {
+	transform-origin: top center;
+}
+
+/* センターフォールバック（ターゲットなし） */
+.formii-tour-popover--center {
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+}
+
+/* ===== ポップオーバー内部 ===== */
+.formii-tour-popover__header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 16px 16px 0;
+}
+
+.formii-tour-popover__step-count {
+	font-size: 11px;
+	color: #6c6a64; /* ウォームミュート */
+	font-weight: 500;
+	letter-spacing: 0.02em;
+}
+
+.formii-tour-popover__skip {
+	background: none;
+	border: none;
+	cursor: pointer;
+	color: #8e8b82; /* ウォームミュートソフト */
+	padding: 4px;
+	line-height: 1;
+	font-size: 16px;
+	transition: color 0.15s;
+}
+
+.formii-tour-popover__skip:hover {
+	color: #3d3d3a; /* ウォームボディ */
+}
+
+/* 進捗バー */
+.formii-tour-popover__progress {
+	height: 3px;
+	background: #e6dfd8; /* ウォームヘアライン */
+	margin: 12px 16px 0;
+	border-radius: 2px;
+	overflow: hidden;
+}
+
+.formii-tour-popover__progress-fill {
+	height: 100%;
+	background: #533afd; /* インジゴプライマリ */
+	border-radius: 2px;
+	transition: width 0.3s ease;
+}
+
+/* ===== ステップコンテンツ ===== */
+.formii-tour-step {
+	padding: 16px;
+}
+
+.formii-tour-step__title {
+	margin: 0 0 8px;
+	font-size: 15px;
+	font-weight: 600;
+	color: #141413; /* ウォームインク */
+	line-height: 1.4;
+}
+
+.formii-tour-step__description {
+	margin: 0 0 8px;
+	font-size: 13px;
+	color: #3d3d3a; /* ウォームボディ */
+	line-height: 1.6;
+}
+
+.formii-tour-step__link {
+	font-size: 13px;
+	color: #533afd; /* インジゴプライマリ */
+	text-decoration: none;
+}
+
+.formii-tour-step__link:hover {
+	text-decoration: underline;
+}
+
+/* スクロール可能なコンテンツ領域 */
+.formii-tour-popover__body {
+	overflow-y: auto;
+	flex: 1;
+	min-height: 0;
+}
+
+/* ===== ナビゲーションフッター ===== */
+.formii-tour-popover__footer {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 8px;
+	padding: 0 16px 16px;
+	flex-shrink: 0;
+}
+
+/* ===== ダークモード ===== */
+@media ( prefers-color-scheme: dark ) {
+
+	.formii-tour-popover {
+		background: #1f1e1b; /* surface-dark-soft 相当 */
+		box-shadow:
+			0 4px 24px rgba(0, 0, 0, 0.5),
+			0 1px 4px rgba(0, 0, 0, 0.3);
+	}
+
+	.formii-tour-popover__step-count {
+		color: #8e8b82;
+	}
+
+	.formii-tour-popover__skip {
+		color: #6c6a64;
+	}
+
+	.formii-tour-popover__skip:hover {
+		color: #a09d96;
+	}
+
+	.formii-tour-popover__progress {
+		background: #252320;
+	}
+
+	.formii-tour-step__title {
+		color: #faf9f5;
+	}
+
+	.formii-tour-step__description {
+		color: #a09d96;
+	}
+
+	.formii-tour-step__link {
+		color: #a099f9; /* インジゴライト */
+	}
+}
+
+/* ===== 動きを減らす設定 ===== */
+
+/* createPortal で .formii-admin の外に描画されるため、管理画面側の reduce 指定が届かない。ここで個別に止める */
+@media ( prefers-reduced-motion: reduce ) {
+
+	.formii-spotlight-highlight,
+	.formii-tour-popover__progress-fill {
+		transition: none;
+	}
+
+	.formii-tour-popover {
+		animation: none;
+	}
+}
+
+/* WordPress admin テーマ変数による上書き */
+:root[data-theme="dark"] .formii-tour-popover {
+	background: #1f1e1b;
+}
+
+:root[data-theme="dark"] .formii-tour-step__title {
+	color: #faf9f5;
+}
+
+:root[data-theme="dark"] .formii-tour-step__description {
+	color: #a09d96;
+}
+
+:root[data-theme="dark"] .formii-tour-step__link {
+	color: #a099f9;
+}
+

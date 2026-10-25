@@ -1,0 +1,924 @@
+/**
+ * FormEditorPage — Phase 15 T333 ヘッダー刷新
+ *
+ * @package
+ * @license   https://www.gnu.org/licenses/gpl-2.0.html GPL v2 or later
+ * @since 1.0.0
+ */
+
+import { useState, useEffect, useRef, useCallback } from '@wordpress/element';
+import { __ } from '@wordpress/i18n';
+import { restFetch } from '../utils/restFetch';
+import {
+	FormiiButton,
+	FormiiBreadcrumbs,
+	FormiiSkeleton,
+} from '../components/ui';
+import ThanksPageSettings from '../components/ThanksPageSettings';
+import FormBuilder from '../components/FormBuilder';
+import FormSettings from '../components/FormBuilder/FormSettings';
+import { validateFormSettingsPanels } from '../data/formSettingsPanels';
+import FormPreview from '../components/FormBuilder/FormPreview';
+import SpotlightTour from '../components/SpotlightTour';
+
+/** ツアー中にフィールドが0件の場合に一時表示するダミーフィールド */
+const DUMMY_FIELDS = [
+	{ id: '__dummy_f1', type: 'text', label: 'お名前', required: true },
+	{
+		id: '__dummy_f2',
+		type: 'email',
+		label: 'メールアドレス',
+		required: true,
+	},
+	{
+		id: '__dummy_f3',
+		type: 'textarea',
+		label: 'お問い合わせ内容',
+		required: false,
+	},
+];
+
+/** フォームビルダー画面のスポットライトツアーステップ定義 */
+const BUILDER_TOUR_STEPS = [
+	{
+		target: '.formii-editor-bar',
+		title: __( 'Editor Bar', 'formii' ),
+		description: __(
+			'Edit the form name, check save status, and save the form from here.',
+			'formii'
+		),
+	},
+	{
+		target: '.formii-editor-tabs',
+		title: __( 'Tab Navigation', 'formii' ),
+		description: __(
+			'Build your form using the Settings, Fields, and Preview tabs.',
+			'formii'
+		),
+	},
+	{
+		target: '.formii-field-palette',
+		title: __( 'Field Palette', 'formii' ),
+		description: __(
+			'Click a field type to add it to the form canvas.',
+			'formii'
+		),
+	},
+	{
+		target: '.formii-form-canvas',
+		title: __( 'Form Canvas', 'formii' ),
+		description: __(
+			'Reorder fields or click one to edit its settings.',
+			'formii'
+		),
+	},
+	{
+		target: '.formii-field-editor-sidebar',
+		title: __( 'Field Settings', 'formii' ),
+		description: __(
+			'Configure the selected field here: its label, whether it is required, options, and more.',
+			'formii'
+		),
+	},
+	{
+		target: '.formii-sidebar__apply',
+		title: __( 'Apply Button', 'formii' ),
+		description: __(
+			'Click Apply to reflect your field setting changes on the form canvas.',
+			'formii'
+		),
+	},
+	{
+		target: '.formii-editor-bar__save',
+		title: __( 'Save Form', 'formii' ),
+		description: __(
+			'When you are done editing, click Save Form to store your changes.',
+			'formii'
+		),
+	},
+	{
+		target: null,
+		title: __( 'All set!', 'formii' ),
+		description: __(
+			'You have reviewed the basic features of the form builder. You can reopen this tour anytime from the Help button.',
+			'formii'
+		),
+	},
+];
+
+/**
+ * 失敗した応答の本文から、サーバが返した理由（message）を取り出す。
+ * 本文が JSON でない・読めない場合は空文字を返す。
+ *
+ * @param {Response} res fetch の応答.
+ * @return {Promise<string>} 理由の文言（無ければ空文字）.
+ */
+const readErrorMessage = async ( res ) => {
+	try {
+		const body = await res.json();
+		return body && typeof body.message === 'string' ? body.message : '';
+	} catch {
+		return '';
+	}
+};
+
+const FormEditorPage = ( { formId } ) => {
+	const [ tutorialOpen, setTutorialOpen ] = useState( false );
+	const [ isTourActive, setIsTourActive ] = useState( false );
+	const [ form, setForm ] = useState( null );
+	const [ loading, setLoading ] = useState( true );
+	const [ saving, setSaving ] = useState( false );
+	const [ error, setError ] = useState( null );
+	const [ saveStatus, setSaveStatus ] = useState( 'saved' ); // 'saved' | 'dirty' | 'saving'
+	const [ savedAt, setSavedAt ] = useState( null );
+	const [ activeTab, setActiveTab ] = useState( 'basic' );
+	const [ formName, setFormName ] = useState( '' );
+	const [ formStatus, setFormStatus ] = useState( 'draft' );
+	const [ togglingStatus, setTogglingStatus ] = useState( false );
+	const [ formFields, setFormFields ] = useState( [] );
+	const [ formSettings, setFormSettings ] = useState( {
+		submitLabel: __( 'Submit', 'formii' ),
+		confirmationMessage: __( 'Thank you for your inquiry.', 'formii' ),
+		enableConfirmation: true,
+		enableAutoReply: false,
+		autoReplySubject: '',
+		autoReplyBody: '',
+		autoReplyClosing: '',
+		adminEmail: '',
+		redirectUrl: '',
+	} );
+	const [ thanksPageSettings, setThanksPageSettings ] = useState( {
+		thanksPageType: 'message',
+		thanksPageUrl: '',
+		thanksPageMessage: __( 'Thank you for your inquiry.', 'formii' ),
+	} );
+	// form_config のうち fields・settings 以外の最上位キー（Formii Pro の受付期間・定員
+	// availability など）。保存時に書き戻さないと、保存のたびに消えてしまう。
+	const [ extraConfig, setExtraConfig ] = useState( {} );
+
+	const nameInputRef = useRef( null );
+	const originalRef = useRef( null );
+	const formBuilderRef = useRef( null );
+
+	const snapshotState = useCallback(
+		( name, fields, settings, thanks, extra ) =>
+			JSON.stringify( { name, fields, settings, thanks, extra } ),
+		[]
+	);
+
+	const fetchFormData = useCallback( async () => {
+		setLoading( true );
+		try {
+			const res = await fetch(
+				`${ window.formiiAdmin.restUrl }forms/${ formId }`,
+				{
+					headers: { 'X-WP-Nonce': window.formiiAdmin.nonce },
+				}
+			);
+			if ( ! res.ok ) {
+				throw new Error( __( 'Failed to fetch form data', 'formii' ) );
+			}
+			const data = await res.json();
+			setForm( data );
+
+			const name = data.name || '';
+			setFormName( name );
+			setFormStatus( data.status || 'draft' );
+
+			let fields = [];
+			let settings = formSettings;
+			let thanks = thanksPageSettings;
+			let extra = {};
+
+			if ( data.form_config ) {
+				const cfg =
+					typeof data.form_config === 'string'
+						? JSON.parse( data.form_config )
+						: data.form_config;
+				fields = cfg.fields || [];
+				extra = Object.fromEntries(
+					Object.entries( cfg || {} ).filter(
+						( [ key ] ) => key !== 'fields' && key !== 'settings'
+					)
+				);
+				settings = {
+					submitLabel:
+						cfg.settings?.submitLabel || __( 'Submit', 'formii' ),
+					confirmationMessage:
+						cfg.settings?.confirmationMessage ||
+						__( 'Thank you for your inquiry.', 'formii' ),
+					enableConfirmation:
+						cfg.settings?.enableConfirmation !== undefined
+							? cfg.settings.enableConfirmation
+							: true,
+					enableAutoReply: cfg.settings?.enableAutoReply || false,
+					autoReplySubject: cfg.settings?.autoReplySubject || '',
+					autoReplyBody: cfg.settings?.autoReplyBody || '',
+					autoReplyClosing: cfg.settings?.autoReplyClosing || '',
+					adminEmail: cfg.settings?.adminEmail || '',
+					redirectUrl: cfg.settings?.redirectUrl || '',
+				};
+			}
+			if ( data.thanks_page ) {
+				thanks = {
+					thanksPageType: data.thanks_page.type || 'message',
+					thanksPageUrl: data.thanks_page.url || '',
+					thanksPageMessage:
+						data.thanks_page.message ||
+						__( 'Thank you for your inquiry.', 'formii' ),
+				};
+			}
+
+			setFormFields( fields );
+			setFormSettings( settings );
+			setThanksPageSettings( thanks );
+			setExtraConfig( extra );
+			originalRef.current = snapshotState(
+				name,
+				fields,
+				settings,
+				thanks,
+				extra
+			);
+			setSaveStatus( 'saved' );
+			setError( null );
+		} catch ( err ) {
+			setError( err.message );
+		} finally {
+			setLoading( false );
+		}
+		// formSettings / thanksPageSettings は「取得結果に値が無いときの
+		// 既定値」としてしか読んでおらず、依存に含めると保存のたびに
+		// 再取得が走る。初期化時の一度きりで良いため意図的に外している。
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [ formId, snapshotState ] );
+
+	useEffect( () => {
+		if ( formId ) {
+			fetchFormData();
+		}
+	}, [ formId, fetchFormData ] );
+
+	const displayedFields =
+		isTourActive && formFields.length === 0 ? DUMMY_FIELDS : formFields;
+
+	/* ツアー開始時に rAF 1フレーム後にタブを切り替え（位置計算と同フレームを避ける） */
+	useEffect( () => {
+		if ( ! isTourActive ) {
+			return;
+		}
+		const raf = requestAnimationFrame( () => setActiveTab( 'fields' ) );
+		return () => cancelAnimationFrame( raf );
+	}, [ isTourActive ] );
+
+	/* dirty state tracking */
+	useEffect( () => {
+		if ( ! originalRef.current ) {
+			return;
+		}
+		const current = snapshotState(
+			formName,
+			formFields,
+			formSettings,
+			thanksPageSettings,
+			extraConfig
+		);
+		setSaveStatus( current === originalRef.current ? 'saved' : 'dirty' );
+	}, [
+		formName,
+		formFields,
+		formSettings,
+		thanksPageSettings,
+		extraConfig,
+		snapshotState,
+	] );
+
+	const handleSaveForm = async () => {
+		// サイドバーに未適用のフィールド編集があれば先に適用してからDB保存。
+		// setState は非同期で formFields は即座に更新されないため、flush の戻り値
+		// （反映後のフィールド配列）を保存本文・スナップショットに直接用いる。
+		const fieldsToSave =
+			formBuilderRef.current?.flushPendingEdits() ?? formFields;
+		const configToSave = {
+			...extraConfig,
+			fields: fieldsToSave,
+			settings: formSettings,
+		};
+
+		// 差し込まれた設定欄（Formii Pro の受付期間・定員など）の入力に誤りがあれば保存しない。
+		const panelErrors = validateFormSettingsPanels(
+			configToSave,
+			window.formiiAdmin?.plan || {}
+		);
+		if ( panelErrors.length > 0 ) {
+			setError( panelErrors.join( ' ' ) );
+			setActiveTab( 'basic' );
+			return;
+		}
+
+		setSaving( true );
+		setSaveStatus( 'saving' );
+		setError( null );
+		try {
+			const res = await fetch(
+				`${ window.formiiAdmin.restUrl }forms/${ formId }`,
+				{
+					method: 'PUT',
+					headers: {
+						'Content-Type': 'application/json',
+						'X-WP-Nonce': window.formiiAdmin.nonce,
+					},
+					body: JSON.stringify( {
+						name: formName,
+						form_config: configToSave,
+						// サンクスページ設定は Formii_Thanks_Page_Settings へ別保存される。
+						// update_form が受け取る { type, url, message } 形式で送る。
+						thanks_page: {
+							type: thanksPageSettings.thanksPageType,
+							url: thanksPageSettings.thanksPageUrl,
+							message: thanksPageSettings.thanksPageMessage,
+						},
+					} ),
+				}
+			);
+			if ( ! res.ok ) {
+				// サーバが返した理由（例: 使えない型の名前）を優先して表示する。
+				const reason = await readErrorMessage( res );
+				throw new Error(
+					reason ||
+						__(
+							'Could not save. Your changes are still here — try again.',
+							'formii'
+						)
+				);
+			}
+			originalRef.current = snapshotState(
+				formName,
+				fieldsToSave,
+				formSettings,
+				thanksPageSettings,
+				extraConfig
+			);
+			setSaveStatus( 'saved' );
+			setSavedAt( new Date() );
+		} catch ( err ) {
+			setError( err.message );
+			setSaveStatus( 'dirty' );
+		} finally {
+			setSaving( false );
+		}
+	};
+
+	const handleToggleStatus = async () => {
+		const next = formStatus === 'published' ? 'draft' : 'published';
+		setTogglingStatus( true );
+		try {
+			const res = await fetch(
+				`${ window.formiiAdmin.restUrl }forms/${ formId }`,
+				{
+					method: 'PUT',
+					headers: {
+						'Content-Type': 'application/json',
+						'X-WP-Nonce': window.formiiAdmin.nonce,
+					},
+					body: JSON.stringify( { status: next } ),
+				}
+			);
+			if ( ! res.ok ) {
+				// サーバが返した理由を優先して表示する。
+				const reason = await readErrorMessage( res );
+				throw new Error(
+					reason || __( 'Failed to update status', 'formii' )
+				);
+			}
+			setFormStatus( next );
+		} catch ( err ) {
+			setError( err.message );
+		} finally {
+			setTogglingStatus( false );
+		}
+	};
+
+	/** ショートコードをクリップボードへコピー */
+	const handleCopyShortcode = () => {
+		if ( navigator.clipboard && navigator.clipboard.writeText ) {
+			navigator.clipboard.writeText( `[formii_form id="${ formId }"]` );
+		}
+	};
+
+	if ( loading ) {
+		// 読み込み中も編集バーとタブの枠は出したままにし、本文だけを
+		// スケルトンにする（B-12）。フォーム名や保存状態はまだ無いため、
+		// 操作できない骨組みだけを描画する。
+		return (
+			<div className="formii-admin formii-editor-page">
+				<div className="formii-editor-bar" aria-hidden="true">
+					<div className="formii-editor-bar__left" />
+					<div className="formii-editor-bar__actions" />
+				</div>
+				<nav className="formii-editor-tabs" aria-hidden="true">
+					<span className="formii-editor-tabs__tab">
+						{ __( 'Basic', 'formii' ) }
+					</span>
+					<span className="formii-editor-tabs__tab">
+						{ __( 'Fields', 'formii' ) }
+					</span>
+					<span className="formii-editor-tabs__tab">
+						{ __( 'Preview', 'formii' ) }
+					</span>
+				</nav>
+				<div className="formii-editor-content">
+					<FormiiSkeleton
+						variant="card"
+						label={ __( 'Loading form', 'formii' ) }
+					/>
+				</div>
+			</div>
+		);
+	}
+
+	if ( error && ! form ) {
+		return (
+			<div className="formii-admin">
+				<div
+					className="formii-notice formii-notice--error"
+					role="alert"
+				>
+					<i
+						className="fa-solid fa-circle-exclamation"
+						aria-hidden="true"
+					/>
+					{ error }
+				</div>
+			</div>
+		);
+	}
+
+	if ( ! form ) {
+		return (
+			<div className="formii-admin">
+				<div className="formii-notice formii-notice--warning">
+					<i
+						className="fa-solid fa-triangle-exclamation"
+						aria-hidden="true"
+					/>
+					{ __( 'Form not found', 'formii' ) }
+				</div>
+			</div>
+		);
+	}
+
+	return (
+		<div className="formii-admin formii-editor-page">
+			{ /* スポットライトツアー — 初回訪問時に自動表示、ヘルプボタンで再表示 */ }
+			<SpotlightTour
+				steps={ BUILDER_TOUR_STEPS }
+				page="builder"
+				forceShow={ tutorialOpen }
+				onShow={ () => setIsTourActive( true ) }
+				onClose={ () => {
+					setIsTourActive( false );
+					setTutorialOpen( false );
+				} }
+			/>
+			{ /* ── スティッキーエディターバー ── */ }
+			<div className="formii-editor-bar">
+				{ /* 左: ブレッドクラム + インラインフォーム名 */ }
+				<div className="formii-editor-bar__left">
+					<FormiiBreadcrumbs
+						items={ [
+							{
+								label: __( 'Form name', 'formii' ),
+								icon: 'fa-solid fa-file-lines',
+							},
+						] }
+					/>
+					<input
+						ref={ nameInputRef }
+						type="text"
+						className="formii-editor-bar__name"
+						value={ formName }
+						onChange={ ( e ) => setFormName( e.target.value ) }
+						aria-label={ __( 'Form name', 'formii' ) }
+					/>
+				</div>
+
+				{ /* 中央: 保存状態インジケータ */ }
+				<div className="formii-editor-bar__status" aria-live="polite">
+					{ saveStatus === 'saving' && (
+						<>
+							<i
+								className="fa-solid fa-spinner fa-spin"
+								aria-hidden="true"
+							/>
+							{ __( 'Saving…', 'formii' ) }
+						</>
+					) }
+					{ saveStatus === 'dirty' && (
+						<>
+							<span
+								className="formii-editor-bar__dot"
+								aria-hidden="true"
+							/>
+							{ __( 'Unsaved changes', 'formii' ) }
+						</>
+					) }
+					{ saveStatus === 'saved' && savedAt && (
+						<>
+							<i
+								className="fa-solid fa-circle-check"
+								aria-hidden="true"
+							/>
+							<span aria-hidden="true">
+								{ __( 'Saved', 'formii' ) }
+							</span>
+							{ /* スクリーンリーダー向けに文脈を補う（視覚上の表示は「Saved」のまま） */ }
+							<span className="screen-reader-text">
+								{ __( 'Form saved', 'formii' ) }
+							</span>
+						</>
+					) }
+				</div>
+
+				{ /* 右: アクション */ }
+				<div className="formii-editor-bar__actions">
+					<FormiiButton
+						variant="ghost"
+						icon="fa-solid fa-circle-question"
+						onClick={ () => {
+							// 成否によらずツアーは開く。リセットに失敗しても
+							// 案内が見られなくなる方が困るため。
+							restFetch( 'tutorial/reset', {
+								method: 'POST',
+								params: { page: 'builder' },
+							} ).finally( () => setTutorialOpen( true ) );
+						} }
+					>
+						{ __( 'Help', 'formii' ) }
+					</FormiiButton>
+					{ error && (
+						<span
+							className="formii-editor-bar__error"
+							title={ error }
+						>
+							<i
+								className="fa-solid fa-circle-exclamation"
+								aria-hidden="true"
+							/>
+							{ /* 失敗の理由（サーバの message）をそのまま表示する */ }
+							{ error }
+						</span>
+					) }
+					<FormiiButton
+						variant="ghost"
+						icon="fa-solid fa-arrow-left"
+						onClick={ () => {
+							window.location.href = `${ window.formiiAdmin.adminUrl }admin.php?page=formii-form-builder`;
+						} }
+					>
+						{ __( 'Back to forms', 'formii' ) }
+					</FormiiButton>
+					<FormiiButton
+						variant="primary"
+						className={ `formii-editor-bar__save${
+							saveStatus === 'dirty' && ! saving
+								? ' formii-save-pulse'
+								: ''
+						}` }
+						icon={
+							saving
+								? 'fa-solid fa-spinner fa-spin'
+								: 'fa-solid fa-floppy-disk'
+						}
+						onClick={ handleSaveForm }
+						disabled={ saving || saveStatus === 'saved' }
+					>
+						{ saving
+							? __( 'Saving…', 'formii' )
+							: __( 'Save Form', 'formii' ) }
+					</FormiiButton>
+				</div>
+			</div>
+
+			{ /* ── タブナビ ── */ }
+			<nav
+				className="formii-editor-tabs"
+				aria-label={ __( 'Editor sections', 'formii' ) }
+			>
+				<button
+					type="button"
+					className={ `formii-editor-tabs__tab${
+						activeTab === 'basic'
+							? ' formii-editor-tabs__tab--active'
+							: ''
+					}` }
+					onClick={ () => setActiveTab( 'basic' ) }
+				>
+					<i className="fa-solid fa-gear" aria-hidden="true" />
+					{ __( 'Settings', 'formii' ) }
+				</button>
+				<button
+					type="button"
+					className={ `formii-editor-tabs__tab${
+						activeTab === 'fields'
+							? ' formii-editor-tabs__tab--active'
+							: ''
+					}` }
+					onClick={ () => setActiveTab( 'fields' ) }
+				>
+					<i className="fa-solid fa-list" aria-hidden="true" />
+					{ __( 'Fields', 'formii' ) }
+				</button>
+				<button
+					type="button"
+					className={ `formii-editor-tabs__tab${
+						activeTab === 'preview'
+							? ' formii-editor-tabs__tab--active'
+							: ''
+					}` }
+					onClick={ () => setActiveTab( 'preview' ) }
+				>
+					<i className="fa-solid fa-eye" aria-hidden="true" />
+					{ __( 'Preview', 'formii' ) }
+				</button>
+			</nav>
+
+			{ /* ── タブコンテンツ ── */ }
+			<div className="formii-editor-content">
+				{ activeTab === 'basic' && (
+					<div className="formii-editor-settings-layout">
+						{ /* メインカラム: 設定フォーム */ }
+						<div className="formii-editor-settings-layout__main">
+							<FormSettings
+								formSettings={ formSettings }
+								onSettingsChange={ setFormSettings }
+								formConfig={ {
+									...extraConfig,
+									fields: formFields,
+									settings: formSettings,
+								} }
+								onConfigChange={ ( patch ) =>
+									setExtraConfig( ( prev ) => ( {
+										...prev,
+										...patch,
+									} ) )
+								}
+								plan={ window.formiiAdmin?.plan || {} }
+								formId={ formId }
+							/>
+							<ThanksPageSettings
+								thanksPageType={
+									thanksPageSettings.thanksPageType
+								}
+								thanksPageUrl={
+									thanksPageSettings.thanksPageUrl
+								}
+								thanksPageMessage={
+									thanksPageSettings.thanksPageMessage
+								}
+								onSettingsChange={ setThanksPageSettings }
+							/>
+							<p className="formii-form-settings__hint">
+								{ __(
+									'Settings will not be applied until you click the Save button',
+									'formii'
+								) }
+							</p>
+						</div>
+
+						{ /* 右カラム: フォームサマリー + ヒント */ }
+						<aside
+							className="formii-editor-settings-layout__aside"
+							aria-label={ __( 'Form summary', 'formii' ) }
+						>
+							<div className="formii-settings-aside">
+								{ /* 公開ステータス */ }
+								<div className="formii-settings-aside__section">
+									<h3 className="formii-settings-aside__section-title">
+										<i
+											className="fa-solid fa-toggle-on"
+											aria-hidden="true"
+										/>
+										{ __( 'Publication Status', 'formii' ) }
+									</h3>
+									<div className="formii-status-panel">
+										<button
+											type="button"
+											className={ `formii-form-card__status formii-form-card__status--${
+												formStatus === 'published'
+													? 'published'
+													: 'draft'
+											}` }
+											onClick={ handleToggleStatus }
+											disabled={ togglingStatus }
+											aria-pressed={
+												formStatus === 'published'
+											}
+										>
+											{ togglingStatus ? (
+												<i
+													className="fa-solid fa-spinner fa-spin"
+													aria-hidden="true"
+												/>
+											) : (
+												<i
+													className={
+														formStatus ===
+														'published'
+															? 'fa-solid fa-circle-check'
+															: 'fa-regular fa-circle'
+													}
+													aria-hidden="true"
+												/>
+											) }
+											{ formStatus === 'published'
+												? __( 'Active', 'formii' )
+												: __( 'Draft', 'formii' ) }
+										</button>
+										<p className="formii-status-panel__desc">
+											{ formStatus === 'published'
+												? __(
+														'This form is publicly visible and accepting submissions.',
+														'formii'
+													)
+												: __(
+														'This form is hidden from visitors and not accepting submissions. Only administrators can preview it.',
+														'formii'
+													) }
+										</p>
+									</div>
+								</div>
+
+								{ /* ショートコード */ }
+								<div className="formii-settings-aside__section">
+									<h3 className="formii-settings-aside__section-title">
+										<i
+											className="fa-solid fa-code"
+											aria-hidden="true"
+										/>
+										{ __( 'Shortcode', 'formii' ) }
+									</h3>
+									<div className="formii-status-panel">
+										{ /*
+										 * クリックでコピーできる要素なので、role を
+										 * 被せるのではなく本物の button にする。
+										 * これだけで Enter / Space・フォーカス移動が
+										 * ブラウザ標準の挙動として手に入る。
+										 */ }
+										<button
+											type="button"
+											className="formii-status-panel__shortcode"
+											aria-label={ __(
+												'Copy shortcode',
+												'formii'
+											) }
+											onClick={ handleCopyShortcode }
+										>
+											<code>
+												{ `[formii_form id="${ formId }"]` }
+											</code>
+										</button>
+										<p className="formii-status-panel__desc">
+											{ __(
+												'Paste this shortcode into any page or post to embed the form.',
+												'formii'
+											) }
+										</p>
+									</div>
+								</div>
+
+								{ /* フォームサマリー */ }
+								<div className="formii-settings-aside__section">
+									<h3 className="formii-settings-aside__section-title">
+										<i
+											className="fa-solid fa-chart-simple"
+											aria-hidden="true"
+										/>
+										{ __( 'Form Summary', 'formii' ) }
+									</h3>
+									<dl className="formii-settings-aside__summary">
+										<div className="formii-settings-aside__summary-row">
+											<dt>
+												{ __( 'Fields', 'formii' ) }
+											</dt>
+											<dd>
+												<span className="formii-settings-aside__badge">
+													{ formFields.length }
+												</span>
+											</dd>
+										</div>
+										<div className="formii-settings-aside__summary-row">
+											<dt>
+												{ __(
+													'Submit text',
+													'formii'
+												) }
+											</dt>
+											<dd className="formii-settings-aside__summary-val">
+												{ formSettings.submitLabel ||
+													__( 'Submit', 'formii' ) }
+											</dd>
+										</div>
+										<div className="formii-settings-aside__summary-row">
+											<dt>
+												{ __( 'Auto-reply', 'formii' ) }
+											</dt>
+											<dd>
+												{ formSettings.enableAutoReply ? (
+													<span className="formii-settings-aside__pill formii-settings-aside__pill--on">
+														{ __( 'On', 'formii' ) }
+													</span>
+												) : (
+													<span className="formii-settings-aside__pill formii-settings-aside__pill--off">
+														{ __(
+															'Off',
+															'formii'
+														) }
+													</span>
+												) }
+											</dd>
+										</div>
+									</dl>
+								</div>
+
+								{ /* ヒント */ }
+								<div className="formii-settings-aside__section">
+									<h3 className="formii-settings-aside__section-title">
+										<i
+											className="fa-solid fa-lightbulb"
+											aria-hidden="true"
+										/>
+										{ __( 'Tips', 'formii' ) }
+									</h3>
+									<ul className="formii-settings-aside__tips">
+										<li className="formii-settings-aside__tip">
+											<i
+												className="fa-solid fa-envelope"
+												aria-hidden="true"
+											/>
+											<span>
+												{ __(
+													'Add a notification email to receive inquiries instantly.',
+													'formii'
+												) }
+											</span>
+										</li>
+										<li className="formii-settings-aside__tip">
+											<i
+												className="fa-solid fa-circle-check"
+												aria-hidden="true"
+											/>
+											<span>
+												{ __(
+													'Enable the confirmation screen to let users review before submitting.',
+													'formii'
+												) }
+											</span>
+										</li>
+										<li className="formii-settings-aside__tip">
+											<i
+												className="fa-solid fa-list"
+												aria-hidden="true"
+											/>
+											<span>
+												{ __(
+													'Switch to the Fields tab to add or reorder form fields.',
+													'formii'
+												) }
+											</span>
+										</li>
+									</ul>
+								</div>
+							</div>
+						</aside>
+					</div>
+				) }
+
+				{ activeTab === 'fields' && (
+					<FormBuilder
+						ref={ formBuilderRef }
+						fields={ displayedFields }
+						isTourActive={ isTourActive }
+						onFieldsChange={ ( newFields ) => {
+							if ( isTourActive && formFields.length === 0 ) {
+								return;
+							}
+							setFormFields( newFields );
+						} }
+					/>
+				) }
+
+				{ activeTab === 'preview' && (
+					<div className="formii-editor-preview-wrap">
+						<FormPreview
+							fields={ formFields }
+							formSettings={ formSettings }
+						/>
+					</div>
+				) }
+			</div>
+		</div>
+	);
+};
+
+export default FormEditorPage;
