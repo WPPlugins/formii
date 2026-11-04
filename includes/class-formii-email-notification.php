@@ -813,6 +813,7 @@ class Formii_Email_Notification {
 		// フラット構造から設定を構築
 		$config = array(
 			'subject'   => isset( $settings['autoReplySubject'] ) ? $settings['autoReplySubject'] : '',
+			'heading'   => isset( $settings['autoReplyHeading'] ) ? $settings['autoReplyHeading'] : '',
 			'body'      => isset( $settings['autoReplyBody'] ) ? $settings['autoReplyBody'] : '',
 			'closing'   => isset( $settings['autoReplyClosing'] ) ? $settings['autoReplyClosing'] : '',
 			'fromName'  => isset( $settings['autoReplyFromName'] ) ? $settings['autoReplyFromName'] : '',
@@ -824,6 +825,9 @@ class Formii_Email_Notification {
 			$nested = $form_config['emailNotification']['autoReply'];
 			if ( empty( $config['subject'] ) && ! empty( $nested['subject'] ) ) {
 				$config['subject'] = $nested['subject'];
+			}
+			if ( empty( $config['heading'] ) && ! empty( $nested['heading'] ) ) {
+				$config['heading'] = $nested['heading'];
 			}
 			if ( empty( $config['body'] ) && ! empty( $nested['body'] ) ) {
 				$config['body'] = $nested['body'];
@@ -963,7 +967,7 @@ class Formii_Email_Notification {
 								<span class="formii-blend-screen"><span class="formii-blend-difference"><?php echo esc_html( $site_name ); ?></span></span>
 							</div>
 							<div style="color: #ffffff; font-size: 20px; font-weight: 700; margin-top: 8px; line-height: 1.4;">
-								<span class="formii-blend-screen"><span class="formii-blend-difference"><?php echo esc_html__( 'Thank you for your inquiry', 'formii' ); ?></span></span>
+								<span class="formii-blend-screen"><span class="formii-blend-difference"><?php echo esc_html( self::get_auto_reply_heading( $auto_reply_config, $submission_data, $form_name, $site_name, $inquiry_id ) ); ?></span></span>
 							</div>
 						</td>
 					</tr>
@@ -1000,7 +1004,7 @@ class Formii_Email_Notification {
 										<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
 											<?php
 											foreach ( $inquiry_data as $field_id => $entry ) :
-												if ( in_array( $field_id, array( 'sender_name', 'sender_email' ), true ) ) {
+												if ( in_array( $field_id, array( 'sender_name', 'sender_email' ), true ) || self::is_hidden_field_entry( $entry ) ) {
 													continue;
 												}
 												list( $field_label, $field_value ) = self::resolve_field_entry( $field_id, $entry );
@@ -1105,7 +1109,7 @@ class Formii_Email_Notification {
 
 		$lines   = array();
 		$lines[] = $site_name;
-		$lines[] = __( 'Thank you for your inquiry', 'formii' );
+		$lines[] = self::get_auto_reply_heading( $auto_reply_config, $submission_data, $form_name, $site_name, $inquiry_id );
 		$lines[] = '';
 
 		if ( '' !== $sender_name ) {
@@ -1126,7 +1130,7 @@ class Formii_Email_Notification {
 		$lines[] = __( 'Submitted content', 'formii' );
 
 		foreach ( $inquiry_data as $field_id => $entry ) {
-			if ( in_array( $field_id, array( 'sender_name', 'sender_email' ), true ) ) {
+			if ( in_array( $field_id, array( 'sender_name', 'sender_email' ), true ) || self::is_hidden_field_entry( $entry ) ) {
 				continue;
 			}
 			list( $field_label, $field_value ) = self::resolve_field_entry( $field_id, $entry );
@@ -1158,6 +1162,29 @@ class Formii_Email_Notification {
 		}
 
 		return implode( "\n", $lines );
+	}
+
+	/**
+	 * 自動返信メール上部の見出しを取得する。
+	 *
+	 * フォーム設定（autoReplyHeading）があればプレースホルダーを置換して返し、
+	 * 未設定なら既定の「お問い合わせありがとうございます」を返す。
+	 * 戻り値は未エスケープの生テキスト（呼び出し側でエスケープすること）。
+	 *
+	 * @since 1.3.0
+	 * @param array  $auto_reply_config 自動返信設定.
+	 * @param array  $submission_data   送信データ.
+	 * @param string $form_name         フォーム名.
+	 * @param string $site_name         サイト名.
+	 * @param int    $inquiry_id        問い合わせ ID.
+	 * @return string 見出し（生）.
+	 */
+	private static function get_auto_reply_heading( $auto_reply_config, $submission_data, $form_name, $site_name, $inquiry_id ) {
+		$custom_heading = isset( $auto_reply_config['heading'] ) ? trim( (string) $auto_reply_config['heading'] ) : '';
+		if ( '' === $custom_heading ) {
+			return __( 'Thank you for your inquiry', 'formii' );
+		}
+		return self::apply_auto_reply_placeholders( $custom_heading, $submission_data, $form_name, $site_name, $inquiry_id );
 	}
 
 	/**
@@ -1210,6 +1237,20 @@ class Formii_Email_Notification {
 		}
 
 		return $result;
+	}
+
+	/**
+	 * inquiry_data の 1 エントリが隠しフィールドかどうかを判定する。
+	 *
+	 * 隠しフィールドは送信者に見せる項目ではないため、確認画面と同様に
+	 * 自動返信メールの送信内容から除外する。管理者通知には残す。
+	 *
+	 * @since 1.3.0
+	 * @param mixed $entry inquiry_data のエントリ（配列またはスカラー）.
+	 * @return bool 隠しフィールドの場合 true.
+	 */
+	private static function is_hidden_field_entry( $entry ) {
+		return is_array( $entry ) && isset( $entry['type'] ) && 'hidden' === $entry['type'];
 	}
 
 	/**

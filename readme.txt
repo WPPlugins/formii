@@ -1,18 +1,18 @@
 === Formii ===
 Contributors: spiraledge
-Tags: contact form, form builder, inquiry management, japan, japanese
+Tags: contact form, form builder, inquiry management, confirmation, japanese
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A contact form plugin for Japanese business sites. Drag-and-drop form builder, Japan-specific fields, and built-in inquiry management.
+Contact forms with built-in inquiry management and a confirmation screen. Drag-and-drop builder, plus optional fields for Japanese forms.
 
 == Description ==
 
-**Formii** is a contact form plugin designed for Japanese business websites. It provides an intuitive drag-and-drop form builder and built-in inquiry management in one plugin — no external service required.
+**Formii** is a contact form plugin with an intuitive drag-and-drop form builder and built-in inquiry management — no external service required. It also includes optional fields for Japanese forms, such as furigana and a 47-prefecture address field.
 
 = Key Features =
 
@@ -23,14 +23,21 @@ A contact form plugin for Japanese business sites. Drag-and-drop form builder, J
 * Form status management (draft / published)
 * Real-time save indicator in the editor
 * Live preview tab (see your form before publishing)
+* Confirmation screen before submission — on by default, and you can turn it off for each form
 
-**Japan-Specific Fields**
+**Field Types**
+
+* Text, email, textarea, select, radio, checkbox, and privacy consent
+* Full name (last / first), birthdate, gender, and confirmation email
+
+**Fields for Japanese Forms**
+
+Use these optional fields when your form collects Japanese contact details:
 
 * Postal code field (auto-inserts hyphens as you type)
 * Phone number field (auto-inserts hyphens as you type)
 * Address field — postal code, a 47-prefecture select, and city / town / building inputs (all offline; the prefecture list is bundled)
-* Furigana, full name (last / first), birthdate, gender, and confirmation-email fields
-* Standard field types: text, email, textarea, select, radio, checkbox, and privacy consent
+* Furigana field
 
 > **Note:** Postal-code **address auto-fill** (fills prefecture / city / town from the postal code) is part of **Formii Pro** (Small Business plan and above). The free plugin makes no external network requests.
 
@@ -127,6 +134,14 @@ The build uses `@wordpress/scripts` (webpack); the entry points are defined in `
 
 Yes. The free plugin has no limit on the number of forms, and each form has its own shortcode.
 
+= Does it have a confirmation screen? =
+
+Yes. The free plugin can show visitors a confirmation screen before they submit. It is on by default, and you can turn it off for each form.
+
+= Can I use Formii outside Japan? =
+
+Yes. Formii works on any WordPress site, and its screens are in English unless your site uses a language with a translation. The postal code, phone number, address, and furigana fields follow Japanese formats, so for other countries, use text fields instead.
+
 = Where is inquiry data stored? =
 
 All inquiry data is stored in your own WordPress database (`wp_formii_inquiries` table). The free plugin makes no external network requests at all — no submission data or any other data ever leaves your site.
@@ -152,6 +167,11 @@ Yes. The plugin follows WCAG 2.1 AA guidelines — keyboard navigation, ARIA att
 5. Settings — configure forms and notifications
 
 == Changelog ==
+
+= 1.3.0 =
+* New: the heading at the top of auto-reply emails can now be set per form in the form settings. Placeholders such as `{name}` are supported, and the default heading is used when it is left blank
+* Fixed: hidden fields (a Formii Pro field type) are no longer listed in auto-reply emails. They still appear in admin notifications, and `{field_id}` placeholders in the email body still work
+* Improved: Japanese translations now follow the WordPress Japanese team's style guide and glossary
 
 = 1.2.0 =
 * Security: auto-reply emails are now limited to 10 per recipient per day and 200 per site per hour, so the form cannot be abused to send mass email to third parties. Limits can be changed with filters (`formii_auto_reply_recipient_limit`, `formii_auto_reply_site_limit`, and related window filters)
@@ -184,6 +204,9 @@ Yes. The plugin follows WCAG 2.1 AA guidelines — keyboard navigation, ARIA att
 * Full GPL v2 license
 
 == Upgrade Notice ==
+
+= 1.3.0 =
+Adds a per-form auto-reply heading and removes hidden fields from auto-reply emails.
 
 = 1.2.0 =
 Limits auto-reply emails to prevent abuse and fixes checkbox default values.

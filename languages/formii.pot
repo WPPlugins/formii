@@ -2,19 +2,20 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Formii 1.2.0\n"
+"Project-Id-Version: Formii 1.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/formii\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-25T16:41:52+00:00\n"
+"POT-Creation-Date: 2026-11-04T02:25:52+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.9.0\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: formii\n"
 
 #. Plugin Name of the plugin
+#: formii.php
 #: admin/class-formii-admin.php:267
 #: build/admin/form-builder.js:1
 #: build/admin/inquiry-list.js:6
@@ -26,18 +27,22 @@ msgid "Formii"
 msgstr ""
 
 #. Plugin URI of the plugin
+#: formii.php
 msgid "https://formii.net/"
 msgstr ""
 
 #. Description of the plugin
+#: formii.php
 msgid "A contact form plugin for Japanese business sites. Drag-and-drop form builder, Japan-specific fields (phone auto-hyphenation, prefecture select, furigana, birthdate, and more), and built-in inquiry management."
 msgstr ""
 
 #. Author of the plugin
+#: formii.php
 msgid "SPIRALEDGE Inc."
 msgstr ""
 
 #. Author URI of the plugin
+#: formii.php
 msgid "https://spiraledge.jp"
 msgstr ""
 
@@ -63,7 +68,7 @@ msgstr ""
 #: admin/class-formii-admin.php:300
 #: build/admin/form-builder.js:4
 #: build/admin/settings.js:1
-#: src/admin/pages/FormEditorPage.jsx:618
+#: src/admin/pages/FormEditorPage.jsx:620
 #: src/admin/pages/SettingsPage.jsx:304
 #: src/admin/pages/SettingsPage.jsx:306
 msgid "Settings"
@@ -271,6 +276,7 @@ msgstr ""
 
 #. translators: %s: フォーム名
 #: includes/class-formii-email-notification.php:316
+#, php-format
 msgid "[%s] New inquiry received"
 msgstr ""
 
@@ -282,6 +288,7 @@ msgstr ""
 #. translators: %s: form name
 #: includes/class-formii-email-notification.php:390
 #: includes/class-formii-email-notification.php:532
+#, php-format
 msgid "An inquiry was submitted from the form \"%s\"."
 msgstr ""
 
@@ -297,8 +304,8 @@ msgstr ""
 
 #: includes/class-formii-email-notification.php:412
 #: includes/class-formii-email-notification.php:537
-#: includes/class-formii-email-notification.php:1289
-#: includes/class-formii-email-notification.php:1290
+#: includes/class-formii-email-notification.php:1330
+#: includes/class-formii-email-notification.php:1331
 #: includes/class-formii-privacy.php:225
 msgid "Email address"
 msgstr ""
@@ -340,95 +347,97 @@ msgstr ""
 msgid "Your inquiry has been sent. However, because many inquiries were received in a short period, the confirmation email (auto-reply) was not sent for security reasons."
 msgstr ""
 
-#: includes/class-formii-email-notification.php:864
-#: includes/class-formii-email-notification.php:966
-#: includes/class-formii-email-notification.php:1108
+#: includes/class-formii-email-notification.php:868
+#: includes/class-formii-email-notification.php:1185
 #: build/admin/form-builder.js:4
 #: src/admin/components/FormBuilder/FormSettings.jsx:216
+#: src/admin/components/FormBuilder/FormSettings.jsx:250
 msgid "Thank you for your inquiry"
 msgstr ""
 
 #. translators: %s: 送信者名
-#: includes/class-formii-email-notification.php:975
-#: includes/class-formii-email-notification.php:1113
+#: includes/class-formii-email-notification.php:979
+#: includes/class-formii-email-notification.php:1117
+#, php-format
 msgid "Dear %s"
 msgstr ""
 
-#: includes/class-formii-email-notification.php:988
-#: includes/class-formii-email-notification.php:1120
+#: includes/class-formii-email-notification.php:992
+#: includes/class-formii-email-notification.php:1124
 msgid "Thank you very much for contacting us."
 msgstr ""
 
-#: includes/class-formii-email-notification.php:989
-#: includes/class-formii-email-notification.php:1121
+#: includes/class-formii-email-notification.php:993
+#: includes/class-formii-email-notification.php:1125
 msgid "We have received your inquiry with the following details."
 msgstr ""
 
-#: includes/class-formii-email-notification.php:998
-#: includes/class-formii-email-notification.php:1126
+#: includes/class-formii-email-notification.php:1002
+#: includes/class-formii-email-notification.php:1130
 msgid "Submitted content"
 msgstr ""
 
-#: includes/class-formii-email-notification.php:1021
-#: includes/class-formii-email-notification.php:1139
+#: includes/class-formii-email-notification.php:1025
+#: includes/class-formii-email-notification.php:1143
 msgid "Reference number"
 msgstr ""
 
-#: includes/class-formii-email-notification.php:1041
-#: includes/class-formii-email-notification.php:1146
+#: includes/class-formii-email-notification.php:1045
+#: includes/class-formii-email-notification.php:1150
 msgid "We will review your inquiry and a representative will contact you shortly."
 msgstr ""
 
-#: includes/class-formii-email-notification.php:1042
-#: includes/class-formii-email-notification.php:1147
+#: includes/class-formii-email-notification.php:1046
+#: includes/class-formii-email-notification.php:1151
 msgid "Thank you for your patience."
 msgstr ""
 
-#: includes/class-formii-email-notification.php:1051
-#: includes/class-formii-email-notification.php:1151
+#: includes/class-formii-email-notification.php:1055
+#: includes/class-formii-email-notification.php:1155
 msgid "This email was sent automatically. Please do not reply to this email."
 msgstr ""
 
 #. translators: %s: Formii のリンク
-#: includes/class-formii-email-notification.php:1062
-#: includes/class-formii-email-notification.php:1157
+#: includes/class-formii-email-notification.php:1066
+#: includes/class-formii-email-notification.php:1161
+#, php-format
 msgid "Powered by %s"
 msgstr ""
 
-#: includes/class-formii-email-notification.php:1238
+#: includes/class-formii-email-notification.php:1279
 #: includes/class-formii-shortcode.php:444
 #: build/admin/inquiry-list.js:1
 #: src/admin/components/InquiryDetailModal.jsx:361
 msgid "Agreed"
 msgstr ""
 
-#: includes/class-formii-email-notification.php:1287
-#: includes/class-formii-email-notification.php:1288
+#: includes/class-formii-email-notification.php:1328
+#: includes/class-formii-email-notification.php:1329
 #: includes/class-formii-privacy.php:221
 #: build/admin/inquiry-list.js:6
 #: src/admin/pages/InquiryListPage.jsx:716
 msgid "Name"
 msgstr ""
 
-#: includes/class-formii-email-notification.php:1291
+#: includes/class-formii-email-notification.php:1332
 msgid "Phone number"
 msgstr ""
 
-#: includes/class-formii-email-notification.php:1292
+#: includes/class-formii-email-notification.php:1333
 msgid "Company name"
 msgstr ""
 
-#: includes/class-formii-email-notification.php:1293
+#: includes/class-formii-email-notification.php:1334
 msgid "Subject"
 msgstr ""
 
-#: includes/class-formii-email-notification.php:1294
-#: includes/class-formii-email-notification.php:1295
-#: includes/class-formii-email-notification.php:1296
+#: includes/class-formii-email-notification.php:1335
+#: includes/class-formii-email-notification.php:1336
+#: includes/class-formii-email-notification.php:1337
 msgid "Inquiry content"
 msgstr ""
 
-#: includes/class-formii-email-notification.php:1297
+#: includes/class-formii-email-notification.php:1338
 #: build/admin/form-builder.js:3
 #: build/admin/form-builder.js:4
 #: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:238
@@ -437,7 +446,7 @@ msgstr ""
 msgid "Address"
 msgstr ""
 
-#: includes/class-formii-email-notification.php:1298
+#: includes/class-formii-email-notification.php:1339
 #: public/partials/form-display.php:572
 #: build/admin/form-builder.js:4
 #: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:506
@@ -445,11 +454,11 @@ msgstr ""
 msgid "Prefecture"
 msgstr ""
 
-#: includes/class-formii-email-notification.php:1299
+#: includes/class-formii-email-notification.php:1340
 msgid "Category"
 msgstr ""
 
-#: includes/class-formii-email-notification.php:1300
+#: includes/class-formii-email-notification.php:1341
 msgid "Inquiry type"
 msgstr ""
 
@@ -510,12 +519,14 @@ msgstr ""
 #: includes/class-formii-form-handler.php:750
 #: includes/class-formii-form-handler.php:786
 #: includes/class-formii-form-handler.php:850
+#, php-format
 msgid "%s is required."
 msgstr ""
 
 #. translators: %s: フィールド名
 #: includes/class-formii-form-handler.php:592
 #: includes/class-formii-form-handler.php:901
+#, php-format
 msgid "%s contains an invalid selection."
 msgstr ""
 
@@ -526,11 +537,13 @@ msgstr ""
 
 #. translators: %s: フィールド名
 #: includes/class-formii-form-handler.php:637
+#, php-format
 msgid "Please enter %s in full-width katakana."
 msgstr ""
 
 #. translators: %s: フィールド名
 #: includes/class-formii-form-handler.php:687
+#, php-format
 msgid "Please enter a valid date for %s."
 msgstr ""
 
@@ -538,11 +551,13 @@ msgstr ""
 #: includes/class-formii-form-handler.php:755
 #: includes/class-formii-form-handler.php:957
 #: includes/class-formii-form-handler.php:971
+#, php-format
 msgid "%s format is invalid."
 msgstr ""
 
 #. translators: %s: フィールド名
 #: includes/class-formii-form-handler.php:837
+#, php-format
 msgid "%s does not match the confirmation input."
 msgstr ""
 
@@ -557,11 +572,13 @@ msgstr ""
 #. translators: %s: フィールド名
 #: includes/class-formii-form-handler.php:989
 #: includes/class-formii-form-handler.php:1004
+#, php-format
 msgid "Please enter a valid phone number for %s."
 msgstr ""
 
 #. translators: %s: フィールド名
 #: includes/class-formii-form-handler.php:1017
+#, php-format
 msgid "Please enter a number for %s."
 msgstr ""
 
@@ -661,6 +678,7 @@ msgstr ""
 #. translators: %s: フィールドタイプ名
 #: includes/class-formii-rest-api.php:380
 #: includes/class-formii-rest-api.php:639
+#, php-format
 msgid "Field type \"%s\" is not available in your current plan. Please upgrade to use this field."
 msgstr ""
 
@@ -673,8 +691,8 @@ msgstr ""
 #: src/admin/components/FormBuilder/FormSettings.jsx:96
 #: src/admin/pages/FormBuilderPage.jsx:94
 #: src/admin/pages/FormEditorPage.jsx:140
-#: src/admin/pages/FormEditorPage.jsx:206
-#: src/admin/pages/FormEditorPage.jsx:819
+#: src/admin/pages/FormEditorPage.jsx:207
+#: src/admin/pages/FormEditorPage.jsx:821
 msgid "Submit"
 msgstr ""
 
@@ -693,9 +711,9 @@ msgstr ""
 #: src/admin/components/ThanksPageSettings.jsx:61
 #: src/admin/pages/FormBuilderPage.jsx:102
 #: src/admin/pages/FormEditorPage.jsx:141
-#: src/admin/pages/FormEditorPage.jsx:153
-#: src/admin/pages/FormEditorPage.jsx:209
-#: src/admin/pages/FormEditorPage.jsx:228
+#: src/admin/pages/FormEditorPage.jsx:154
+#: src/admin/pages/FormEditorPage.jsx:210
+#: src/admin/pages/FormEditorPage.jsx:230
 msgid "Thank you for your inquiry."
 msgstr ""
 
@@ -707,7 +725,7 @@ msgstr ""
 #: includes/class-formii-rest-api.php:580
 #: includes/class-formii-rest-api.php:734
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:465
+#: src/admin/pages/FormEditorPage.jsx:467
 msgid "Form not found"
 msgstr ""
 
@@ -837,6 +855,7 @@ msgstr ""
 
 #. translators: date format for the birthdate confirmation — %y = year, %m = month, %d = day.
 #: includes/class-formii-shortcode.php:432
+#, php-format
 msgid "%y-%m-%d"
 msgstr ""
 
@@ -872,21 +891,25 @@ msgstr ""
 
 #. translators: %s: 最小値
 #: includes/class-formii-shortcode.php:447
+#, php-format
 msgid "Please enter a number greater than or equal to %s"
 msgstr ""
 
 #. translators: %s: 最大値
 #: includes/class-formii-shortcode.php:449
+#, php-format
 msgid "Please enter a number less than or equal to %s"
 msgstr ""
 
 #. translators: %s: 選べる最初の日付
 #: includes/class-formii-shortcode.php:451
+#, php-format
 msgid "Please enter a date on or after %s"
 msgstr ""
 
 #. translators: %s: 選べる最後の日付
 #: includes/class-formii-shortcode.php:453
+#, php-format
 msgid "Please enter a date on or before %s"
 msgstr ""
 
@@ -897,17 +920,20 @@ msgstr ""
 #. translators: %d: 最小文字数
 #: includes/class-formii-shortcode.php:456
 #: includes/class-formii-validator.php:268
+#, php-format
 msgid "Please enter at least %d characters"
 msgstr ""
 
 #. translators: %d: 最大文字数
 #: includes/class-formii-shortcode.php:458
 #: includes/class-formii-validator.php:275
+#, php-format
 msgid "Please enter no more than %d characters"
 msgstr ""
 
 #. translators: %d: 最大ファイルサイズ（MB）
 #: includes/class-formii-shortcode.php:460
+#, php-format
 msgid "File size must be less than %dMB."
 msgstr ""
 
@@ -922,6 +948,7 @@ msgstr ""
 #. translators: %s: 有効なタイプのリスト
 #: includes/class-formii-thanks-page-settings.php:92
 #: includes/class-formii-thanks-page-settings.php:113
+#, php-format
 msgid "Invalid thanks page type. Valid values: %s"
 msgstr ""
 
@@ -1269,6 +1296,7 @@ msgstr ""
 
 #. translators: %s: field label of the email confirmation field.
 #: public/partials/form-display.php:787
+#, php-format
 msgid "%s (confirmation)"
 msgstr ""
 
@@ -1416,6 +1444,7 @@ msgstr ""
 #. translators: %d = form count
 #: build/admin/form-builder.js:2
 #: src/admin/pages/FormBuilderPage.jsx:288
+#, js-format
 msgid "%d form(s)"
 msgstr ""
 
@@ -1434,7 +1463,7 @@ msgstr ""
 #: build/admin/form-builder.js:2
 #: build/admin/form-builder.js:4
 #: src/admin/pages/FormBuilderPage.jsx:310
-#: src/admin/pages/FormEditorPage.jsx:759
+#: src/admin/pages/FormEditorPage.jsx:761
 msgid "Shortcode"
 msgstr ""
 
@@ -1460,7 +1489,7 @@ msgstr ""
 #: build/admin/form-builder.js:2
 #: build/admin/form-builder.js:4
 #: src/admin/pages/FormBuilderPage.jsx:174
-#: src/admin/pages/FormEditorPage.jsx:391
+#: src/admin/pages/FormEditorPage.jsx:393
 msgid "Failed to update status"
 msgstr ""
 
@@ -1477,14 +1506,14 @@ msgstr ""
 #: build/admin/form-builder.js:2
 #: build/admin/form-builder.js:4
 #: src/admin/pages/FormBuilderPage.jsx:408
-#: src/admin/pages/FormEditorPage.jsx:735
+#: src/admin/pages/FormEditorPage.jsx:737
 msgid "Active"
 msgstr ""
 
 #: build/admin/form-builder.js:2
 #: build/admin/form-builder.js:4
 #: src/admin/pages/FormBuilderPage.jsx:412
-#: src/admin/pages/FormEditorPage.jsx:736
+#: src/admin/pages/FormEditorPage.jsx:738
 msgid "Draft"
 msgstr ""
 
@@ -1516,6 +1545,7 @@ msgstr ""
 #. translators: %s = 削除するフォーム名
 #: build/admin/form-builder.js:3
 #: src/admin/pages/FormBuilderPage.jsx:483
+#, js-format
 msgid "Are you sure you want to delete \"%s\"? This action cannot be undone. Inquiries submitted through this form will be retained, but will be marked as \"(Deleted)\"."
 msgstr ""
 
@@ -1854,14 +1884,15 @@ msgstr ""
 #. translators: %s = フィールドの名称
 #: build/admin/form-builder.js:4
 #: src/admin/components/FormBuilder/FieldPalette.jsx:75
+#, js-format
 msgid "Add field: %s"
 msgstr ""
 
 #: build/admin/form-builder.js:4
 #: src/admin/components/FormBuilder/FieldPalette.jsx:109
-#: src/admin/pages/FormEditorPage.jsx:424
-#: src/admin/pages/FormEditorPage.jsx:630
-#: src/admin/pages/FormEditorPage.jsx:802
+#: src/admin/pages/FormEditorPage.jsx:426
+#: src/admin/pages/FormEditorPage.jsx:632
+#: src/admin/pages/FormEditorPage.jsx:804
 msgid "Fields"
 msgstr ""
 
@@ -2340,7 +2371,7 @@ msgstr ""
 
 #: build/admin/form-builder.js:4
 #: src/admin/components/FormBuilder/FieldEditorPlaceholder.jsx:76
-#: src/admin/pages/FormEditorPage.jsx:851
+#: src/admin/pages/FormEditorPage.jsx:853
 msgid "Tips"
 msgstr ""
 
@@ -2468,51 +2499,66 @@ msgid "Auto-reply Email Subject"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FormSettings.jsx:231
+#: src/admin/components/FormBuilder/FormSettings.jsx:222
+msgid "The site name is added to the beginning of the subject automatically, like \"[Site Name] Subject\". You do not need to include it."
+msgstr ""
+
+#: build/admin/form-builder.js:4
+#: src/admin/components/FormBuilder/FormSettings.jsx:237
+msgid "Auto-reply Email Heading"
+msgstr ""
+
+#: build/admin/form-builder.js:4
+#: src/admin/components/FormBuilder/FormSettings.jsx:256
+msgid "Shown at the top of the email. Leave empty to use the default text. Available placeholders: {name}, {email}"
+msgstr ""
+
+#: build/admin/form-builder.js:4
+#: src/admin/components/FormBuilder/FormSettings.jsx:271
 msgid "Auto-reply Email Body"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FormSettings.jsx:246
+#: src/admin/components/FormBuilder/FormSettings.jsx:286
 msgid ""
 "Thank you for your inquiry.\n"
 "We will review your message and get back to you soon."
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FormSettings.jsx:253
+#: src/admin/components/FormBuilder/FormSettings.jsx:293
 msgid "Available placeholders: {name}, {email}, {message}"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FormSettings.jsx:268
+#: src/admin/components/FormBuilder/FormSettings.jsx:308
 msgid "Auto-reply Closing Text"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FormSettings.jsx:283
+#: src/admin/components/FormBuilder/FormSettings.jsx:323
 msgid ""
 "We will review your inquiry and a representative will contact you shortly.\n"
 "Thank you for your patience."
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FormSettings.jsx:290
+#: src/admin/components/FormBuilder/FormSettings.jsx:330
 msgid "Shown after the submitted content. Leave empty to use the default text. Available placeholders: {name}, {email}, {message}"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FormSettings.jsx:301
+#: src/admin/components/FormBuilder/FormSettings.jsx:341
 msgid "Notification Email Address"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FormSettings.jsx:311
+#: src/admin/components/FormBuilder/FormSettings.jsx:351
 msgid "admin@example.com"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FormSettings.jsx:314
+#: src/admin/components/FormBuilder/FormSettings.jsx:354
 msgid "Email address to receive inquiry notifications (comma-separated for multiple)"
 msgstr ""
 
@@ -2629,7 +2675,7 @@ msgstr ""
 
 #: build/admin/form-builder.js:4
 #: src/admin/pages/FormEditorPage.jsx:93
-#: src/admin/pages/FormEditorPage.jsx:598
+#: src/admin/pages/FormEditorPage.jsx:600
 msgid "Save Form"
 msgstr ""
 
@@ -2651,149 +2697,149 @@ msgid "You have reviewed the basic features of the form builder. You can reopen 
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:179
+#: src/admin/pages/FormEditorPage.jsx:180
 msgid "Failed to fetch form data"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:421
+#: src/admin/pages/FormEditorPage.jsx:423
 msgid "Basic"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:427
-#: src/admin/pages/FormEditorPage.jsx:642
+#: src/admin/pages/FormEditorPage.jsx:429
+#: src/admin/pages/FormEditorPage.jsx:644
 msgid "Preview"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:433
+#: src/admin/pages/FormEditorPage.jsx:435
 msgid "Loading form"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:491
-#: src/admin/pages/FormEditorPage.jsx:502
+#: src/admin/pages/FormEditorPage.jsx:493
+#: src/admin/pages/FormEditorPage.jsx:504
 msgid "Form name"
 msgstr ""
 
 #: build/admin/form-builder.js:4
 #: build/admin/settings.js:1
 #: src/admin/components/ui/SaveBar.jsx:80
-#: src/admin/pages/FormEditorPage.jsx:514
-#: src/admin/pages/FormEditorPage.jsx:597
+#: src/admin/pages/FormEditorPage.jsx:516
+#: src/admin/pages/FormEditorPage.jsx:599
 msgid "Saving…"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:523
+#: src/admin/pages/FormEditorPage.jsx:525
 msgid "Unsaved changes"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:533
+#: src/admin/pages/FormEditorPage.jsx:535
 msgid "Saved"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:537
+#: src/admin/pages/FormEditorPage.jsx:539
 msgid "Form saved"
 msgstr ""
 
 #: build/admin/form-builder.js:4
 #: build/admin/inquiry-list.js:6
-#: src/admin/pages/FormEditorPage.jsx:557
+#: src/admin/pages/FormEditorPage.jsx:559
 #: src/admin/pages/InquiryListPage.jsx:921
 msgid "Help"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:579
+#: src/admin/pages/FormEditorPage.jsx:581
 msgid "Back to forms"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:349
+#: src/admin/pages/FormEditorPage.jsx:351
 msgid "Could not save. Your changes are still here — try again."
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:606
+#: src/admin/pages/FormEditorPage.jsx:608
 msgid "Editor sections"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:682
+#: src/admin/pages/FormEditorPage.jsx:684
 msgid "Settings will not be applied until you click the Save button"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:692
+#: src/admin/pages/FormEditorPage.jsx:694
 msgid "Form summary"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:702
+#: src/admin/pages/FormEditorPage.jsx:704
 msgid "Publication Status"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:740
+#: src/admin/pages/FormEditorPage.jsx:742
 msgid "This form is publicly visible and accepting submissions."
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:744
+#: src/admin/pages/FormEditorPage.jsx:746
 msgid "This form is hidden from visitors and not accepting submissions. Only administrators can preview it."
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:771
+#: src/admin/pages/FormEditorPage.jsx:773
 msgid "Copy shortcode"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:782
+#: src/admin/pages/FormEditorPage.jsx:784
 msgid "Paste this shortcode into any page or post to embed the form."
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:797
+#: src/admin/pages/FormEditorPage.jsx:799
 msgid "Form Summary"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:812
+#: src/admin/pages/FormEditorPage.jsx:814
 msgid "Submit text"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:824
+#: src/admin/pages/FormEditorPage.jsx:826
 msgid "Auto-reply"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:829
+#: src/admin/pages/FormEditorPage.jsx:831
 msgid "On"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:833
+#: src/admin/pages/FormEditorPage.jsx:835
 msgid "Off"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:860
+#: src/admin/pages/FormEditorPage.jsx:862
 msgid "Add a notification email to receive inquiries instantly."
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:872
+#: src/admin/pages/FormEditorPage.jsx:874
 msgid "Enable the confirmation screen to let users review before submitting."
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:884
+#: src/admin/pages/FormEditorPage.jsx:886
 msgid "Switch to the Fields tab to add or reorder form fields."
 msgstr ""
 
@@ -2866,6 +2912,7 @@ msgstr ""
 #. translators: %d: 削除された添付ファイル数
 #: build/admin/inquiry-list.js:2
 #: src/admin/components/InquiryDetailModal.jsx:454
+#, js-format
 msgid "%d attachment(s) were automatically deleted after the retention period."
 msgstr ""
 
@@ -2942,6 +2989,7 @@ msgstr ""
 #. translators: %d = number of selected items
 #: build/admin/inquiry-list.js:3
 #: src/admin/components/InquiryList/BulkActions.jsx:55
+#, js-format
 msgid "%d selected"
 msgstr ""
 
@@ -2988,18 +3036,21 @@ msgstr ""
 #. translators: %d = number of matching inquiries
 #: build/admin/inquiry-list.js:4
 #: src/admin/pages/InquiryListPage.jsx:603
+#, js-format
 msgid "%d results"
 msgstr ""
 
 #. translators: 1: first item number, 2: last item number, 3: total item count
 #: build/admin/inquiry-list.js:5
 #: src/admin/pages/InquiryListPage.jsx:608
+#, js-format
 msgid "Showing %1$d–%2$d of %3$d"
 msgstr ""
 
 #. translators: %s = search keyword
 #: build/admin/inquiry-list.js:6
 #: src/admin/pages/InquiryListPage.jsx:638
+#, js-format
 msgid "“%s”"
 msgstr ""
 
@@ -3127,6 +3178,7 @@ msgstr ""
 #. translators: %s: 送信者名
 #: build/admin/inquiry-list.js:7
 #: src/admin/pages/InquiryListPage.jsx:1287
+#, js-format
 msgid "Delete the inquiry from \"%s\"? This cannot be undone."
 msgstr ""
 

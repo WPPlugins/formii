@@ -218,6 +218,46 @@ const FormSettings = ( {
 								'formii'
 							) }
 						/>
+						<p className="formii-form-help">
+							{ __(
+								'The site name is added to the beginning of the subject automatically, like "[Site Name] Subject". You do not need to include it.',
+								'formii'
+							) }
+						</p>
+					</div>
+				) }
+
+				{ /* 自動返信メール見出し */ }
+				{ formSettings.enableAutoReply && (
+					<div className="formii-form-group formii-form-group--indent">
+						<label
+							htmlFor="auto-reply-heading"
+							className="formii-form-label"
+						>
+							{ __( 'Auto-reply Email Heading', 'formii' ) }
+						</label>
+						<input
+							id="auto-reply-heading"
+							type="text"
+							className="formii-form-input"
+							value={ formSettings.autoReplyHeading || '' }
+							onChange={ ( e ) =>
+								handleChange(
+									'autoReplyHeading',
+									e.target.value
+								)
+							}
+							placeholder={ __(
+								'Thank you for your inquiry',
+								'formii'
+							) }
+						/>
+						<p className="formii-form-help">
+							{ __(
+								'Shown at the top of the email. Leave empty to use the default text. Available placeholders: {name}, {email}',
+								'formii'
+							) }
+						</p>
 					</div>
 				) }
 
