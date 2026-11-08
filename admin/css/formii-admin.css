@@ -950,6 +950,131 @@
 	line-height: 1.6;
 }
 
+.formii-empty-state__actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: var(--formii-space-2);
+}
+
+.formii-new-form {
+	position: relative;
+}
+
+.formii-new-form__chevron {
+	font-size: 10px;
+}
+
+/* 「新規フォーム」のドロップダウンメニュー。閉じている間はフォーカスも当たらない。 */
+.formii-new-form-menu {
+	outline: none;
+	position: absolute;
+	top: 100%;
+	right: 0;
+	z-index: 20;
+	min-width: 260px;
+	margin-top: var(--formii-space-1);
+	padding: var(--formii-space-1);
+	background: var(--formii-surface);
+	border: 1px solid var(--formii-border);
+	border-radius: var(--formii-radius-md);
+	box-shadow: var(--formii-shadow-3);
+	visibility: hidden;
+	opacity: 0;
+	transform: translateY(-4px);
+	transition:
+		opacity var(--formii-dur-fast) var(--formii-ease-standard),
+		transform var(--formii-dur-fast) var(--formii-ease-standard),
+		visibility 0s linear var(--formii-dur-fast);
+}
+
+.formii-new-form-menu.is-open {
+	visibility: visible;
+	opacity: 1;
+	transform: translateY(0);
+	transition:
+		opacity var(--formii-dur-fast) var(--formii-ease-standard),
+		transform var(--formii-dur-fast) var(--formii-ease-standard),
+		visibility 0s;
+}
+
+.formii-new-form-menu__item {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--formii-space-2);
+	width: 100%;
+	padding: var(--formii-space-2);
+	color: var(--formii-text);
+	font-size: 13px;
+	line-height: 1.4;
+	text-align: left;
+	white-space: nowrap;
+	background: transparent;
+	border: 0;
+	border-radius: var(--formii-radius-sm);
+	cursor: pointer;
+}
+
+.formii-new-form-menu__item i {
+	width: 16px;
+	margin-top: 2px;
+	color: var(--formii-text-sub);
+	text-align: center;
+}
+
+.formii-new-form-menu__text {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.formii-new-form-menu__desc {
+	color: var(--formii-text-sub);
+	font-size: 12px;
+}
+
+
+.formii-new-form-menu__item:hover,
+.formii-new-form-menu__item:focus {
+	background: var(--formii-surface-2);
+	outline: none;
+}
+
+.formii-new-form-menu__item:focus-visible {
+	outline: 2px solid var(--formii-accent);
+	outline-offset: -2px;
+}
+
+.formii-new-form-menu__item:disabled {
+	cursor: default;
+	opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.formii-new-form-menu,
+	.formii-new-form-menu.is-open {
+		transform: none;
+		transition: none;
+	}
+}
+
+@media screen and (max-width: 767px) {
+
+	/* 狭い画面では見出しが縦並びになり「新規フォーム」が左寄りになるため、右端ではなくボタンの左端にそろえる。 */
+	.formii-new-form-menu {
+		right: auto;
+		left: 0;
+		min-width: 0;
+		width: min(260px, calc(100vw - 120px));
+	}
+
+	.formii-new-form-menu__item {
+		white-space: normal;
+	}
+}
+
+
 /* ========================================
  * Dialog（FormiiDialog / ConfirmDialog 共通）
  *
@@ -2245,6 +2370,24 @@
 	flex: 1 1 auto;
 	min-width: 0;
 	font-weight: 500;
+}
+
+.formii-consent-policy-notice p {
+	margin: 0 0 4px;
+}
+
+/* お知らせ内の操作ボタン */
+.formii-notice__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 8px;
+}
+
+/* button と同じ大きさにそろえる（a は既定で content-box のため） */
+.formii-notice__actions a.formii-btn {
+	box-sizing: border-box;
+	text-decoration: none;
 }
 
 /* 閉じる（×）ボタン。控えめなアイコンボタンで右端に配置。 */

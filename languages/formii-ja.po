@@ -1,5 +1,5 @@
 # Japanese translation for Formii for WordPress
-# Copyright (C) 2026 SPIRALEDGE Inc.
+# Copyright (C) 2026 SPIRALEDGE Inc.,
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
@@ -30,16 +30,15 @@ msgstr ""
 
 #. Description of the plugin
 msgid ""
-"A contact form plugin for Japanese business sites. Drag-and-drop form builder, Japan-specific "
-"fields (phone auto-hyphenation, prefecture select, furigana, birthdate, and more), and built-in "
-"inquiry management."
+"A contact form plugin with a drag-and-drop form builder, a confirmation screen, and built-in "
+"inquiry management. Includes optional fields for Japanese forms, such as furigana and a 47-"
+"prefecture address field."
 msgstr ""
-"日本のビジネスサイト向けのお問い合わせフォームプラグイン。ドラッグ & ドロップのフォームビルダー、"
-"日本向けフィールド (電話番号の自動ハイフン、都道府県選択、フリガナ、生年月日ほか)、問い合わせ管理"
-"機能を備えています。"
+"ドラッグ & ドロップのフォームビルダー、確認画面、問い合わせ管理を備えたお問い合わせフォームプラグイ"
+"ンです。フリガナや47都道府県の住所欄など、日本のフォーム向けの入力項目も必要に応じて使えます。"
 
 #. Author of the plugin
-msgid "SPIRALEDGE Inc."
+msgid "SPIRALEDGE Inc.,"
 msgstr ""
 
 #. Author URI of the plugin
@@ -1201,11 +1200,11 @@ msgstr "建物名・部屋番号"
 msgid "Select prefecture"
 msgstr "都道府県を選択"
 
-#: public/partials/form-display.php:712
+#: public/partials/form-display.php:716
 msgid "I agree to the privacy policy"
 msgstr "プライバシーポリシーに同意します"
 
-#: public/partials/form-display.php:734
+#: public/partials/form-display.php:739
 msgid "privacy policy"
 msgstr "プライバシーポリシー"
 
@@ -1383,13 +1382,36 @@ msgstr "編集"
 msgid "No forms yet"
 msgstr "フォームがありません"
 
-#: build/admin/form-builder.js:2 src/admin/pages/FormBuilderPage.jsx:262
-msgid "Create your first contact form to get started."
-msgstr "最初のお問い合わせフォームを作成してください。"
+#: build/admin/form-builder.js:2 src/admin/pages/FormBuilderPage.jsx:276
+msgid ""
+"Start with a form that includes name, email, inquiry details, and more, or "
+"build your own from a blank form."
+msgstr "お名前、メールアドレス、問い合わせ詳細などが入ったフォームから始めるか、空のフォームから作成してください。"
 
-#: build/admin/form-builder.js:2 src/admin/pages/FormBuilderPage.jsx:273
-msgid "Create your first form"
-msgstr "最初のフォームを作成しましょう"
+#: build/admin/form-builder.js:2 src/admin/pages/FormBuilderPage.jsx:135
+msgid "Contact Form"
+msgstr "お問い合わせフォーム"
+
+#: build/admin/form-builder.js:2 src/admin/pages/FormBuilderPage.jsx:295
+msgid "Start with common fields"
+msgstr "よく使う項目入りで作成"
+
+#: build/admin/form-builder.js:2 src/admin/pages/FormBuilderPage.jsx:430
+msgid "Name, email, inquiry details, and more"
+msgstr "お名前、メールアドレス、問い合わせ詳細など"
+
+#: build/admin/form-builder.js:2 src/admin/pages/FormBuilderPage.jsx:308
+msgid "Start from a blank form"
+msgstr "空のフォームから作成"
+
+#: build/admin/form-builder.js:2 src/admin/pages/FormBuilderPage.jsx:455
+msgid "Add fields yourself"
+msgstr "項目を自分で追加します"
+
+#: build/admin/form-builder.js:2 src/admin/data/standardContactForm.js:29
+#: public/partials/form-display.php:716 src/admin/components/FormBuilder/FormPreview.jsx:428
+msgid "I agree to the {link}"
+msgstr "{link}に同意します"
 
 #: build/admin/form-builder.js:2 src/admin/pages/FormBuilderPage.jsx:478
 msgid "Delete Form"
@@ -1835,8 +1857,8 @@ msgid "e.g., .jpg,.png,.pdf"
 msgstr "例: .jpg,.png,.pdf"
 
 #: build/admin/form-builder.js:4 src/admin/components/FormBuilder/ValidationRules.jsx:267
-msgid "Specify file extensions separated by commas"
-msgstr "ファイル拡張子をカンマ区切りで指定してください"
+msgid "Specify file extensions separated by commas. If left blank, only JPG, PNG, GIF, PDF, and Word files can be attached. Types that WordPress blocks, such as HTML, cannot be attached by visitors even if specified."
+msgstr "ファイル拡張子をカンマ区切りで指定してください。未指定の場合に添付できるのは JPG、PNG、GIF、PDF、Word ファイルのみです。HTML など WordPress が許可していない形式は、指定しても訪問者は添付できません。"
 
 #: build/admin/form-builder.js:4 src/admin/components/FormBuilder/ValidationRules.jsx:277
 msgid "Maximum File Size (MB)"
@@ -2832,3 +2854,31 @@ msgstr "メールに「Powered by Formii」を表示"
 #: build/admin/settings.js:1 src/admin/pages/SettingsPage.jsx:292
 msgid "Configure basic settings, spam protection, statuses, and more."
 msgstr "基本設定・スパム対策・ステータスなど、各種設定を行います。"
+
+#: build/admin/form-builder.js:2 src/admin/components/FormBuilder/ConsentPolicyNotice.jsx:46
+msgid "The consent field has no link to a privacy policy, so visitors cannot read it before agreeing."
+msgstr "同意確認の項目にプライバシーポリシーへのリンクがありません。このままでは、訪問者は内容を読めないまま同意することになります。"
+
+#: build/admin/form-builder.js:2 src/admin/components/FormBuilder/ConsentPolicyNotice.jsx:20
+msgid "Link to this site's Privacy Policy page, or review the consent field."
+msgstr "このサイトのプライバシーポリシーページにリンクするか、同意確認の項目を見直してください。"
+
+#: build/admin/form-builder.js:2 src/admin/components/FormBuilder/ConsentPolicyNotice.jsx:25
+msgid "Set and publish a Privacy Policy page, then reload this screen, or review the consent field."
+msgstr "プライバシーポリシーページを設定して公開し、この画面を再読み込みするか、同意確認の項目を見直してください。"
+
+#: build/admin/form-builder.js:2 src/admin/components/FormBuilder/ConsentPolicyNotice.jsx:30
+msgid "Enter a privacy policy URL in the consent field, or change its consent text."
+msgstr "同意確認の項目にプライバシーポリシーの URL を入力するか、同意テキストを変更してください。"
+
+#: build/admin/form-builder.js:2 src/admin/components/FormBuilder/ConsentPolicyNotice.jsx:60
+msgid "Use this site's Privacy Policy page"
+msgstr "このサイトのプライバシーポリシーページを使う"
+
+#: build/admin/form-builder.js:2 src/admin/components/FormBuilder/ConsentPolicyNotice.jsx:76
+msgid "Open Privacy Settings"
+msgstr "プライバシー設定を開く"
+
+#: build/admin/form-builder.js:2 src/admin/components/FormBuilder/ConsentPolicyNotice.jsx:85
+msgid "Edit consent field"
+msgstr "同意確認の項目を編集"

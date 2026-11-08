@@ -344,6 +344,9 @@ class Formii_Email_Notification {
 		$sender_email = isset( $submission_data['sender_email'] ) ? esc_html( $submission_data['sender_email'] ) : '';
 		$inquiry_data = isset( $submission_data['inquiry_data'] ) ? $submission_data['inquiry_data'] : array();
 
+		$raw_sender_name     = isset( $submission_data['sender_name'] ) ? $submission_data['sender_name'] : '';
+		$sender_name_display = self::resolve_sender_name_display( $inquiry_data, $raw_sender_name );
+
 		/**
 		 * 添付ファイル情報。ファイル添付は有料機能のため Formii Pro が
 		 * `[ [ 'file_name' => ..., 'file_size' => ... ], ... ]` を返す（無料コアは空配列）。
@@ -399,6 +402,7 @@ class Formii_Email_Notification {
 										#<?php echo esc_html( $inquiry_id ); ?>
 									</td>
 								</tr>
+								<?php if ( $sender_name_display['show_row'] ) : ?>
 								<tr>
 									<th style="text-align: left; padding: 12px 0; border-bottom: 1px solid #eef0f3; color: #64748d; font-size: 13px; font-weight: 600; vertical-align: top;">
 										<?php echo esc_html__( 'Sender name', 'formii' ); ?>
@@ -407,6 +411,7 @@ class Formii_Email_Notification {
 										<?php echo esc_html( $sender_name ); ?>
 									</td>
 								</tr>
+								<?php endif; ?>
 								<tr>
 									<th style="text-align: left; padding: 12px 0; border-bottom: 1px solid #eef0f3; color: #64748d; font-size: 13px; font-weight: 600; vertical-align: top;">
 										<?php echo esc_html__( 'Email address', 'formii' ); ?>
@@ -418,9 +423,11 @@ class Formii_Email_Notification {
 									</td>
 								</tr>
 								<?php
+								$raw_sender_email      = isset( $submission_data['sender_email'] ) ? $submission_data['sender_email'] : '';
+								$sender_email_field_id = self::find_source_field_id( $inquiry_data, $raw_sender_email, array( 'email', 'email_confirm' ) );
 								foreach ( $inquiry_data as $field_id => $entry ) :
-									// 送信者名・メールアドレスは上部に表示済みのため重複を避ける。
-									if ( in_array( $field_id, array( 'sender_name', 'sender_email' ), true ) ) {
+									// 固定の行に出した送信者名・メールアドレスの取得元は、重複を避けるため除く。
+									if ( in_array( $field_id, array( 'sender_name', 'sender_email' ), true ) || $field_id === $sender_email_field_id || $field_id === $sender_name_display['skip_field_id'] ) {
 										continue;
 									}
 									// フィールド値は { label, value, type } 形式（Phase F 以降）。
@@ -503,6 +510,70 @@ class Formii_Email_Notification {
 	}
 
 	/**
+	 * 送信者情報の取得元になった入力フィールドの ID を返す。
+	 *
+	 * 管理者通知は送信者名とメールアドレスを固定の行で出すため、同じ入力値を
+	 * 項目一覧で繰り返さないよう取得元のフィールドを特定する。
+	 * 値が同じでも別の項目は別項目として残すため、最初に一致したものだけを返す。
+	 *
+	 * @param array  $inquiry_data 送信データの項目一覧.
+	 * @param string $value        エスケープ前の送信者情報の値.
+	 * @param array  $types        取得元として探すフィールドの型.
+	 * @return string|int|null フィールド ID。該当がなければ null.
+	 */
+	private static function find_source_field_id( $inquiry_data, $value, $types ) {
+		if ( '' === (string) $value ) {
+			return null;
+		}
+
+		foreach ( $inquiry_data as $field_id => $entry ) {
+			if ( is_array( $entry )
+				&& isset( $entry['type'], $entry['value'] )
+				&& in_array( $entry['type'], $types, true )
+				&& $value === $entry['value'] ) {
+				return $field_id;
+			}
+		}
+
+		return null;
+	}
+
+	/**
+	 * 送信者名の固定の行と、項目一覧から除くフィールドを決める。
+	 *
+	 * name 型が取得元なら固定の行に表示し、取得元の項目の行を除く。
+	 * text 型は会社名など氏名以外の場合もあるため、固定の行を表示せず、
+	 * ラベル付きの項目の行を残す。取得元がなければ固定の行に表示する。
+	 *
+	 * @param array  $inquiry_data 送信データの項目一覧.
+	 * @param string $sender_name  エスケープ前の送信者名.
+	 * @return array{show_row: bool, skip_field_id: string|int|null} 表示方法.
+	 */
+	private static function resolve_sender_name_display( $inquiry_data, $sender_name ) {
+		$field_id = self::find_source_field_id( $inquiry_data, $sender_name, array( 'name' ) );
+		if ( null !== $field_id ) {
+			return array(
+				'show_row'      => true,
+				'skip_field_id' => $field_id,
+			);
+		}
+
+		$text_field_id = self::find_source_field_id( $inquiry_data, $sender_name, array( 'text' ) );
+		// 予約キーは項目のループで必ず除かれるため、本文から値が消えないよう固定の行に残す。
+		if ( null !== $text_field_id && ! in_array( $text_field_id, array( 'sender_name', 'sender_email' ), true ) ) {
+			return array(
+				'show_row'      => false,
+				'skip_field_id' => null,
+			);
+		}
+
+		return array(
+			'show_row'      => true,
+			'skip_field_id' => null,
+		);
+	}
+
+	/**
 	 * 管理者通知メールのプレーンテキスト版を構築する。
 	 *
 	 * HTML 本文と同じ内容を、multipart/alternative の text/plain パート用に
@@ -533,11 +604,16 @@ class Formii_Email_Notification {
 		$lines[] = '';
 		$lines[] = $rule;
 		$lines[] = __( 'Inquiry ID', 'formii' ) . ': #' . $inquiry_id;
-		$lines[] = __( 'Sender name', 'formii' ) . ': ' . $sender_name;
+
+		$sender_name_display = self::resolve_sender_name_display( $inquiry_data, $sender_name );
+		if ( $sender_name_display['show_row'] ) {
+			$lines[] = __( 'Sender name', 'formii' ) . ': ' . $sender_name;
+		}
 		$lines[] = __( 'Email address', 'formii' ) . ': ' . $sender_email;
 
+		$sender_email_field_id = self::find_source_field_id( $inquiry_data, $sender_email, array( 'email', 'email_confirm' ) );
 		foreach ( $inquiry_data as $field_id => $entry ) {
-			if ( in_array( $field_id, array( 'sender_name', 'sender_email' ), true ) ) {
+			if ( in_array( $field_id, array( 'sender_name', 'sender_email' ), true ) || $field_id === $sender_email_field_id || $field_id === $sender_name_display['skip_field_id'] ) {
 				continue;
 			}
 			list( $field_label, $field_value ) = self::resolve_field_entry( $field_id, $entry );

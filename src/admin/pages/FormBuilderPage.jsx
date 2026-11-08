@@ -5,8 +5,9 @@
  * @license   https://www.gnu.org/licenses/gpl-2.0.html GPL v2 or later
  */
 
-import { useState, useEffect, useCallback } from '@wordpress/element';
+import { useState, useEffect, useCallback, useRef } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
+import { buildStandardContactFields } from '../data/standardContactForm';
 import ConfirmDialog from '../components/ConfirmDialog';
 import {
 	FormiiPageHero,
@@ -49,7 +50,13 @@ const FormBuilderPage = () => {
 	const [ forms, setForms ] = useState( [] );
 	const [ loading, setLoading ] = useState( true );
 	const [ error, setError ] = useState( null );
-	const [ creating, setCreating ] = useState( false );
+	const [ creating, setCreating ] = useState( null );
+	const [ newFormOpen, setNewFormOpen ] = useState( false );
+	const newFormRef = useRef( null );
+	const newFormMenuRef = useRef( null );
+	const openedByKeyboardRef = useRef( false );
+	const creatingRef = useRef( false );
+	const restoreFocusRef = useRef( false );
 	const [ deleting, setDeleting ] = useState( null );
 	const [ deleteConfirm, setDeleteConfirm ] = useState( null );
 	const [ togglingStatus, setTogglingStatus ] = useState( null );
@@ -76,8 +83,93 @@ const FormBuilderPage = () => {
 		fetchForms();
 	}, [ fetchForms ] );
 
-	const handleCreateForm = async () => {
-		setCreating( true );
+	useEffect( () => {
+		if ( ! newFormOpen ) {
+			return;
+		}
+		const handleMouseDown = ( event ) => {
+			if (
+				newFormRef.current &&
+				! newFormRef.current.contains( event.target )
+			) {
+				setNewFormOpen( false );
+			}
+		};
+		const handleKeyDown = ( event ) => {
+			if ( event.key === 'Escape' ) {
+				setNewFormOpen( false );
+				newFormRef.current?.querySelector( 'button' )?.focus();
+			}
+		};
+		document.addEventListener( 'mousedown', handleMouseDown );
+		document.addEventListener( 'keydown', handleKeyDown );
+		return () => {
+			document.removeEventListener( 'mousedown', handleMouseDown );
+			document.removeEventListener( 'keydown', handleKeyDown );
+		};
+	}, [ newFormOpen ] );
+
+	useEffect( () => {
+		if ( newFormOpen ) {
+			// マウスで開いたときは行を強調せず、キーボード操作の開始点をメニュー本体にする。
+			if ( openedByKeyboardRef.current ) {
+				newFormMenuRef.current
+					?.querySelector( '[role="menuitem"]' )
+					?.focus();
+			} else {
+				newFormMenuRef.current?.focus();
+			}
+		}
+	}, [ newFormOpen ] );
+
+	useEffect( () => {
+		if ( ! creating && restoreFocusRef.current ) {
+			restoreFocusRef.current = false;
+			newFormRef.current?.querySelector( 'button' )?.focus();
+		}
+	}, [ creating ] );
+
+	const handleMenuKeyDown = ( event ) => {
+		if ( event.key === 'Tab' ) {
+			setNewFormOpen( false );
+			return;
+		}
+		const items = Array.from(
+			newFormMenuRef.current.querySelectorAll( '[role="menuitem"]' )
+		);
+		const index = items.indexOf(
+			newFormMenuRef.current.ownerDocument.activeElement
+		);
+		let nextIndex;
+		switch ( event.key ) {
+			case 'ArrowDown':
+				nextIndex = ( index + 1 ) % items.length;
+				break;
+			case 'ArrowUp':
+				nextIndex =
+					index === -1
+						? items.length - 1
+						: ( index - 1 + items.length ) % items.length;
+				break;
+			case 'Home':
+				nextIndex = 0;
+				break;
+			case 'End':
+				nextIndex = items.length - 1;
+				break;
+			default:
+				return;
+		}
+		event.preventDefault();
+		items[ nextIndex ]?.focus();
+	};
+
+	const createForm = async ( kind, name, fields ) => {
+		if ( creatingRef.current ) {
+			return;
+		}
+		creatingRef.current = true;
+		setCreating( kind );
 		try {
 			const res = await fetch( `${ window.formiiAdmin.restUrl }forms`, {
 				method: 'POST',
@@ -86,10 +178,10 @@ const FormBuilderPage = () => {
 					'X-WP-Nonce': window.formiiAdmin.nonce,
 				},
 				body: JSON.stringify( {
-					name: __( 'New Form', 'formii' ),
+					name,
 					status: 'draft',
 					form_config: {
-						fields: [],
+						fields,
 						settings: {
 							submitButtonText: __( 'Submit', 'formii' ),
 							confirmationMessage: __(
@@ -114,16 +206,30 @@ const FormBuilderPage = () => {
 					message:
 						body.message || __( 'Failed to create form', 'formii' ),
 				} );
-				setCreating( false );
+				creatingRef.current = false;
+				setCreating( null );
 				return;
 			}
 			const created = await res.json();
 			window.location.href = `${ window.formiiAdmin.adminUrl }admin.php?page=formii-form-builder&action=edit&form_id=${ created.id }`;
 		} catch ( err ) {
 			setError( { message: err.message } );
-			setCreating( false );
+			creatingRef.current = false;
+			setCreating( null );
 		}
 	};
+
+	const handleCreateForm = () =>
+		createForm( 'blank', __( 'New Form', 'formii' ), [] );
+	const handleCreateStandardForm = () =>
+		createForm(
+			'standard',
+			__( 'Contact Form', 'formii' ),
+			buildStandardContactFields( {
+				siteLocale: window.formiiAdmin.siteLocale,
+				privacyPolicyUrl: window.formiiAdmin.privacyPolicyUrl,
+			} )
+		);
 
 	const handleEditForm = ( id ) => {
 		window.location.href = `${ window.formiiAdmin.adminUrl }admin.php?page=formii-form-builder&action=edit&form_id=${ id }`;
@@ -185,6 +291,37 @@ const FormBuilderPage = () => {
 		}
 	};
 
+	const createOptions = (
+		<>
+			<FormiiButton
+				variant="primary"
+				icon={
+					creating === 'standard'
+						? 'fa-solid fa-spinner fa-spin'
+						: 'fa-solid fa-wand-magic-sparkles'
+				}
+				onClick={ handleCreateStandardForm }
+				disabled={ !! creating }
+			>
+				{ creating === 'standard'
+					? __( 'Creating…', 'formii' )
+					: __( 'Start with common fields', 'formii' ) }
+			</FormiiButton>
+			<FormiiButton
+				variant="secondary"
+				icon={
+					creating === 'blank'
+						? 'fa-solid fa-spinner fa-spin'
+						: 'fa-solid fa-plus'
+				}
+				onClick={ handleCreateForm }
+				disabled={ !! creating }
+			>
+				{ __( 'Start from a blank form', 'formii' ) }
+			</FormiiButton>
+		</>
+	);
+
 	// 読み込み中も見出し・枠は残し、一覧領域だけをスケルトンにする（B-12）。
 	// 全画面をスピナーへ差し替えると、戻ったときに視線とフォーカスを失う。
 
@@ -236,20 +373,133 @@ const FormBuilderPage = () => {
 						>
 							{ __( 'Refresh', 'formii' ) }
 						</FormiiButton>
-						<FormiiButton
-							variant="primary"
-							icon={
-								creating
-									? 'fa-solid fa-spinner fa-spin'
-									: 'fa-solid fa-plus'
-							}
-							onClick={ handleCreateForm }
-							disabled={ creating }
-						>
-							{ creating
-								? __( 'Creating…', 'formii' )
-								: __( 'New Form', 'formii' ) }
-						</FormiiButton>
+						{ /* 初回読み込み後にメニューが消えないよう既存フォームがあるときだけ表示し、再取得中は一覧を保持する。 */ }
+						{ forms.length > 0 && (
+							<div className="formii-new-form" ref={ newFormRef }>
+								<FormiiButton
+									variant="primary"
+									icon={
+										creating
+											? 'fa-solid fa-spinner fa-spin'
+											: 'fa-solid fa-plus'
+									}
+									onClick={ ( event ) => {
+										openedByKeyboardRef.current =
+											event.detail === 0;
+										setNewFormOpen( ( open ) => ! open );
+									} }
+									onKeyDown={ ( event ) => {
+										if ( event.key === 'ArrowDown' ) {
+											event.preventDefault();
+											openedByKeyboardRef.current = true;
+											setNewFormOpen( true );
+										}
+									} }
+									disabled={ !! creating }
+									aria-haspopup="menu"
+									aria-expanded={ newFormOpen }
+									aria-controls="formii-new-form-options"
+								>
+									{ creating
+										? __( 'Creating…', 'formii' )
+										: __( 'New Form', 'formii' ) }
+									<i
+										className="fa-solid fa-chevron-down formii-new-form__chevron"
+										aria-hidden="true"
+									/>
+								</FormiiButton>
+								{ /* 閉じている間は CSS の visibility: hidden によりフォーカスも当たらない。 */ }
+								<div
+									id="formii-new-form-options"
+									className={ `formii-new-form-menu${ newFormOpen ? ' is-open' : '' }` }
+									role="menu"
+									tabIndex={ -1 }
+									aria-label={ __( 'New Form', 'formii' ) }
+									aria-hidden={ ! newFormOpen }
+									onKeyDown={ handleMenuKeyDown }
+									ref={ newFormMenuRef }
+								>
+									<button
+										type="button"
+										role="menuitem"
+										aria-labelledby="formii-new-form-common-label"
+										aria-describedby="formii-new-form-common-desc"
+										tabIndex={ -1 }
+										className="formii-new-form-menu__item"
+										disabled={ !! creating }
+										onClick={ () => {
+											setNewFormOpen( false );
+											handleCreateStandardForm();
+											restoreFocusRef.current = true;
+										} }
+									>
+										<i
+											className="fa-solid fa-wand-magic-sparkles"
+											aria-hidden="true"
+										/>
+										<span className="formii-new-form-menu__text">
+											<span
+												id="formii-new-form-common-label"
+												className="formii-new-form-menu__label"
+											>
+												{ __(
+													'Start with common fields',
+													'formii'
+												) }
+											</span>
+											<span
+												id="formii-new-form-common-desc"
+												className="formii-new-form-menu__desc"
+											>
+												{ __(
+													'Name, email, inquiry details, and more',
+													'formii'
+												) }
+											</span>
+										</span>
+									</button>
+									<button
+										type="button"
+										role="menuitem"
+										aria-labelledby="formii-new-form-blank-label"
+										aria-describedby="formii-new-form-blank-desc"
+										tabIndex={ -1 }
+										className="formii-new-form-menu__item"
+										disabled={ !! creating }
+										onClick={ () => {
+											setNewFormOpen( false );
+											handleCreateForm();
+											restoreFocusRef.current = true;
+										} }
+									>
+										<i
+											className="fa-solid fa-plus"
+											aria-hidden="true"
+										/>
+										<span className="formii-new-form-menu__text">
+											<span
+												id="formii-new-form-blank-label"
+												className="formii-new-form-menu__label"
+											>
+												{ __(
+													'Start from a blank form',
+													'formii'
+												) }
+											</span>
+											<span
+												id="formii-new-form-blank-desc"
+												className="formii-new-form-menu__desc"
+											>
+												{ __(
+													'Add fields yourself',
+													'formii'
+												) }
+											</span>
+										</span>
+									</button>
+								</div>
+							</div>
+						) }
 					</>
 				}
 			/>
@@ -260,18 +510,13 @@ const FormBuilderPage = () => {
 					icon="fa-solid fa-table-list"
 					title={ __( 'No forms yet', 'formii' ) }
 					description={ __(
-						'Create your first contact form to get started.',
+						'Start with a form that includes name, email, inquiry details, and more, or build your own from a blank form.',
 						'formii'
 					) }
 					action={
-						<FormiiButton
-							variant="primary"
-							icon="fa-solid fa-plus"
-							onClick={ handleCreateForm }
-							disabled={ creating }
-						>
-							{ __( 'Create your first form', 'formii' ) }
-						</FormiiButton>
+						<div className="formii-empty-state__actions">
+							{ createOptions }
+						</div>
 					}
 				/>
 			) : (

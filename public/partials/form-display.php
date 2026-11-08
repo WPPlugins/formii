@@ -15,12 +15,16 @@
  * @var array  $settings              フォーム設定
  * @var string $submit_button_text    送信ボタンテキスト
  * @var string $confirmation_message  確認メッセージ
+ * @var bool   $formii_confirmation_enabled  確認画面の有効・無効
  */
 
 // このファイルへの直接アクセスを防ぐ
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+
+// ショートコード以外（テスト用の描画ヘルパー等）から読み込まれた場合は未定義のため、有効として扱う。
+$formii_confirmation_enabled = isset( $formii_confirmation_enabled ) ? (bool) $formii_confirmation_enabled : true;
 
 // JS 無効時の通常 POST の送信結果（Formii_Form_Handler::consume_submission_result()）。
 // ショートコード以外（テスト用の描画ヘルパー等）から読み込まれた場合は未定義のため null とする。
@@ -51,7 +55,7 @@ $formii_result_values = 'error' === $formii_result_type && isset( $formii_result
 	<?php endif; ?>
 
 	<!-- フォーム本体 -->
-	<form class="formii-form" method="post" action="" enctype="multipart/form-data" data-form-id="<?php echo esc_attr( $form_id ); ?>" novalidate>
+	<form class="formii-form" method="post" action="" enctype="multipart/form-data" data-form-id="<?php echo esc_attr( $form_id ); ?>"<?php echo $formii_confirmation_enabled ? '' : ' data-confirmation="disabled"'; ?> novalidate>
 		<?php
 		// Nonceフィールド
 		Formii_Nonce::field( 'submit_form_' . $form_id );
@@ -707,10 +711,12 @@ $formii_result_values = 'error' === $formii_result_type && isset( $formii_result
 							break;
 
 						case 'consent':
+							$privacy_url = isset( $field['privacyUrl'] ) ? esc_url( $field['privacyUrl'] ) : '';
+							// URL があるときに既定文を使うと、リンクが文の後ろへ重ねて付くため {link} 入りの文にする.
+							$default_text = $privacy_url ? __( 'I agree to the {link}', 'formii' ) : __( 'I agree to the privacy policy', 'formii' );
 							$consent_text = isset( $field['consentText'] ) && '' !== $field['consentText']
 								? sanitize_text_field( $field['consentText'] )
-								: __( 'I agree to the privacy policy', 'formii' );
-							$privacy_url  = isset( $field['privacyUrl'] ) ? esc_url( $field['privacyUrl'] ) : '';
+								: $default_text;
 							?>
 							<label class="formii-consent-label">
 								<input
@@ -729,14 +735,11 @@ $formii_result_values = 'error' === $formii_result_type && isset( $formii_result
 									if ( $privacy_url ) {
 										$parts = explode( '{link}', $consent_text, 2 );
 										echo esc_html( $parts[0] );
-										?>
-										<a href="<?php echo esc_url( $privacy_url ); ?>" target="_blank" rel="noopener noreferrer">
-											<?php esc_html_e( 'privacy policy', 'formii' ); ?>
-										</a>
-										<?php
+										// リンクの前後に空白が入らないよう、改行を挟まずに出力する。
+										echo '<a href="' . esc_url( $privacy_url ) . '" target="_blank" rel="noopener noreferrer">' . esc_html( __( 'privacy policy', 'formii' ) ) . '</a>';
 										echo isset( $parts[1] ) ? esc_html( $parts[1] ) : '';
 									} else {
-										echo esc_html( $consent_text );
+										echo esc_html( str_replace( '{link}', __( 'privacy policy', 'formii' ), $consent_text ) );
 									}
 									?>
 								</span>
@@ -876,7 +879,9 @@ $formii_result_values = 'error' === $formii_result_type && isset( $formii_result
 	</form>
 
 	<?php
-	// 確認画面を読み込み
-	require plugin_dir_path( __FILE__ ) . 'form-confirmation.php';
+	// 確認画面を読み込み（フォーム設定で無効のときは出力しない）
+	if ( $formii_confirmation_enabled ) {
+		require plugin_dir_path( __FILE__ ) . 'form-confirmation.php';
+	}
 	?>
 </div>

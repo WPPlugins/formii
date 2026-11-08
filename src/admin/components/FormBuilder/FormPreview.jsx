@@ -420,10 +420,13 @@ const PreviewField = ( { field, allFields = [] } ) => {
 			</div>
 		);
 	} else if ( type === 'consent' ) {
+		const privacyUrl = String( field.privacyUrl || '' ).trim();
+		// URL があるときに既定文を使うと、リンクが文の後ろへ重ねて付くため {link} 入りの文にする。
 		const consentText =
 			field.consentText ||
-			__( 'I agree to the Privacy Policy', 'formii' );
-		const privacyUrl = field.privacyUrl || '';
+			( privacyUrl
+				? __( 'I agree to the {link}', 'formii' )
+				: __( 'I agree to the Privacy Policy', 'formii' ) );
 		control = (
 			<label htmlFor={ inputId } className="formii-consent-label">
 				<input
@@ -447,7 +450,10 @@ const PreviewField = ( { field, allFields = [] } ) => {
 							{ consentText.split( '{link}' )[ 1 ] || '' }
 						</>
 					) : (
-						consentText
+						consentText.replace(
+							'{link}',
+							__( 'Privacy Policy', 'formii' )
+						)
 					) }
 				</span>
 			</label>

@@ -4,7 +4,7 @@ Tags: contact form, form builder, inquiry management, confirmation, japanese
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.3.0
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -102,7 +102,7 @@ Formii Pro is a separate add-on that will be available from https://formii.net/ 
 
 This free plugin does **not** connect to any external services. All data stays in your WordPress site, and no outbound network requests are made.
 
-(Formii Pro, a separate add-on not distributed here, uses external services for some of its features — the zipcloud API for postal-code address auto-fill and Google reCAPTCHA v3 for spam protection. Those services are loaded only by Formii Pro, and their disclosure is provided with Formii Pro.)
+(Formii Pro, a separate add-on not distributed here, uses Google reCAPTCHA v3 for spam protection when it is enabled. That service is loaded only by Formii Pro, and its disclosure is provided with Formii Pro. Formii Pro's postal-code address auto-fill reads Japan Post postal code data bundled with Formii Pro and makes no external requests.)
 
 = Credits & Bundled Libraries =
 
@@ -148,7 +148,7 @@ All inquiry data is stored in your own WordPress database (`wp_formii_inquiries`
 
 = Does the address field work offline? =
 
-Yes. In the free plugin the prefecture list is bundled and the address field works entirely offline (no external requests). Postal-code **address auto-fill** — which looks up the address from the postal code — is a Formii Pro feature (Small Business plan and above) and uses an external API.
+Yes. In the free plugin the prefecture list is bundled and the address field works entirely offline (no external requests). Postal-code **address auto-fill** — which looks up the address from the postal code — is a Formii Pro feature (Small Business plan and above). It uses Japan Post postal code data bundled with Formii Pro, so it also works without external requests.
 
 = Does it work with PHP 8.x? =
 
@@ -167,6 +167,14 @@ Yes. The plugin follows WCAG 2.1 AA guidelines — keyboard navigation, ARIA att
 5. Settings — configure forms and notifications
 
 == Changelog ==
+
+= 1.4.0 =
+* New: create a form that already has common contact fields, or start from a blank form. The "New Form" button now opens a menu with both choices. The furigana field is added only when the site language is Japanese, and the new form is saved as a draft
+* New: the form editor shows a notice when a consent field has no privacy policy link. If the site has a privacy policy page, a button inserts its URL; otherwise, the notice links to the Privacy settings screen
+* Fixed: the confirmation screen is no longer shown when "Enable confirmation screen" is turned off
+* Fixed: admin notification emails no longer show the sender's email address and name twice. The sender name now comes from a name field before a text field
+* Fixed: consent text no longer shows `{link}` as is when no privacy policy URL is set, and extra spaces around the link are removed
+* Improved: the help text for allowed file types now says which types can be attached when the field is left blank
 
 = 1.3.0 =
 * New: the heading at the top of auto-reply emails can now be set per form in the form settings. Placeholders such as `{name}` are supported, and the default heading is used when it is left blank
@@ -204,6 +212,9 @@ Yes. The plugin follows WCAG 2.1 AA guidelines — keyboard navigation, ARIA att
 * Full GPL v2 license
 
 == Upgrade Notice ==
+
+= 1.4.0 =
+Fixes the confirmation screen appearing when it is turned off, and adds a ready-made contact form to start from.
 
 = 1.3.0 =
 Adds a per-form auto-reply heading and removes hidden fields from auto-reply emails.

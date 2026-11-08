@@ -16,6 +16,8 @@ import {
 } from '../components/ui';
 import ThanksPageSettings from '../components/ThanksPageSettings';
 import FormBuilder from '../components/FormBuilder';
+import ConsentPolicyNotice from '../components/FormBuilder/ConsentPolicyNotice';
+import { isConsentMissingPolicyLink } from '../data/standardContactForm';
 import FormSettings from '../components/FormBuilder/FormSettings';
 import { validateFormSettingsPanels } from '../data/formSettingsPanels';
 import FormPreview from '../components/FormBuilder/FormPreview';
@@ -131,6 +133,7 @@ const FormEditorPage = ( { formId } ) => {
 	const [ error, setError ] = useState( null );
 	const [ saveStatus, setSaveStatus ] = useState( 'saved' ); // 'saved' | 'dirty' | 'saving'
 	const [ savedAt, setSavedAt ] = useState( null );
+	const [ editFieldRequest, setEditFieldRequest ] = useState( null );
 	const [ activeTab, setActiveTab ] = useState( 'basic' );
 	const [ formName, setFormName ] = useState( '' );
 	const [ formStatus, setFormStatus ] = useState( 'draft' );
@@ -401,6 +404,24 @@ const FormEditorPage = ( { formId } ) => {
 		}
 	};
 
+	/** リンクが足りない同意確認の項目へ、サイトのポリシーページの URL を入れる */
+	const handleUseSitePolicy = () => {
+		const applyUrl = ( fields ) =>
+			fields.map( ( field ) =>
+				isConsentMissingPolicyLink( field )
+					? {
+							...field,
+							privacyUrl: window.formiiAdmin.privacyPolicyUrl,
+						}
+					: field
+			);
+		if ( formBuilderRef.current ) {
+			formBuilderRef.current.updateFields( applyUrl );
+		} else {
+			setFormFields( applyUrl );
+		}
+	};
+
 	/** ショートコードをクリップボードへコピー */
 	const handleCopyShortcode = () => {
 		if ( navigator.clipboard && navigator.clipboard.writeText ) {
@@ -469,6 +490,10 @@ const FormEditorPage = ( { formId } ) => {
 			</div>
 		);
 	}
+
+	const consentFieldMissingLink = formFields.find(
+		isConsentMissingPolicyLink
+	);
 
 	return (
 		<div className="formii-admin formii-editor-page">
@@ -647,6 +672,21 @@ const FormEditorPage = ( { formId } ) => {
 
 			{ /* ── タブコンテンツ ── */ }
 			<div className="formii-editor-content">
+				{ consentFieldMissingLink && ! isTourActive && (
+					<ConsentPolicyNotice
+						sitePolicyUrl={
+							window.formiiAdmin?.privacyPolicyUrl || ''
+						}
+						privacySettingsUrl={
+							window.formiiAdmin?.privacySettingsUrl || ''
+						}
+						onUseSitePolicy={ handleUseSitePolicy }
+						onEditField={ () => {
+							setActiveTab( 'fields' );
+							setEditFieldRequest( consentFieldMissingLink.id );
+						} }
+					/>
+				) }
 				{ activeTab === 'basic' && (
 					<div className="formii-editor-settings-layout">
 						{ /* メインカラム: 設定フォーム */ }
@@ -899,6 +939,10 @@ const FormEditorPage = ( { formId } ) => {
 				{ activeTab === 'fields' && (
 					<FormBuilder
 						ref={ formBuilderRef }
+						editFieldRequest={ editFieldRequest }
+						onEditFieldRequestHandled={ () =>
+							setEditFieldRequest( null )
+						}
 						fields={ displayedFields }
 						isTourActive={ isTourActive }
 						onFieldsChange={ ( newFields ) => {

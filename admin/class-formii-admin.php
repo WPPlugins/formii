@@ -242,6 +242,13 @@ class Formii_Admin {
 				'features'          => Formii_Plan_Limits::get_features_for_frontend(),
 			),
 		);
+		// 標準の問い合わせフォームの項目と同意文の決定、同意確認の案内に使うため、フォームビルダーにだけ渡す.
+		if ( 'form-builder' === $page ) {
+			$base['siteLocale']       = get_locale();
+			$base['privacyPolicyUrl'] = get_privacy_policy_url();
+			// 設定を変更できない人（マルチサイトのサイト管理者など）には、設定画面への導線を出さない.
+			$base['privacySettingsUrl'] = current_user_can( 'manage_privacy_options' ) ? admin_url( 'options-privacy.php' ) : '';
+		}
 
 		/**
 		 * 管理画面へ渡すデータを拡張する（Formii Pro がカスタムステータス等を足す）。

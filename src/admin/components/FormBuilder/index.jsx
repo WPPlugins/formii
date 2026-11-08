@@ -26,23 +26,48 @@ import FormCanvas from './FormCanvas';
 import FieldEditorSidebar from './FieldEditorSidebar';
 import FieldEditorPlaceholder from './FieldEditorPlaceholder';
 import ConfirmDialog from '../ConfirmDialog';
+import { createField } from '../../data/createField';
 
 /**
  * フォームビルダーメインコンポーネント
  *
- * @param {Object}   props                - コンポーネントプロパティ
- * @param {Array}    props.fields         - フィールド配列
- * @param {Function} props.onFieldsChange - フィールド変更ハンドラー
- * @param {boolean}  props.isTourActive   - スポットライトツアー実行中フラグ
+ * @param {Object}      props                           - コンポーネントプロパティ
+ * @param {Array}       props.fields                    - フィールド配列
+ * @param {Function}    props.onFieldsChange            - フィールド変更ハンドラー
+ * @param {boolean}     props.isTourActive              - スポットライトツアー実行中フラグ
+ * @param {string|null} props.editFieldRequest          - 編集する項目の ID
+ * @param {Function}    props.onEditFieldRequestHandled - 編集要求の処理完了ハンドラー
  * @return {Element} フォームビルダーコンポーネント
  */
 const FormBuilder = forwardRef(
-	( { fields = [], onFieldsChange, isTourActive = false }, ref ) => {
+	(
+		{
+			fields = [],
+			onFieldsChange,
+			isTourActive = false,
+			editFieldRequest = null,
+			onEditFieldRequestHandled,
+		},
+		ref
+	) => {
 		// ローカルステートは削除し、propsから直接使用
 
 		// UI状態
 		const [ activeId, setActiveId ] = useState( null );
 		const [ editingField, setEditingField ] = useState( null );
+
+		// 編集画面の案内から指定された項目を、編集パネルで開く。
+		useEffect( () => {
+			if ( ! editFieldRequest ) {
+				return;
+			}
+			const field = fields.find( ( f ) => f.id === editFieldRequest );
+			if ( field ) {
+				setEditingField( field );
+			}
+			onEditFieldRequestHandled?.();
+			// eslint-disable-next-line react-hooks/exhaustive-deps
+		}, [ editFieldRequest ] );
 
 		// ツアー中は最初のフィールドを自動選択し、フィールド設定パネル（適用ボタンを含む）を
 		// 常時DOMに存在させてハイライトできるようにする。ツアー終了時には、ツアーが自動選択した
@@ -142,86 +167,7 @@ const FormBuilder = forwardRef(
 		 */
 		const handleAddField = useCallback(
 			( fieldType ) => {
-				const defaultValidation = {
-					minLength: null,
-					maxLength: null,
-					pattern: null,
-					message: '',
-				};
-				// メール系（メール／入力確認付きメール）はメール書式パターンを既定投入。
-				if ( fieldType === 'email' || fieldType === 'email_confirm' ) {
-					defaultValidation.pattern =
-						'^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$';
-					defaultValidation.message = __(
-						'Please enter a valid email address',
-						'formii'
-					);
-				}
-
-				// 選択肢の既定値。gender は既定の性別選択肢を投入（編集可）。
-				let defaultOptions = null;
-				if (
-					fieldType === 'select' ||
-					fieldType === 'radio' ||
-					fieldType === 'checkbox'
-				) {
-					defaultOptions = [
-						{ label: __( 'Option 1', 'formii' ), value: 'option1' },
-					];
-				} else if ( fieldType === 'gender' ) {
-					// value=label にして確認画面・通知メールに選択肢名がそのまま出るようにする
-					// （radio 同様に保存値がそのまま表示されるため）。編集は可能。
-					const male = __( 'Male', 'formii' );
-					const female = __( 'Female', 'formii' );
-					const other = __( 'Other', 'formii' );
-					const noAnswer = __( 'Prefer not to say', 'formii' );
-					defaultOptions = [
-						{ label: male, value: male },
-						{ label: female, value: female },
-						{ label: other, value: other },
-						{ label: noAnswer, value: noAnswer },
-					];
-				}
-
-				// 複合の姓名/フリガナはサブラベルの既定値を投入。フリガナは既定でカタカナ限定。
-				// サブフィールドごとのプレースホルダーは任意のため空で初期化する。
-				let subLabels = null;
-				let subPlaceholders = null;
-				let kanaOnly;
-				if ( fieldType === 'name' ) {
-					subLabels = {
-						last: __( 'Last name', 'formii' ),
-						first: __( 'First name', 'formii' ),
-					};
-					subPlaceholders = { last: '', first: '' };
-				} else if ( fieldType === 'furigana' ) {
-					subLabels = {
-						last: __( 'Last name (kana)', 'formii' ),
-						first: __( 'First name (kana)', 'formii' ),
-					};
-					subPlaceholders = { last: '', first: '' };
-					kanaOnly = true;
-				}
-
-				const newField = {
-					id: `field_${ Date.now() }_${ Math.random()
-						.toString( 36 )
-						.substr( 2, 9 ) }`,
-					type: fieldType,
-					label: getDefaultLabel( fieldType ),
-					placeholder: '',
-					defaultValue: '',
-					required: false,
-					validation: defaultValidation,
-					options: defaultOptions,
-					...( subLabels ? { subLabels } : {} ),
-					...( subPlaceholders ? { subPlaceholders } : {} ),
-					...( kanaOnly !== undefined ? { kanaOnly } : {} ),
-					// 生年月日は開始年の既定を投入（終了年は未指定＝当年扱い）。
-					...( fieldType === 'birthdate'
-						? { birthYearStart: 1900 }
-						: {} ),
-				};
+				const newField = createField( fieldType );
 
 				onFieldsChange( [ ...fields, newField ] );
 
@@ -232,40 +178,6 @@ const FormBuilder = forwardRef(
 			},
 			[ fields, onFieldsChange ]
 		);
-
-		/**
-		 * フィールドタイプのデフォルトラベルを取得
-		 * @param {string} fieldType フィールドタイプ
-		 */
-		const getDefaultLabel = ( fieldType ) => {
-			const labels = {
-				text: __( 'Text', 'formii' ),
-				email: __( 'Email Address', 'formii' ),
-				email_confirm: __( 'Email Address', 'formii' ),
-				textarea: __( 'Inquiry Details', 'formii' ),
-				checkbox: __( 'Checkbox', 'formii' ),
-				radio: __( 'Radio Button', 'formii' ),
-				select: __( 'Select', 'formii' ),
-				gender: __( 'Gender', 'formii' ),
-				file: __( 'File Attachment', 'formii' ),
-				phone: __( 'Phone Number', 'formii' ),
-				address: __( 'Address', 'formii' ),
-				name: __( 'Full Name', 'formii' ),
-				furigana: __( 'Furigana', 'formii' ),
-				birthdate: __( 'Date of Birth', 'formii' ),
-				// 同意確認と Pro 型は、編集サイドバーの型名と同じ文言を既定ラベルにする。
-				consent: __( 'Consent', 'formii' ),
-				section: __( 'Section Header', 'formii' ),
-				hidden: __( 'Hidden Field', 'formii' ),
-				number: __( 'Number', 'formii' ),
-				date: __( 'Date', 'formii' ),
-				time: __( 'Time', 'formii' ),
-				datetime: __( 'Date & Time', 'formii' ),
-				confirmation: __( 'Confirmation', 'formii' ),
-				rating: __( 'Rating', 'formii' ),
-			};
-			return labels[ fieldType ] || __( 'Field', 'formii' );
-		};
 
 		/**
 		 * ドラッグ開始ハンドラー
@@ -372,6 +284,20 @@ const FormBuilder = forwardRef(
 
 		// "Save Form"クリック時に外部から呼び出されるフラッシュ関数
 		useImperativeHandle( ref, () => ( {
+			// 保存済みの項目に更新を当てる。編集パネルで開いている項目は、未適用の編集を
+			// 確定させずに同じ更新を重ね、「適用」の検証を通るまで未適用のまま残す。
+			updateFields: ( updater ) => {
+				const next = updater( fieldsRef.current );
+				onFieldsChange( next );
+				const pending = pendingSidebarEditRef.current;
+				if ( pending && editingField?.id === pending.id ) {
+					const [ updatedPending ] = updater( [ pending ] );
+					if ( updatedPending !== pending ) {
+						pendingSidebarEditRef.current = updatedPending;
+						setEditingField( updatedPending );
+					}
+				}
+			},
 			flushPendingEdits: () => {
 				// 未適用のサイドバー編集が無ければ、現在のフィールド配列をそのまま返す。
 				if ( ! pendingSidebarEditRef.current ) {

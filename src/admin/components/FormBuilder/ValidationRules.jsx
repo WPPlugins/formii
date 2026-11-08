@@ -265,7 +265,7 @@ const ValidationRules = ( { validation, fieldType, onChange } ) => {
 					/>
 					<p className="formii-form-help">
 						{ __(
-							'Specify file extensions separated by commas',
+							'Specify file extensions separated by commas. If left blank, only JPG, PNG, GIF, PDF, and Word files can be attached. Types that WordPress blocks, such as HTML, cannot be attached by visitors even if specified.',
 							'formii'
 						) }
 					</p>

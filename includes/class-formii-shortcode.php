@@ -217,6 +217,8 @@ class Formii_Shortcode {
 		$confirmation_message = isset( $settings['confirmationMessage'] ) && '' !== $settings['confirmationMessage']
 			? $settings['confirmationMessage']
 			: '';
+		// 確認画面の有効・無効。キーがない既存フォームは、管理画面の表示に合わせて有効として扱う。
+		$formii_confirmation_enabled = ! isset( $settings['enableConfirmation'] ) || wp_validate_boolean( $settings['enableConfirmation'] );
 
 		// JS 無効時の通常 POST の送信結果（リダイレクト先で一度だけ表示する）
 		$formii_result = Formii_Form_Handler::consume_submission_result( $form_id );

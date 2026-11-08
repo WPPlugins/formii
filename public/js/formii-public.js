@@ -710,6 +710,17 @@
 		const form = container.find( '.formii-form' );
 		const submitButton = container.find( '.formii-confirmation-submit' );
 
+		sendForm( container, form, submitButton );
+	}
+
+	/**
+	 * 送信ボタンをローディング表示にしてフォームを送信する
+	 *
+	 * @param {jQuery} container    フォームコンテナ
+	 * @param {jQuery} form         フォーム要素
+	 * @param {jQuery} submitButton 押された送信ボタン
+	 */
+	function sendForm( container, form, submitButton ) {
 		// 送信ボタンを無効化してローディング表示
 		submitButton.prop( 'disabled', true );
 		submitButton.find( '.formii-submit-text' ).hide();
@@ -827,8 +838,9 @@
 					}
 
 					// type='message'または無効URLの場合の処理（フォールバック含む）
-					// 確認画面を非表示
+					// 確認画面を非表示。確認画面が無効のフォームでは入力画面が残っているため、それも隠す。
 					container.find( '.formii-confirmation-screen' ).hide();
+					form.hide();
 
 					// サンクスページの「完了メッセージ」が設定されていれば、それを
 					// 成功メッセージとして表示に反映する（HTML可・サーバで wp_kses_post 済み）。
@@ -1071,8 +1083,19 @@
 					return false;
 				}
 
-				// 確認画面を表示
 				const container = form.closest( '.formii-form-container' );
+
+				// 確認画面が無効のフォームは、そのまま送信する
+				if ( form.attr( 'data-confirmation' ) === 'disabled' ) {
+					sendForm(
+						container,
+						form,
+						form.find( '.formii-form-submit' )
+					);
+					return false;
+				}
+
+				// 確認画面を表示
 				showConfirmationScreen( container );
 			} );
 

@@ -496,6 +496,7 @@ class Formii_Form_Handler {
 		$submission_data   = array();
 		$validation_errors = array();
 		$sender_name       = '';
+		$name_field_sender = '';
 		$sender_email      = '';
 
 		foreach ( $fields as $field ) {
@@ -644,11 +645,11 @@ class Formii_Form_Handler {
 
 				$full_name = trim( $last_name . ' ' . $first_name );
 
-				// 送信者名の自動抽出: 姓名（name）フィールドは自動返信メールの
-				// {name} プレースホルダー用の送信者名として採用する。text フィールドと
-				// 同様に、最初に見つかったものを優先する（フリガナは対象外）。
-				if ( 'name' === $field_type && empty( $sender_name ) ) {
-					$sender_name = $full_name;
+				// 送信者名の自動抽出: 姓名（name）フィールドは、自動返信メールの
+				// {name} プレースホルダーなどに使う送信者名として、text フィールドより
+				// 優先する。最初に入力されたものを採用する（フリガナは対象外）。
+				if ( 'name' === $field_type && empty( $name_field_sender ) && ! self::is_blank( $full_name ) ) {
+					$name_field_sender = $full_name;
 				}
 
 				$submission_data[ $field_name ] = array(
@@ -926,6 +927,10 @@ class Formii_Form_Handler {
 				__( 'There are errors in the input.', 'formii' ),
 				$validation_errors
 			);
+		}
+
+		if ( ! empty( $name_field_sender ) ) {
+			$sender_name = $name_field_sender;
 		}
 
 		return array(

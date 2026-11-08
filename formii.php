@@ -2,11 +2,11 @@
 /**
  * Plugin Name:       Formii
  * Plugin URI:        https://formii.net/
- * Description:       A contact form plugin for Japanese business sites. Drag-and-drop form builder, Japan-specific fields (phone auto-hyphenation, prefecture select, furigana, birthdate, and more), and built-in inquiry management.
- * Version:           1.3.0
+ * Description:       A contact form plugin with a drag-and-drop form builder, a confirmation screen, and built-in inquiry management. Includes optional fields for Japanese forms, such as furigana and a 47-prefecture address field.
+ * Version:           1.4.0
  * Requires at least: 6.6
  * Requires PHP:      8.0
- * Author:            SPIRALEDGE Inc.
+ * Author:            SPIRALEDGE Inc.,
  * Author URI:        https://spiraledge.jp
  * License:           GPL v2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
@@ -28,7 +28,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @since 1.0.0
  */
-define( 'FORMII_VERSION', '1.3.0' );
+define( 'FORMII_VERSION', '1.4.0' );
 
 /**
  * プラグインのルートディレクトリパス
