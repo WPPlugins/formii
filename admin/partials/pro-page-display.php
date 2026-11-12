@@ -20,8 +20,8 @@ $formii_sales_url = defined( 'FORMII_SALES_URL' ) ? FORMII_SALES_URL : 'https://
 /*
  * プランのティア構成。上位プランは下位を内包する。各ティアは「ターゲット層
  * （audience）」「訴求ヘッドライン（headline）」「解放される機能（features）」を持つ。
- * features は [ アイコン, 機能名, 説明 ]。auto_reply / 郵便番号自動補完は無料の
- * 標準機能のため、Pro 案内には含めない。
+ * features は [ アイコン, 機能名, 説明 ]。自動返信メールは無料の標準機能のため、
+ * Pro 案内には含めない。
  */
 $formii_pro_tiers = array(
 	array(
@@ -76,6 +76,16 @@ $formii_pro_tiers = array(
 				__( 'reCAPTCHA v3, honeypot, and rate limiting.', 'formii' ),
 			),
 			array(
+				'fa-solid fa-location-dot',
+				__( 'Postal code auto-fill', 'formii' ),
+				__( 'Fills in the address from the postal code, using Japan Post data bundled with Formii Pro.', 'formii' ),
+			),
+			array(
+				'fa-solid fa-keyboard',
+				__( 'Furigana auto-fill', 'formii' ),
+				__( 'Fills in furigana as visitors type their name.', 'formii' ),
+			),
+			array(
 				'fa-solid fa-calendar-check',
 				__( 'Submission period & capacity', 'formii' ),
 				__( 'Close forms automatically by date or once a set number of entries arrive.', 'formii' ),
@@ -105,6 +115,11 @@ $formii_pro_tiers = array(
 				'fa-solid fa-file-csv',
 				__( 'CSV export', 'formii' ),
 				__( 'Download your inquiries as a spreadsheet for analysis.', 'formii' ),
+			),
+			array(
+				'fa-solid fa-trash-can',
+				__( 'Inquiry retention', 'formii' ),
+				__( 'Automatically delete old inquiries with their attachments and memos, after an advance email notice.', 'formii' ),
 			),
 		),
 	),

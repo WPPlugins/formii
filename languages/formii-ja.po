@@ -172,6 +172,30 @@ msgid "reCAPTCHA v3, honeypot, and rate limiting."
 msgstr "reCAPTCHA v3、ハニーポット、レート制限。"
 
 #: admin/partials/pro-page-display.php:80
+msgid "Postal code auto-fill"
+msgstr "郵便番号の自動入力"
+
+#: admin/partials/pro-page-display.php:81
+msgid "Fills in the address from the postal code, using Japan Post data bundled with Formii Pro."
+msgstr "Formii Pro に同梱した日本郵便のデータから、住所を自動で入力します。"
+
+#: admin/partials/pro-page-display.php:120
+msgid "Inquiry retention"
+msgstr "問い合わせの保存期間"
+
+#: admin/partials/pro-page-display.php:121
+msgid "Automatically delete old inquiries with their attachments and memos, after an advance email notice."
+msgstr "期限を過ぎた問い合わせを、添付ファイルやメモごと自動で削除します。削除の前にメールで予告します。"
+
+#: admin/partials/pro-page-display.php:80
+msgid "Furigana auto-fill"
+msgstr "フリガナの自動入力"
+
+#: admin/partials/pro-page-display.php:81
+msgid "Fills in furigana as visitors type their name."
+msgstr "氏名を入力すると、フリガナが自動で入ります。"
+
+#: admin/partials/pro-page-display.php:80
 msgid "Submission period & capacity"
 msgstr "受付期間・定員の設定"
 
@@ -503,6 +527,11 @@ msgid "Please enter %s in full-width katakana."
 msgstr "%s は全角カタカナで入力してください。"
 
 #. translators: %s: フィールド名
+#: includes/class-formii-form-handler.php:644
+msgid "Please enter %s in full-width hiragana."
+msgstr "%s は全角ひらがなで入力してください。"
+
+#. translators: %s: フィールド名
 #: includes/class-formii-form-handler.php:687
 msgid "Please enter a valid date for %s."
 msgstr "%s には実在する日付を入力してください。"
@@ -826,6 +855,10 @@ msgstr "数値を入力してください。"
 #: includes/class-formii-shortcode.php:440
 msgid "Please enter in full-width katakana."
 msgstr "全角カタカナで入力してください。"
+
+#: includes/class-formii-shortcode.php:443
+msgid "Please enter in full-width hiragana."
+msgstr "全角ひらがなで入力してください。"
 
 #: includes/class-formii-shortcode.php:442
 msgid "Please select the year, month, and day."
@@ -1983,13 +2016,25 @@ msgstr "プレースホルダー (任意)"
 msgid "Set placeholder text shown inside each subfield. Leave blank for none."
 msgstr "各サブフィールド内に表示するプレースホルダーを設定します。空欄の場合は表示されません。"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:761
-msgid "Allow full-width katakana only"
-msgstr "全角カタカナのみ許可"
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:747
+msgid "Character type"
+msgstr "文字種"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:768
-msgid "Validates that the input contains only full-width katakana."
-msgstr "入力が全角カタカナのみかを検証します。"
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:776
+msgid "Katakana"
+msgstr "カタカナ"
+
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:779
+msgid "Hiragana"
+msgstr "ひらがな"
+
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:783
+msgid "No restriction"
+msgstr "指定しない"
+
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:790
+msgid "Input in the other kana is converted automatically."
+msgstr "もう一方のかなで入力された場合は、自動で変換します。"
 
 #: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:783
 msgid "Year Range"

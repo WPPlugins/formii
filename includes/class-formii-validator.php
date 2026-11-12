@@ -91,6 +91,49 @@ class Formii_Validator {
 	}
 
 	/**
+	 * 文字種設定を解決し、旧設定のみの場合は互換性を保つ。
+	 *
+	 * @param array $field フィールド設定。
+	 * @return string 文字種。
+	 */
+	public static function resolve_kana_type( array $field ): string {
+		if ( isset( $field['kanaType'] ) && in_array( $field['kanaType'], array( 'katakana', 'hiragana', 'any' ), true ) ) {
+			return $field['kanaType'];
+		}
+		return isset( $field['kanaOnly'] ) && false === $field['kanaOnly'] ? 'any' : 'katakana';
+	}
+
+	/**
+	 * ひらがな・長音記号・空白のみかを判定する。
+	 *
+	 * @param string $value チェックする文字列。
+	 * @return bool 空文字または許可された文字のみなら true。
+	 */
+	public static function is_hiragana( string $value ): bool {
+		if ( '' === $value ) {
+			return true;
+		}
+		return preg_match( '/^[\x{3041}-\x{3096}\x{309D}\x{309E}\x{30FC}\x{3000}\s]+$/u', $value ) === 1;
+	}
+
+	/**
+	 * 指定された文字種へかなを変換する。
+	 *
+	 * @param string $value     入力文字列。
+	 * @param string $kana_type 文字種。
+	 * @return string 変換後の文字列。
+	 */
+	public static function normalize_kana( string $value, string $kana_type ): string {
+		if ( 'katakana' === $kana_type ) {
+			return mb_convert_kana( $value, 'C', 'UTF-8' );
+		}
+		if ( 'hiragana' === $kana_type ) {
+			return mb_convert_kana( $value, 'c', 'UTF-8' );
+		}
+		return $value;
+	}
+
+	/**
 	 * 必須フィールドが空でないかチェック
 	 *
 	 * @since  1.0.0

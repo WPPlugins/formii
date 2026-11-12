@@ -40,6 +40,7 @@ class Formii_Plan_Limits {
 	const FEATURE_HONEYPOT             = 'honeypot';
 	const FEATURE_RATE_LIMIT           = 'rate_limit';
 	const FEATURE_POSTAL_CODE_AUTOFILL = 'postal_code_autofill';
+	const FEATURE_FURIGANA_AUTOFILL    = 'furigana_autofill';
 	const FEATURE_CONDITIONAL_LOGIC    = 'conditional_logic';
 	const FEATURE_CUSTOM_STATUS        = 'custom_status';
 	const FEATURE_FORM_AVAILABILITY    = 'form_availability';
@@ -56,9 +57,10 @@ class Formii_Plan_Limits {
 		self::FEATURE_AUTO_REPLY           => array( self::PLAN_FREE, self::PLAN_PERSONAL, self::PLAN_SMALL_BUSINESS, self::PLAN_BUSINESS ),
 		self::FEATURE_STAR_MARKING         => array( self::PLAN_PERSONAL, self::PLAN_SMALL_BUSINESS, self::PLAN_BUSINESS ),
 		self::FEATURE_ADVANCED_FIELDS      => array( self::PLAN_PERSONAL, self::PLAN_SMALL_BUSINESS, self::PLAN_BUSINESS ),
-		// 郵便番号→住所オートフィル＋都道府県→市区町村連動（zipcloud/HeartRails 使用）は
+		// 郵便番号→住所オートフィル（Pro に同梱した日本郵便データを使い、外部へは通信しない）は
 		// スモールビジネス以上の Pro 機能。無料版の住所は外部通信ゼロ（静的47都道府県＋テキスト）。
 		self::FEATURE_POSTAL_CODE_AUTOFILL => array( self::PLAN_SMALL_BUSINESS, self::PLAN_BUSINESS ),
+		self::FEATURE_FURIGANA_AUTOFILL    => array( self::PLAN_SMALL_BUSINESS, self::PLAN_BUSINESS ),
 		self::FEATURE_STATUS_MGMT          => array( self::PLAN_SMALL_BUSINESS, self::PLAN_BUSINESS ),
 		self::FEATURE_CSV_EXPORT           => array( self::PLAN_BUSINESS ),
 		self::FEATURE_INTERNAL_MEMO        => array( self::PLAN_SMALL_BUSINESS, self::PLAN_BUSINESS ),

@@ -45,6 +45,7 @@ const FieldEditorSidebar = ( {
 } ) => {
 	// フィールドの編集状態
 	const [ editedField, setEditedField ] = useState( field );
+	const legacyKanaType = editedField.kanaOnly === false ? 'any' : 'katakana';
 
 	// インラインバリデーションエラー
 	const [ errors, setErrors ] = useState( { label: '', options: '' } );
@@ -738,35 +739,55 @@ const FieldEditorSidebar = ( {
 									</p>
 								</div>
 								{ editedField.type === 'furigana' && (
-									<div className="formii-form-group formii-form-group--checkbox">
+									<div className="formii-form-group">
 										<label
-											htmlFor="field-kana-only"
-											className="formii-form-checkbox"
+											htmlFor="field-kana-type"
+											className="formii-form-label"
 										>
-											<input
-												id="field-kana-only"
-												type="checkbox"
-												checked={
-													editedField.kanaOnly !==
-													false
-												}
-												onChange={ ( e ) =>
-													handleFieldChange(
-														'kanaOnly',
-														e.target.checked
-													)
-												}
-											/>
-											<span>
+											{ __( 'Character type', 'formii' ) }
+										</label>
+										<select
+											id="field-kana-type"
+											className="formii-form-select"
+											value={
+												[
+													'katakana',
+													'hiragana',
+													'any',
+												].includes(
+													editedField.kanaType
+												)
+													? editedField.kanaType
+													: legacyKanaType
+											}
+											onChange={ ( e ) => {
+												handleFieldChange(
+													'kanaType',
+													e.target.value
+												);
+												handleFieldChange(
+													'kanaOnly',
+													e.target.value ===
+														'katakana'
+												);
+											} }
+										>
+											<option value="katakana">
+												{ __( 'Katakana', 'formii' ) }
+											</option>
+											<option value="hiragana">
+												{ __( 'Hiragana', 'formii' ) }
+											</option>
+											<option value="any">
 												{ __(
-													'Allow full-width katakana only',
+													'No restriction',
 													'formii'
 												) }
-											</span>
-										</label>
+											</option>
+										</select>
 										<p className="formii-form-help">
 											{ __(
-												'Validates that the input contains only full-width katakana.',
+												'Input in the other kana is converted automatically.',
 												'formii'
 											) }
 										</p>
@@ -882,7 +903,7 @@ const FieldEditorSidebar = ( {
 							</div>
 						) }
 
-						{ /* 住所: 郵便番号→住所オートフィル（zipcloud）は Formii Pro（Small
+						{ /* 住所: 郵便番号→住所オートフィルは Formii Pro（Small
 				     Business 以上）の機能へ移設したため、無料コアでは案内を出さない。
 				     Pro 有効時の案内は Pro 側が注入する。 */ }
 

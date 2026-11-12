@@ -4,7 +4,7 @@ Tags: contact form, form builder, inquiry management, confirmation, japanese
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.4.0
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -37,7 +37,7 @@ Use these optional fields when your form collects Japanese contact details:
 * Postal code field (auto-inserts hyphens as you type)
 * Phone number field (auto-inserts hyphens as you type)
 * Address field — postal code, a 47-prefecture select, and city / town / building inputs (all offline; the prefecture list is bundled)
-* Furigana field
+* Furigana field — choose katakana, hiragana, or no restriction; input in the other kana is converted automatically
 
 > **Note:** Postal-code **address auto-fill** (fills prefecture / city / town from the postal code) is part of **Formii Pro** (Small Business plan and above). The free plugin makes no external network requests.
 
@@ -96,7 +96,7 @@ It shows a notice only when it is needed — for example, when the auto-reply em
 
 = Formii Pro =
 
-Formii Pro is a separate add-on that will be available from https://formii.net/ (coming soon). It adds team workflow and extra field types on top of the free plugin: inquiry status tracking for your team (in progress / completed / spam, plus custom statuses), starred inquiries, advanced field types (date/time, number, rating, confirmation, section, hidden, file upload), internal memos, bulk operations, CSV export (UTF-8 & Shift_JIS), postal-code address auto-fill, spam protection (reCAPTCHA v3, honeypot, rate limiting), submission periods and capacity limits, and conditional logic. Formii Pro is optional — the free plugin above works fully on its own, with no limit on the number of forms.
+Formii Pro is a separate add-on that will be available from https://formii.net/ (coming soon). It adds team workflow and extra field types on top of the free plugin: inquiry status tracking for your team (in progress / completed / spam, plus custom statuses), starred inquiries, advanced field types (date/time, number, rating, confirmation, section, hidden, file upload), internal memos, bulk operations, CSV export (UTF-8 & Shift_JIS), postal-code address auto-fill, furigana auto-fill, spam protection (reCAPTCHA v3, honeypot, rate limiting), submission periods and capacity limits, inquiry retention (automatic deletion of old inquiries), and conditional logic. Formii Pro is optional — the free plugin above works fully on its own, with no limit on the number of forms.
 
 = External Services =
 
@@ -168,6 +168,10 @@ Yes. The plugin follows WCAG 2.1 AA guidelines — keyboard navigation, ARIA att
 
 == Changelog ==
 
+= 1.5.0 =
+* New: choose the character type of each furigana field: katakana, hiragana, or no restriction
+* Fixed: edits that were canceled or applied in the form builder no longer change what is saved
+
 = 1.4.0 =
 * New: create a form that already has common contact fields, or start from a blank form. The "New Form" button now opens a menu with both choices. The furigana field is added only when the site language is Japanese, and the new form is saved as a draft
 * New: the form editor shows a notice when a consent field has no privacy policy link. If the site has a privacy policy page, a button inserts its URL; otherwise, the notice links to the Privacy settings screen
@@ -212,6 +216,9 @@ Yes. The plugin follows WCAG 2.1 AA guidelines — keyboard navigation, ARIA att
 * Full GPL v2 license
 
 == Upgrade Notice ==
+
+= 1.5.0 =
+Adds a character type setting for furigana fields and fixes how canceled edits are saved in the form builder.
 
 = 1.4.0 =
 Fixes the confirmation screen appearing when it is turned off, and adds a ready-made contact form to start from.

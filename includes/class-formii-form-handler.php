@@ -628,14 +628,22 @@ class Formii_Form_Handler {
 					continue;
 				}
 
-				// フリガナはカタカナのみ許可（既定 ON。kanaOnly が明示 false のときのみ緩和）。
-				if ( 'furigana' === $field_type
-					&& ( ! isset( $field['kanaOnly'] ) || false !== $field['kanaOnly'] ) ) {
+				// フリガナは指定された文字種へ変換してから検証・保存する。
+				$kana_type = 'furigana' === $field_type ? Formii_Validator::resolve_kana_type( $field ) : 'any';
+				if ( 'any' !== $kana_type ) {
+					$last_name  = Formii_Validator::normalize_kana( $last_name, $kana_type );
+					$first_name = Formii_Validator::normalize_kana( $first_name, $kana_type );
 					foreach ( array( $last_name, $first_name ) as $kana_part ) {
-						if ( '' !== $kana_part && ! Formii_Validator::is_katakana( $kana_part ) ) {
+						$is_valid_kana = 'hiragana' === $kana_type
+							? Formii_Validator::is_hiragana( $kana_part )
+							: Formii_Validator::is_katakana( $kana_part );
+						if ( ! $is_valid_kana ) {
 							$validation_errors[ $field_id ] = sprintf(
-								/* translators: %s: フィールド名 */
-								__( 'Please enter %s in full-width katakana.', 'formii' ),
+								'hiragana' === $kana_type
+									/* translators: %s: フィールド名 */
+									? __( 'Please enter %s in full-width hiragana.', 'formii' )
+									/* translators: %s: フィールド名 */
+									: __( 'Please enter %s in full-width katakana.', 'formii' ),
 								$field_label
 							);
 							continue 2;

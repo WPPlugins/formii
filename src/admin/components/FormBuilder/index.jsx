@@ -329,6 +329,9 @@ const FormBuilder = forwardRef(
 					f.id === updatedField.id ? updatedField : f
 				);
 				onFieldsChange( newFields );
+				// 適用した内容は確定済みなので、保存時に再び反映しない。
+				// 残すと、適用後に同じ項目へ加えた変更を保存時に上書きしてしまう（#71）。
+				pendingSidebarEditRef.current = null;
 				// 保存後はプレースホルダーに戻る
 				setEditingField( null );
 			},
@@ -339,6 +342,8 @@ const FormBuilder = forwardRef(
 		 * サイドバーキャンセルハンドラー
 		 */
 		const handleCancelEdit = useCallback( () => {
+			// キャンセルした編集を、フォームの保存時に反映しない（#71）。
+			pendingSidebarEditRef.current = null;
 			// キャンセル時はプレースホルダーに戻る
 			setEditingField( null );
 		}, [] );

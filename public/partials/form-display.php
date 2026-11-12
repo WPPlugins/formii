@@ -215,6 +215,24 @@ $formii_result_values = 'error' === $formii_result_type && isset( $formii_result
 					<?php if ( $has_conditional ) : ?>
 					data-formii-conditional="<?php echo esc_attr( wp_json_encode( $field['conditional'] ) ); ?>"
 					<?php endif; ?>
+					<?php
+					/**
+					 * フィールドラッパーに追加する data 属性を絞り込む。
+					 *
+					 * @since 1.6.0
+					 * @param array $attributes 属性名 => 属性値。既定は空配列。
+					 * @param array $field      フィールド定義。
+					 * @param int   $form_id    フォーム ID。
+					 */
+					$formii_wrapper_attributes = apply_filters( 'formii_field_wrapper_attributes', array(), $field, (int) $form_id );
+					// 配列以外が返っても描画を壊さない。属性名は data-* だけを許可する。
+					foreach ( is_array( $formii_wrapper_attributes ) ? $formii_wrapper_attributes : array() as $formii_attr_name => $formii_attr_value ) {
+						if ( is_string( $formii_attr_name ) && is_scalar( $formii_attr_value )
+							&& preg_match( '/^data-[a-z0-9-]+$/', $formii_attr_name ) ) {
+							echo ' ' . esc_attr( $formii_attr_name ) . '="' . esc_attr( (string) $formii_attr_value ) . '"';
+						}
+					}
+					?>
 				>
 					<?php if ( $is_group ) : ?>
 						<span class="formii-form-label" id="<?php echo esc_attr( $group_label_id ); ?>">
@@ -438,10 +456,8 @@ $formii_result_values = 'error' === $formii_result_type && isset( $formii_result
 							// name="{field}[last]" / "[first]" で送られ、サーバで結合・検証する。
 							$formii_sub     = isset( $field['subLabels'] ) && is_array( $field['subLabels'] ) ? $field['subLabels'] : array();
 							$formii_is_kana = ( 'furigana' === $field_type );
-							// 全角カタカナ検証の要否。サーバ（class-formii-form-handler.php）と
-							// 同一条件: kanaOnly が明示 false のときのみ検証を無効化（既定 ON）。
-							$formii_kana_only = $formii_is_kana
-								&& ( ! isset( $field['kanaOnly'] ) || false !== $field['kanaOnly'] );
+							// サーバと同じ規則で旧設定から文字種を読み替える。
+							$formii_kana_type = $formii_is_kana ? Formii_Validator::resolve_kana_type( $field ) : 'any';
 							$formii_last      = ! empty( $formii_sub['last'] )
 								? sanitize_text_field( $formii_sub['last'] )
 								: ( $formii_is_kana ? __( 'Last name (kana)', 'formii' ) : __( 'Last name', 'formii' ) );
@@ -466,7 +482,7 @@ $formii_result_values = 'error' === $formii_result_type && isset( $formii_result
 										class="formii-form-input formii-composite-part"
 										data-formii-name-part="last"
 										<?php echo '' !== $formii_ph_last ? 'placeholder="' . esc_attr( $formii_ph_last ) . '"' : ''; ?>
-										<?php echo $formii_kana_only ? 'data-formii-kana="1"' : ''; ?>
+										<?php echo 'any' !== $formii_kana_type ? 'data-formii-kana="1" data-formii-kana-type="' . esc_attr( $formii_kana_type ) . '"' : ''; ?>
 										<?php echo $is_required ? 'required aria-required="true"' : ''; ?>
 										<?php echo ! empty( $aria_describedby ) ? 'aria-describedby="' . esc_attr( implode( ' ', $aria_describedby ) ) . '"' : ''; ?>
 										<?php echo $formii_has_error ? 'aria-invalid="true"' : ''; ?>
@@ -484,7 +500,7 @@ $formii_result_values = 'error' === $formii_result_type && isset( $formii_result
 										class="formii-form-input formii-composite-part"
 										data-formii-name-part="first"
 										<?php echo '' !== $formii_ph_first ? 'placeholder="' . esc_attr( $formii_ph_first ) . '"' : ''; ?>
-										<?php echo $formii_kana_only ? 'data-formii-kana="1"' : ''; ?>
+										<?php echo 'any' !== $formii_kana_type ? 'data-formii-kana="1" data-formii-kana-type="' . esc_attr( $formii_kana_type ) . '"' : ''; ?>
 										<?php echo $is_required ? 'required aria-required="true"' : ''; ?>
 										<?php echo ! empty( $aria_describedby ) ? 'aria-describedby="' . esc_attr( implode( ' ', $aria_describedby ) ) . '"' : ''; ?>
 										<?php echo $formii_has_error ? 'aria-invalid="true"' : ''; ?>
@@ -496,10 +512,10 @@ $formii_result_values = 'error' === $formii_result_type && isset( $formii_result
 
 						case 'address':
 							/*
-							 * 郵便番号→住所オートフィル＋都道府県→市区町村連動ドロップダウン
-							 * （zipcloud/HeartRails）は Formii Pro（Small Business+）の機能。
-							 * Pro が有効かつプランが許可する場合、拡張版の住所フィールド HTML で
-							 * 差し替える。無料版は下記の静的レンダリング（外部通信ゼロ）。
+							 * 郵便番号→住所オートフィルは Formii Pro（Small Business+）の機能で、
+							 * Pro が下記の住所フィールドに JS で自動入力を付け足す。
+							 * このフィルタは住所フィールドの HTML を差し替えたい拡張向け。
+							 * 無料版は下記の静的レンダリング（外部通信ゼロ）。
 							 */
 							$formii_address_override = apply_filters(
 								'formii_render_address_field',

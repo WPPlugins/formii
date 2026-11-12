@@ -1099,6 +1099,18 @@
 				showConfirmationScreen( container );
 			} );
 
+		// 欄を離れたとき、指定された文字種へかなを変換する。
+		$( '.formii-form' ).on(
+			'blur',
+			'input[data-formii-kana-type]',
+			function () {
+				const field = $( this );
+				const kanaType = field.attr( 'data-formii-kana-type' );
+				const value = field.val() || '';
+				field.val( convertKana( value, kanaType ) );
+			}
+		);
+
 		// リアルタイムバリデーション
 		$( '.formii-form' ).on( 'blur', 'input, textarea, select', function () {
 			validateField( $( this ) );
@@ -1154,6 +1166,27 @@
 				}
 			}
 		);
+	}
+
+	/**
+	 * 指定された文字種へかなを変換する。
+	 *
+	 * @param {string} value    入力値。
+	 * @param {string} kanaType かなの文字種。
+	 * @return {string} 変換後の入力値。
+	 */
+	function convertKana( value, kanaType ) {
+		if ( kanaType === 'katakana' ) {
+			return value.replace( /[ぁ-ゖ]/g, ( char ) =>
+				String.fromCharCode( char.charCodeAt( 0 ) + 0x60 )
+			);
+		}
+		if ( kanaType === 'hiragana' ) {
+			return value.replace( /[ァ-ヶ]/g, ( char ) =>
+				String.fromCharCode( char.charCodeAt( 0 ) - 0x60 )
+			);
+		}
+		return value;
 	}
 
 	/**
@@ -1299,11 +1332,12 @@
 			}
 		} );
 
-		// フリガナ（姓・名 2 入力の複合・全角カタカナ必須）のグループ検証。
+		// フリガナ（姓・名 2 入力の複合）のグループ検証。
 		// 個々の入力は data-formii-kana を持ち validateField ではスキップされるため、
-		// ここで必須・カタカナをまとめて検証し、単一のエラー要素に表示する。
-		// 判定はサーバ（Formii_Validator::is_katakana）と同じ許容集合に合わせる。
+		// ここで必須・文字種をまとめて検証し、単一のエラー要素に表示する。
+		// 判定はサーバ（Formii_Validator）と同じ許容集合に合わせる。
 		const formiiKatakana = /^[\u30A0-\u30FF\u3000\s]+$/;
+		const formiiHiragana = /^[ぁ-ゖゝゞー\s]+$/; // \s は全角空白（U+3000）も含む。
 		form.find( '.formii-name-group' ).each( function () {
 			const group = $( this );
 			// 姓名・フリガナ共通。姓/名の 2 入力を 1 グループとして検証し、単一の
@@ -1314,22 +1348,35 @@
 			if ( parts.length === 0 ) {
 				return;
 			}
-			// フリガナ（全角カタカナ必須）のみカタカナ検証を行う。
+			// 旧属性のみの欄は従来どおりカタカナとして検証する。
 			const isKana = parts.filter( '[data-formii-kana="1"]' ).length > 0;
+			const kanaType =
+				parts.first().attr( 'data-formii-kana-type' ) || 'katakana';
+			const kanaPattern =
+				kanaType === 'hiragana' ? formiiHiragana : formiiKatakana;
 			const wrapper = group.closest( '.formii-form-field' );
 			const fieldId = wrapper.attr( 'data-field-id' );
 			const errorEl = fieldId ? $( '#' + fieldId + '-error' ) : $();
 			const isGroupRequired = parts.filter( '[required]' ).length > 0;
 			// サーバ（class-formii-form-handler.php）に合わせ、必須のときは姓・名の
 			// 両方の入力を要求する（片方だけ入力・片方空も必須エラーにする）。
-			// カタカナ検証はフリガナの非空パートに対して行う。
+			// 文字種の検証はフリガナの非空パートに対して行う。
 			let anyEmpty = false;
 			let hasInvalidKana = false;
 			parts.each( function () {
+				const part = $( this );
+				if ( part.is( '[data-formii-kana-type]' ) ) {
+					part.val(
+						convertKana(
+							part.val() || '',
+							part.attr( 'data-formii-kana-type' )
+						)
+					);
+				}
 				const v = ( $( this ).val() || '' ).trim();
 				if ( v === '' ) {
 					anyEmpty = true;
-				} else if ( isKana && ! formiiKatakana.test( v ) ) {
+				} else if ( isKana && ! kanaPattern.test( v ) ) {
 					hasInvalidKana = true;
 				}
 			} );
@@ -1339,8 +1386,12 @@
 				msg = i18nMsg( 'required', 'This field is required' );
 			} else if ( hasInvalidKana ) {
 				msg = i18nMsg(
-					'invalidKatakana',
-					'Please enter in full-width katakana.'
+					kanaType === 'hiragana'
+						? 'invalidHiragana'
+						: 'invalidKatakana',
+					kanaType === 'hiragana'
+						? 'Please enter in full-width hiragana.'
+						: 'Please enter in full-width katakana.'
 				);
 			}
 

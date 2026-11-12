@@ -185,6 +185,30 @@ msgid "reCAPTCHA v3, honeypot, and rate limiting."
 msgstr ""
 
 #: admin/partials/pro-page-display.php:80
+msgid "Postal code auto-fill"
+msgstr ""
+
+#: admin/partials/pro-page-display.php:81
+msgid "Fills in the address from the postal code, using Japan Post data bundled with Formii Pro."
+msgstr ""
+
+#: admin/partials/pro-page-display.php:120
+msgid "Inquiry retention"
+msgstr ""
+
+#: admin/partials/pro-page-display.php:121
+msgid "Automatically delete old inquiries with their attachments and memos, after an advance email notice."
+msgstr ""
+
+#: admin/partials/pro-page-display.php:80
+msgid "Furigana auto-fill"
+msgstr ""
+
+#: admin/partials/pro-page-display.php:81
+msgid "Fills in furigana as visitors type their name."
+msgstr ""
+
+#: admin/partials/pro-page-display.php:80
 msgid "Submission period & capacity"
 msgstr ""
 
@@ -543,6 +567,12 @@ msgid "Please enter %s in full-width katakana."
 msgstr ""
 
 #. translators: %s: フィールド名
+#: includes/class-formii-form-handler.php:644
+#, php-format
+msgid "Please enter %s in full-width hiragana."
+msgstr ""
+
+#. translators: %s: フィールド名
 #: includes/class-formii-form-handler.php:688
 #, php-format
 msgid "Please enter a valid date for %s."
@@ -884,6 +914,10 @@ msgstr ""
 
 #: includes/class-formii-shortcode.php:442
 msgid "Please enter in full-width katakana."
+msgstr ""
+
+#: includes/class-formii-shortcode.php:443
+msgid "Please enter in full-width hiragana."
 msgstr ""
 
 #: includes/class-formii-shortcode.php:444
@@ -2332,13 +2366,28 @@ msgid "Set placeholder text shown inside each subfield. Leave blank for none."
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:761
-msgid "Allow full-width katakana only"
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:747
+msgid "Character type"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:768
-msgid "Validates that the input contains only full-width katakana."
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:776
+msgid "Katakana"
+msgstr ""
+
+#: build/admin/form-builder.js:4
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:779
+msgid "Hiragana"
+msgstr ""
+
+#: build/admin/form-builder.js:4
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:783
+msgid "No restriction"
+msgstr ""
+
+#: build/admin/form-builder.js:4
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:790
+msgid "Input in the other kana is converted automatically."
 msgstr ""
 
 #: build/admin/form-builder.js:4

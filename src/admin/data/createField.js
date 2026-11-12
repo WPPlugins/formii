@@ -114,7 +114,7 @@ export const createField = ( fieldType, overrides = {} ) => {
 		options: defaultOptions,
 		...( subLabels ? { subLabels } : {} ),
 		...( subPlaceholders ? { subPlaceholders } : {} ),
-		...( kanaOnly !== undefined ? { kanaOnly } : {} ),
+		...( kanaOnly !== undefined ? { kanaType: 'katakana', kanaOnly } : {} ),
 		// 生年月日は開始年の既定を投入（終了年は未指定＝当年扱い）。
 		...( fieldType === 'birthdate' ? { birthYearStart: 1900 } : {} ),
 		...overrides,

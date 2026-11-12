@@ -440,6 +440,7 @@ class Formii_Shortcode {
 					'invalidNumber'      => __( 'Please enter a number.', 'formii' ),
 					'invalidFormat'      => __( 'Invalid input format', 'formii' ),
 					'invalidKatakana'    => __( 'Please enter in full-width katakana.', 'formii' ),
+					'invalidHiragana'    => __( 'Please enter in full-width hiragana.', 'formii' ),
 					// 生年月日を一部だけ選んだとき（任意欄でも不完全な日付は送らせない）。
 					'incompleteDate'     => __( 'Please select the year, month, and day.', 'formii' ),
 					// 確認画面の同意チェック表示（メール・問い合わせ詳細と同じ文言）。
