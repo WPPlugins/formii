@@ -33,6 +33,7 @@ import InquiryDetailModal from '../components/InquiryDetailModal';
 import Pagination from '../components/Pagination';
 import { BulkActions } from '../components/InquiryList';
 import SpotlightTour from '../components/SpotlightTour';
+import { can } from '../data/capabilities';
 import { restFetch } from '../utils/restFetch';
 import {
 	FormiiPageHero,
@@ -77,6 +78,35 @@ const CORE_QUERY_KEYS = [
 	'date_from',
 	'date_to',
 ];
+
+/** URL から受け付ける未読/既読の絞り込み値。 */
+const URL_STATUS_VALUES = [ 'unread', 'read' ];
+
+/**
+ * URL のクエリから絞り込みの初期値を読む。
+ *
+ * ダッシュボードウィジェットなどから絞り込み済みの一覧を開くために使う。
+ * 未読/既読は決まった値だけを受け付ける。差し込みの絞り込みの値は検証せず、
+ * 無料コアの予約キー以外をすべて渡す。登録されていないキーは一覧 API の引数に
+ * 使われない。不正な値はサーバー側で判定され、一覧は0件になる。
+ *
+ * @param {string} search `window.location.search` の文字列
+ * @return {{status: string, extension: Object<string, string>}} 初期値
+ */
+const readInitialFilters = ( search ) => {
+	const params = new URLSearchParams( search );
+	const status = params.get( 'status' ) ?? '';
+	const extension = {};
+	params.forEach( ( value, key ) => {
+		if ( ! CORE_QUERY_KEYS.includes( key ) && '' !== value ) {
+			extension[ key ] = value;
+		}
+	} );
+	return {
+		status: URL_STATUS_VALUES.includes( status ) ? status : '',
+		extension,
+	};
+};
 
 /** ツアー中に問い合わせが0件の場合に一時表示するダミーデータ */
 const DUMMY_INQUIRIES = [
@@ -188,10 +218,16 @@ const InquiryListPage = () => {
 			{
 				target: '.formii-table__col-actions',
 				title: __( 'Actions', 'formii' ),
-				description: __(
-					'Use the Details button to open an inquiry, or the Delete button to remove it.',
-					'formii'
-				),
+				// 削除権限のない担当者には、削除ボタンを案内しない.
+				description: can( 'canDeleteInquiries' )
+					? __(
+							'Use the Details button to open an inquiry, or the Delete button to remove it.',
+							'formii'
+						)
+					: __(
+							'Use the Details button to open an inquiry.',
+							'formii'
+						),
 			},
 			{
 				target: null,
@@ -317,9 +353,15 @@ const InquiryListPage = () => {
 
 	const [ searchQuery, setSearchQuery ] = useState( '' );
 	const [ searchInput, setSearchInput ] = useState( '' );
-	const [ statusFilter, setStatusFilter ] = useState( '' );
+	// URL の絞り込み条件（初回の描画で一度だけ読む）。
+	const [ initialFilters ] = useState( () =>
+		readInitialFilters( window.location.search )
+	);
+	const [ statusFilter, setStatusFilter ] = useState( initialFilters.status );
 	// 差し込み口の絞り込み欄の値（key => 値）。
-	const [ extensionFilters, setExtensionFilters ] = useState( {} );
+	const [ extensionFilters, setExtensionFilters ] = useState(
+		initialFilters.extension
+	);
 	// 日付入力の即時表示用（入力のたびに更新）。
 	const [ dateFrom, setDateFrom ] = useState( '' );
 	const [ dateTo, setDateTo ] = useState( '' );
@@ -821,25 +863,27 @@ const InquiryListPage = () => {
 							>
 								{ __( 'Details', 'formii' ) }
 							</FormiiButton>
-							<FormiiButton
-								variant="ghost-danger"
-								icon={
-									deleting === inquiry.id
-										? 'fa-solid fa-spinner fa-spin'
-										: 'fa-solid fa-trash'
-								}
-								onClick={ () =>
-									handleDeleteClick(
-										inquiry.id,
-										inquiry.name
-									)
-								}
-								disabled={ deleting === inquiry.id }
-							>
-								{ deleting === inquiry.id
-									? __( 'Deleting…', 'formii' )
-									: __( 'Delete', 'formii' ) }
-							</FormiiButton>
+							{ can( 'canDeleteInquiries' ) && (
+								<FormiiButton
+									variant="ghost-danger"
+									icon={
+										deleting === inquiry.id
+											? 'fa-solid fa-spinner fa-spin'
+											: 'fa-solid fa-trash'
+									}
+									onClick={ () =>
+										handleDeleteClick(
+											inquiry.id,
+											inquiry.name
+										)
+									}
+									disabled={ deleting === inquiry.id }
+								>
+									{ deleting === inquiry.id
+										? __( 'Deleting…', 'formii' )
+										: __( 'Delete', 'formii' ) }
+								</FormiiButton>
+							) }
 						</div>
 					</td>
 				);
@@ -879,12 +923,14 @@ const InquiryListPage = () => {
 				'formii'
 			) }
 			action={
-				<a
-					className="formii-btn formii-btn--primary"
-					href={ createFormHref }
-				>
-					{ __( 'Create a form', 'formii' ) }
-				</a>
+				can( 'canManageForms' ) ? (
+					<a
+						className="formii-btn formii-btn--primary"
+						href={ createFormHref }
+					>
+						{ __( 'Create a form', 'formii' ) }
+					</a>
+				) : undefined
 			}
 		/>
 	);

@@ -23,6 +23,50 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Formii_Permissions {
 
 	/**
+	 * 問い合わせの閲覧・ステータス変更・メモ追加の権限.
+	 */
+	const CAP_HANDLE = 'formii_handle_inquiries';
+
+	/**
+	 * 問い合わせの削除と、他人のメモ削除の権限.
+	 */
+	const CAP_DELETE = 'formii_delete_inquiries';
+
+	/**
+	 * 問い合わせのエクスポートの権限.
+	 */
+	const CAP_EXPORT = 'formii_export_inquiries';
+
+	/**
+	 * 専用権限の一覧を返す
+	 *
+	 * @return string[]
+	 */
+	public static function all_caps() {
+		return array( self::CAP_HANDLE, self::CAP_DELETE, self::CAP_EXPORT );
+	}
+
+	/**
+	 * 管理者（manage_options）へ専用権限を付与する（user_has_cap のコールバック）
+	 *
+	 * 権限は DB へ書き込まず、判定のたびに付与する。
+	 *
+	 * @param  array $allcaps ユーザーが持つ権限の配列.
+	 * @return array 付与後の権限の配列
+	 */
+	public static function grant_admin_caps( $allcaps ) {
+		if ( ! is_array( $allcaps ) ) {
+			return $allcaps;
+		}
+		if ( ! empty( $allcaps['manage_options'] ) ) {
+			foreach ( self::all_caps() as $cap ) {
+				$allcaps[ $cap ] = true;
+			}
+		}
+		return $allcaps;
+	}
+
+	/**
 	 * 管理者権限をチェック
 	 *
 	 * @since  1.0.0
@@ -97,47 +141,47 @@ class Formii_Permissions {
 	}
 
 	/**
-	 * フォーム管理権限をチェック（管理者・編集者）
+	 * フォーム管理権限をチェック（管理者のみ）
 	 *
 	 * @since  1.0.0
 	 * @param  int|null $user_id ユーザーID（nullの場合は現在のユーザー）.
 	 * @return bool 権限がある場合true
 	 */
 	public static function can_manage_forms( $user_id = null ) {
-		return self::is_admin( $user_id ) || self::is_editor( $user_id );
+		return self::is_admin( $user_id );
 	}
 
 	/**
-	 * 問い合わせ閲覧権限をチェック（管理者・編集者・投稿者）
+	 * 問い合わせ閲覧権限をチェック（CAP_HANDLE）
 	 *
 	 * @since  1.0.0
 	 * @param  int|null $user_id ユーザーID（nullの場合は現在のユーザー）.
 	 * @return bool 権限がある場合true
 	 */
 	public static function can_view_inquiries( $user_id = null ) {
-		return self::is_admin( $user_id ) || self::is_editor( $user_id ) || self::is_author( $user_id );
+		return self::has_capability( self::CAP_HANDLE, $user_id );
 	}
 
 	/**
-	 * 問い合わせ編集権限をチェック（管理者・編集者）
+	 * 問い合わせ編集権限をチェック（CAP_HANDLE）
 	 *
 	 * @since  1.0.0
 	 * @param  int|null $user_id ユーザーID（nullの場合は現在のユーザー）.
 	 * @return bool 権限がある場合true
 	 */
 	public static function can_edit_inquiries( $user_id = null ) {
-		return self::is_admin( $user_id ) || self::is_editor( $user_id );
+		return self::has_capability( self::CAP_HANDLE, $user_id );
 	}
 
 	/**
-	 * 問い合わせ削除権限をチェック（管理者のみ）
+	 * 問い合わせ削除権限をチェック（CAP_DELETE）
 	 *
 	 * @since  1.0.0
 	 * @param  int|null $user_id ユーザーID（nullの場合は現在のユーザー）.
 	 * @return bool 権限がある場合true
 	 */
 	public static function can_delete_inquiries( $user_id = null ) {
-		return self::is_admin( $user_id );
+		return self::has_capability( self::CAP_DELETE, $user_id );
 	}
 
 	/**
@@ -152,32 +196,32 @@ class Formii_Permissions {
 	}
 
 	/**
-	 * エクスポート権限をチェック（管理者・編集者）
+	 * エクスポート権限をチェック（CAP_EXPORT）
 	 *
 	 * @since  1.0.0
 	 * @param  int|null $user_id ユーザーID（nullの場合は現在のユーザー）.
 	 * @return bool 権限がある場合true
 	 */
 	public static function can_export_data( $user_id = null ) {
-		return self::is_admin( $user_id ) || self::is_editor( $user_id );
+		return self::has_capability( self::CAP_EXPORT, $user_id );
 	}
 
 	/**
-	 * メモ追加権限をチェック（管理者・編集者・投稿者）
+	 * メモ追加権限をチェック（CAP_HANDLE）
 	 *
 	 * @since  1.0.0
 	 * @param  int|null $user_id ユーザーID（nullの場合は現在のユーザー）.
 	 * @return bool 権限がある場合true
 	 */
 	public static function can_add_memo( $user_id = null ) {
-		return self::is_admin( $user_id ) || self::is_editor( $user_id ) || self::is_author( $user_id );
+		return self::has_capability( self::CAP_HANDLE, $user_id );
 	}
 
 	/**
 	 * メモ削除権限をチェック
 	 *
-	 * 管理者は全てのメモを削除可能。
-	 * 編集者・投稿者は自分のメモのみ削除可能。
+	 * CAP_DELETE を持つユーザーは全てのメモを削除可能。
+	 * CAP_HANDLE のみのユーザーは自分のメモのみ削除可能。
 	 *
 	 * @since  1.0.0
 	 * @param  int      $memo_owner_id メモの作成者ユーザーID.
@@ -185,13 +229,11 @@ class Formii_Permissions {
 	 * @return bool 権限がある場合true
 	 */
 	public static function can_delete_memo( $memo_owner_id, $user_id = null ) {
-		// 管理者は全て削除可能
-		if ( self::is_admin( $user_id ) ) {
+		if ( self::has_capability( self::CAP_DELETE, $user_id ) ) {
 			return true;
 		}
 
-		// 編集者・投稿者は自分のメモのみ削除可能
-		if ( self::is_editor( $user_id ) || self::is_author( $user_id ) ) {
+		if ( self::has_capability( self::CAP_HANDLE, $user_id ) ) {
 			$current_user_id = $user_id === null ? get_current_user_id() : $user_id;
 			return absint( $memo_owner_id ) === absint( $current_user_id );
 		}

@@ -73,7 +73,7 @@ class Formii_Public {
 	 * @since 1.0.0
 	 */
 	public function enqueue_scripts() {
-		// 郵便番号自動入力は Formii Pro（Small Business+）へ移設。無料版は読み込まない。
+		// 郵便番号自動入力は Formii Pro（Personal+）へ移設。無料版は読み込まない。
 
 		// 電話番号フォーマットスクリプト
 		// アセット更新時に確実に再取得させるため filemtime をバージョンに用いる。

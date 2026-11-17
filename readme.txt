@@ -4,7 +4,7 @@ Tags: contact form, form builder, inquiry management, confirmation, japanese
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.5.0
+Stable tag: 1.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -39,7 +39,7 @@ Use these optional fields when your form collects Japanese contact details:
 * Address field — postal code, a 47-prefecture select, and city / town / building inputs (all offline; the prefecture list is bundled)
 * Furigana field — choose katakana, hiragana, or no restriction; input in the other kana is converted automatically
 
-> **Note:** Postal-code **address auto-fill** (fills prefecture / city / town from the postal code) is part of **Formii Pro** (Small Business plan and above). The free plugin makes no external network requests.
+> **Note:** Postal-code **address auto-fill** (fills prefecture / city / town from the postal code) is part of **Formii Pro** (Personal plan and above). The free plugin makes no external network requests.
 
 **Validation**
 
@@ -96,7 +96,7 @@ It shows a notice only when it is needed — for example, when the auto-reply em
 
 = Formii Pro =
 
-Formii Pro is a separate add-on that will be available from https://formii.net/ (coming soon). It adds team workflow and extra field types on top of the free plugin: inquiry status tracking for your team (in progress / completed / spam, plus custom statuses), starred inquiries, advanced field types (date/time, number, rating, confirmation, section, hidden, file upload), internal memos, bulk operations, CSV export (UTF-8 & Shift_JIS), postal-code address auto-fill, furigana auto-fill, spam protection (reCAPTCHA v3, honeypot, rate limiting), submission periods and capacity limits, inquiry retention (automatic deletion of old inquiries), and conditional logic. Formii Pro is optional — the free plugin above works fully on its own, with no limit on the number of forms.
+Formii Pro is a separate add-on that will be available from https://formii.net/ (coming soon). It adds team workflow and extra field types on top of the free plugin: inquiry status tracking for your team (in progress / completed / spam, plus custom statuses), starred inquiries, advanced field types (date/time, number, rating, confirmation, section, hidden, file upload), internal memos, bulk operations, CSV export (UTF-8 & Shift_JIS), postal-code address auto-fill, furigana auto-fill, adding forms to pages and posts from the form editor, spam protection (reCAPTCHA v3, honeypot, rate limiting), submission periods and capacity limits, inquiry retention (automatic deletion of old inquiries), and conditional logic. Formii Pro is optional — the free plugin above works fully on its own, with no limit on the number of forms.
 
 = External Services =
 
@@ -125,7 +125,7 @@ The build uses `@wordpress/scripts` (webpack); the entry points are defined in `
 
 1. Upload the plugin files to `/wp-content/plugins/formii`.
 2. Activate the plugin from the WordPress **Plugins** menu.
-3. Go to **Formii → Forms** and create your first form.
+3. Go to **Inquiry Management → Form Builder** and create your first form.
 4. Copy the generated shortcode (e.g. `[formii_form id="1"]`) and paste it into any post or page.
 
 == Frequently Asked Questions ==
@@ -146,9 +146,13 @@ Yes. Formii works on any WordPress site, and its screens are in English unless y
 
 All inquiry data is stored in your own WordPress database (`wp_formii_inquiries` table). The free plugin makes no external network requests at all — no submission data or any other data ever leaves your site.
 
+= Does Formii store the sender's IP address? =
+
+Not by default. Formii does not store the sender's IP address or browser user agent. To store them with each inquiry, turn on "Sender technical information" in Settings. If you do, mention it in your privacy policy.
+
 = Does the address field work offline? =
 
-Yes. In the free plugin the prefecture list is bundled and the address field works entirely offline (no external requests). Postal-code **address auto-fill** — which looks up the address from the postal code — is a Formii Pro feature (Small Business plan and above). It uses Japan Post postal code data bundled with Formii Pro, so it also works without external requests.
+Yes. In the free plugin the prefecture list is bundled and the address field works entirely offline (no external requests). Postal-code **address auto-fill** — which looks up the address from the postal code — is a Formii Pro feature (Personal plan and above). It uses Japan Post postal code data bundled with Formii Pro, so it also works without external requests.
 
 = Does it work with PHP 8.x? =
 
@@ -160,13 +164,23 @@ Yes. The plugin follows WCAG 2.1 AA guidelines — keyboard navigation, ARIA att
 
 == Screenshots ==
 
-1. Form Builder — drag and drop fields to build your form
+1. Form Builder — add fields with a click and drag them to reorder
 2. Form List — manage your forms and copy their shortcodes
-3. Inquiry List — browse and search inquiries by keyword
-4. Inquiry Detail — view submitted data
-5. Settings — configure forms and notifications
+3. Inquiry List — filter inquiries by form, read status, and date, or search by name or email
+4. Inquiry Detail — view the submitted data and mark it as read or unread
+5. Settings — set the sender address and where notifications are sent
 
 == Changelog ==
+
+= 1.6.0 =
+* Privacy: the IP address and User-Agent of submitters are no longer saved by default. To keep saving them, turn on "Sender technical information" in the Privacy section of the Basic Settings tab (Formii > Settings). Data saved before the update is kept and still shown in the inquiry details
+* New: dedicated capabilities for managing inquiries, granted to administrators. Extensions can use them to let other users handle inquiries
+* New: the inquiry list uses filter conditions in the URL as its initial filters
+* New: extensions can add templates to the "New Form" menu
+* Fixed: duplicate submissions are now prevented on forms without an email field
+* Fixed: a confirmation screen message that was saved empty is no longer replaced with the default text when the form is opened again
+* Fixed: the placeholder setting is no longer shown for fields that do not display a placeholder, such as the consent field
+* Fixed: postal codes entered in full-width characters are converted to half-width before formatting
 
 = 1.5.0 =
 * New: choose the character type of each furigana field: katakana, hiragana, or no restriction
@@ -216,6 +230,9 @@ Yes. The plugin follows WCAG 2.1 AA guidelines — keyboard navigation, ARIA att
 * Full GPL v2 license
 
 == Upgrade Notice ==
+
+= 1.6.0 =
+Submitter IP addresses and User-Agents are no longer saved by default. Turn on "Sender technical information" in Formii > Settings if you need them.
 
 = 1.5.0 =
 Adds a character type setting for furigana fields and fixes how canceled edits are saved in the form builder.

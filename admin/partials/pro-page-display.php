@@ -28,11 +28,31 @@ $formii_pro_tiers = array(
 		'key'      => 'personal',
 		'name'     => __( 'Personal', 'formii' ),
 		'audience' => __( 'For individuals & freelancers', 'formii' ),
-		'headline' => __( 'Richer forms, so no inquiry slips through.', 'formii' ),
+		'headline' => __( 'Less typing for visitors, less spam for you.', 'formii' ),
 		'includes' => '',
 		'featured' => false,
 		'ribbon'   => '',
 		'features' => array(
+			array(
+				'fa-solid fa-location-dot',
+				__( 'Postal code auto-fill', 'formii' ),
+				__( 'Fills in the address from the postal code, using Japan Post data bundled with Formii Pro.', 'formii' ),
+			),
+			array(
+				'fa-solid fa-keyboard',
+				__( 'Furigana auto-fill', 'formii' ),
+				__( 'Fills in furigana as visitors type their name.', 'formii' ),
+			),
+			array(
+				'fa-solid fa-file',
+				__( 'Add to Page', 'formii' ),
+				__( 'Add forms to pages and posts straight from the form editor.', 'formii' ),
+			),
+			array(
+				'fa-solid fa-shield-halved',
+				__( 'Spam protection', 'formii' ),
+				__( 'Honeypot and rate limiting block spam bots.', 'formii' ),
+			),
 			array(
 				'fa-solid fa-shapes',
 				__( 'Advanced field types', 'formii' ),
@@ -49,7 +69,7 @@ $formii_pro_tiers = array(
 		'key'      => 'small_business',
 		'name'     => __( 'Small Business', 'formii' ),
 		'audience' => __( 'For small teams & growing businesses', 'formii' ),
-		'headline' => __( 'Handle inquiries as a team — and keep spam out.', 'formii' ),
+		'headline' => __( 'Handle inquiries as a team.', 'formii' ),
 		'includes' => __( 'Everything in Personal, plus:', 'formii' ),
 		// Pro の販売開始前は利用実績を示す強調（「人気No.1」等）を付けない.
 		'featured' => false,
@@ -72,18 +92,8 @@ $formii_pro_tiers = array(
 			),
 			array(
 				'fa-solid fa-shield-halved',
-				__( 'Spam protection', 'formii' ),
-				__( 'reCAPTCHA v3, honeypot, and rate limiting.', 'formii' ),
-			),
-			array(
-				'fa-solid fa-location-dot',
-				__( 'Postal code auto-fill', 'formii' ),
-				__( 'Fills in the address from the postal code, using Japan Post data bundled with Formii Pro.', 'formii' ),
-			),
-			array(
-				'fa-solid fa-keyboard',
-				__( 'Furigana auto-fill', 'formii' ),
-				__( 'Fills in furigana as visitors type their name.', 'formii' ),
+				__( 'reCAPTCHA v3', 'formii' ),
+				__( 'Adds Google reCAPTCHA v3 on top of the Personal spam protection.', 'formii' ),
 			),
 			array(
 				'fa-solid fa-calendar-check',

@@ -45,6 +45,9 @@ class Formii_Plan_Limits {
 	const FEATURE_CUSTOM_STATUS        = 'custom_status';
 	const FEATURE_FORM_AVAILABILITY    = 'form_availability';
 	const FEATURE_INQUIRY_RETENTION    = 'inquiry_retention';
+	const FEATURE_PAGE_EMBED           = 'page_embed';
+	const FEATURE_DASHBOARD_WIDGET     = 'dashboard_widget';
+	const FEATURE_INQUIRY_ACCESS       = 'inquiry_access';
 
 	/**
 	 * プラン別機能フラグ（true = 利用可能）.
@@ -58,16 +61,16 @@ class Formii_Plan_Limits {
 		self::FEATURE_STAR_MARKING         => array( self::PLAN_PERSONAL, self::PLAN_SMALL_BUSINESS, self::PLAN_BUSINESS ),
 		self::FEATURE_ADVANCED_FIELDS      => array( self::PLAN_PERSONAL, self::PLAN_SMALL_BUSINESS, self::PLAN_BUSINESS ),
 		// 郵便番号→住所オートフィル（Pro に同梱した日本郵便データを使い、外部へは通信しない）は
-		// スモールビジネス以上の Pro 機能。無料版の住所は外部通信ゼロ（静的47都道府県＋テキスト）。
-		self::FEATURE_POSTAL_CODE_AUTOFILL => array( self::PLAN_SMALL_BUSINESS, self::PLAN_BUSINESS ),
-		self::FEATURE_FURIGANA_AUTOFILL    => array( self::PLAN_SMALL_BUSINESS, self::PLAN_BUSINESS ),
+		// パーソナル以上の Pro 機能。無料版の住所は外部通信ゼロ（静的47都道府県＋テキスト）。
+		self::FEATURE_POSTAL_CODE_AUTOFILL => array( self::PLAN_PERSONAL, self::PLAN_SMALL_BUSINESS, self::PLAN_BUSINESS ),
+		self::FEATURE_FURIGANA_AUTOFILL    => array( self::PLAN_PERSONAL, self::PLAN_SMALL_BUSINESS, self::PLAN_BUSINESS ),
 		self::FEATURE_STATUS_MGMT          => array( self::PLAN_SMALL_BUSINESS, self::PLAN_BUSINESS ),
 		self::FEATURE_CSV_EXPORT           => array( self::PLAN_BUSINESS ),
 		self::FEATURE_INTERNAL_MEMO        => array( self::PLAN_SMALL_BUSINESS, self::PLAN_BUSINESS ),
 		self::FEATURE_BULK_OPERATIONS      => array( self::PLAN_SMALL_BUSINESS, self::PLAN_BUSINESS ),
 		self::FEATURE_RECAPTCHA            => array( self::PLAN_SMALL_BUSINESS, self::PLAN_BUSINESS ),
-		self::FEATURE_HONEYPOT             => array( self::PLAN_SMALL_BUSINESS, self::PLAN_BUSINESS ),
-		self::FEATURE_RATE_LIMIT           => array( self::PLAN_SMALL_BUSINESS, self::PLAN_BUSINESS ),
+		self::FEATURE_HONEYPOT             => array( self::PLAN_PERSONAL, self::PLAN_SMALL_BUSINESS, self::PLAN_BUSINESS ),
+		self::FEATURE_RATE_LIMIT           => array( self::PLAN_PERSONAL, self::PLAN_SMALL_BUSINESS, self::PLAN_BUSINESS ),
 		self::FEATURE_CONDITIONAL_LOGIC    => array( self::PLAN_BUSINESS ),
 		self::FEATURE_CUSTOM_STATUS        => array( self::PLAN_BUSINESS ),
 		// 受付期間・定員（開始/終了日時と先着の件数で受付を締め切る）はスモールビジネス以上の Pro 機能。
@@ -76,6 +79,15 @@ class Formii_Plan_Limits {
 		// 問い合わせ本体の保存期間（期限切れを添付・メモごと自動削除）はビジネスのみの Pro 機能。
 		// 削除は Formii Pro の Formii_Pro_Inquiry_Retention が日次 cron で行う。
 		self::FEATURE_INQUIRY_RETENTION    => array( self::PLAN_BUSINESS ),
+		// ダッシュボードウィジェット（未読・対応状況の件数と受信数の前週比、新着を表示）はビジネスのみの Pro 機能。
+		// 描画は Formii Pro の Formii_Pro_Dashboard_Widget が行う。
+		self::FEATURE_DASHBOARD_WIDGET     => array( self::PLAN_BUSINESS ),
+		// 問い合わせ担当者の権限（管理者以外のユーザーへ問い合わせ対応の権限を割り当てる）はビジネスのみの Pro 機能。
+		// 割り当ての保存と付与は Formii Pro が行う。
+		self::FEATURE_INQUIRY_ACCESS       => array( self::PLAN_BUSINESS ),
+		// ページ挿入（フォーム編集画面から固定ページへショートコードを足す）はパーソナル以上の Pro 機能。
+		// 処理は Formii Pro の Formii_Pro_Page_Embed_Controller が行う。
+		self::FEATURE_PAGE_EMBED           => array( self::PLAN_PERSONAL, self::PLAN_SMALL_BUSINESS, self::PLAN_BUSINESS ),
 	);
 
 	/**

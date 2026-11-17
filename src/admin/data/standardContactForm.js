@@ -9,17 +9,10 @@ import { __ } from '@wordpress/i18n';
 import { createField } from './createField';
 
 // jam など、ja で始まる別言語は日本語として扱わない。
-const isJapaneseSite = ( locale ) =>
+export const isJapaneseSite = ( locale ) =>
 	locale === 'ja' || String( locale || '' ).startsWith( 'ja_' );
 
-export const buildStandardContactFields = ( {
-	siteLocale = '',
-	privacyPolicyUrl = '',
-} = {} ) => [
-	createField( 'name', { required: true } ),
-	...( isJapaneseSite( siteLocale ) ? [ createField( 'furigana' ) ] : [] ),
-	createField( 'email', { required: true } ),
-	createField( 'textarea', { required: true } ),
+export const createConsentField = ( privacyPolicyUrl = '' ) =>
 	createField( 'consent', {
 		label: __( 'Privacy Policy', 'formii' ),
 		required: true,
@@ -30,7 +23,17 @@ export const buildStandardContactFields = ( {
 					privacyUrl: privacyPolicyUrl,
 				}
 			: {} ),
-	} ),
+	} );
+
+export const buildStandardContactFields = ( {
+	siteLocale = '',
+	privacyPolicyUrl = '',
+} = {} ) => [
+	createField( 'name', { required: true } ),
+	...( isJapaneseSite( siteLocale ) ? [ createField( 'furigana' ) ] : [] ),
+	createField( 'email', { required: true } ),
+	createField( 'textarea', { required: true } ),
+	createConsentField( privacyPolicyUrl ),
 ];
 
 // 同意確認の項目に、ポリシーへのリンクが足りないかを判定する。

@@ -165,6 +165,9 @@ class Formii {
 		// 保存期間クリーンアップCronの補填登録（既存インストール向け）。
 		add_action( 'init', array( $this, 'maybe_schedule_cleanup_cron' ) );
 
+		// 管理者へ問い合わせ用の専用権限を付与（DB へは書き込まない）.
+		add_filter( 'user_has_cap', array( 'Formii_Permissions', 'grant_admin_caps' ) );
+
 		// REST API初期化
 		$this->init_rest_api();
 

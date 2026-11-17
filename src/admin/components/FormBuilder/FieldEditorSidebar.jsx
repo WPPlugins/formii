@@ -61,6 +61,27 @@ const FieldEditorSidebar = ( {
 	useSyncExternalStore( subscribe, getRegistryVersion );
 	const editorPanels = getFieldEditorPanels();
 
+	/**
+	 * 指定位置の追加パネルを描画する。
+	 *
+	 * @param {boolean} atEnd true のときサイドバー末尾（placement: 'end'）のパネルを描画する
+	 * @return {Array<Element>} パネル要素の配列
+	 */
+	const renderEditorPanels = ( atEnd ) =>
+		editorPanels
+			.filter( ( panel ) => ( panel.placement === 'end' ) === atEnd )
+			.map( ( panel ) => {
+				const PanelComponent = panel.Component;
+				return (
+					<PanelComponent
+						key={ panel.key }
+						field={ editedField }
+						onChange={ handleFieldChange }
+						fields={ fields }
+					/>
+				);
+			} );
+
 	// fieldが変更されたら編集状態を更新し、エラーをリセット、最初の入力にフォーカス
 	useEffect( () => {
 		setEditedField( field );
@@ -287,6 +308,21 @@ const FieldEditorSidebar = ( {
 	// 送信時に値なしで必須エラーになるため、これらの設定自体を出さない。
 	const isDisplayOnly = editedField.type === 'section';
 
+	// 公開フォームに placeholder 属性を出力しないフィールド型。
+	// 設定しても反映されないため、プレースホルダーの入力欄を出さない。
+	const hidesPlaceholderInput = [
+		'select',
+		'radio',
+		'checkbox',
+		'gender',
+		'hidden',
+		'date',
+		'time',
+		'datetime',
+		'file',
+		'consent',
+	].includes( editedField.type );
+
 	return (
 		<div
 			className="formii-field-editor-sidebar"
@@ -383,10 +419,11 @@ const FieldEditorSidebar = ( {
 							) }
 						</div>
 
-						{ /* プレースホルダー（複合フィールド・星評価・見出しは非表示）*/ }
+						{ /* プレースホルダー（複合フィールド・星評価・見出し・placeholder を出力しない型は非表示）*/ }
 						{ editedField.type !== 'address' &&
 							! hidesTextValueInputs &&
-							! isDisplayOnly && (
+							! isDisplayOnly &&
+							! hidesPlaceholderInput && (
 								<div className="formii-form-group">
 									<label
 										htmlFor="field-placeholder"
@@ -1090,6 +1127,9 @@ const FieldEditorSidebar = ( {
 							);
 						} )() }
 
+						{ /* Pro が登録した型固有の追加パネル（フリガナ自動入力等）。型の設定のすぐ後ろに置く。 */ }
+						{ renderEditorPanels( false ) }
+
 						{ /* バリデーションルール（複合フィールドは非表示）*/ }
 						{ editedField.type !== 'address' &&
 							! hidesBasicInputs &&
@@ -1103,18 +1143,8 @@ const FieldEditorSidebar = ( {
 								/>
 							) }
 
-						{ /* Pro が登録した追加パネル（条件分岐等）。無料コアは拡張点のみ提供。 */ }
-						{ editorPanels.map( ( panel ) => {
-							const PanelComponent = panel.Component;
-							return (
-								<PanelComponent
-									key={ panel.key }
-									field={ editedField }
-									onChange={ handleFieldChange }
-									fields={ fields }
-								/>
-							);
-						} ) }
+						{ /* Pro が登録した末尾配置のパネル（条件分岐等）。他フィールドに依存する設定のため最後に置く。 */ }
+						{ renderEditorPanels( true ) }
 					</>
 				) }
 			</div>

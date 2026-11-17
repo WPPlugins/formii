@@ -241,6 +241,12 @@ class Formii_Admin {
 				'allowedFieldTypes' => Formii_Plan_Limits::get_allowed_field_types(),
 				'features'          => Formii_Plan_Limits::get_features_for_frontend(),
 			),
+			// 操作の可否（画面のボタン出し分けに使う。実際の認可は REST 側で行う）.
+			'capabilities'      => array(
+				'canDeleteInquiries' => current_user_can( Formii_Permissions::CAP_DELETE ),
+				'canExportInquiries' => current_user_can( Formii_Permissions::CAP_EXPORT ),
+				'canManageForms'     => current_user_can( 'manage_options' ),
+			),
 		);
 		// 標準の問い合わせフォームの項目と同意文の決定、同意確認の案内に使うため、フォームビルダーにだけ渡す.
 		if ( 'form-builder' === $page ) {
@@ -273,7 +279,7 @@ class Formii_Admin {
 		add_menu_page(
 			__( 'Formii', 'formii' ),
 			__( 'Inquiry Management', 'formii' ),
-			'manage_options',
+			Formii_Permissions::CAP_HANDLE,
 			'formii-inquiries',
 			array( $this, 'display_inquiries_page' ),
 			'dashicons-email',
@@ -285,7 +291,7 @@ class Formii_Admin {
 			'formii-inquiries',
 			__( 'Inquiry List', 'formii' ),
 			__( 'Inquiry List', 'formii' ),
-			'manage_options',
+			Formii_Permissions::CAP_HANDLE,
 			'formii-inquiries',
 			array( $this, 'display_inquiries_page' )
 		);

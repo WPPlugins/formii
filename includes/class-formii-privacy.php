@@ -311,9 +311,13 @@ class Formii_Privacy {
 			. '</p>'
 			. '<strong class="privacy-policy-tutorial">' . esc_html__( 'Suggested text:', 'formii' ) . ' </strong>'
 			. '<p>'
-			. esc_html__( 'When you submit a contact form on this site, we store the information you enter (such as your name, email address and message), together with the date and time of submission, your IP address and your browser user agent. We use this information to respond to your inquiry and to prevent spam.', 'formii' )
-			. '</p>'
-			. '<p>'
+			. esc_html__( 'When you submit a contact form on this site, we store the information you enter (such as your name, email address and message), together with the date and time of submission. We use this information to respond to your inquiry.', 'formii' )
+			. '</p>';
+		if ( Formii_Form_Handler::should_store_technical_info() ) {
+			$content .= '<p>' . esc_html__( 'We also store your IP address and browser user agent with your inquiry to help prevent spam and abuse.', 'formii' ) . '</p>';
+		}
+
+		$content .= '<p>'
 			. esc_html__( 'The content of your inquiry is sent by email to the site administrators and, if enabled, a confirmation email is sent to the address you entered. Files you attach are stored on this site\'s server.', 'formii' )
 			. '</p>'
 			. '<p>'

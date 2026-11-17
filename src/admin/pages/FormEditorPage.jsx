@@ -6,7 +6,14 @@
  * @since 1.0.0
  */
 
-import { useState, useEffect, useRef, useCallback } from '@wordpress/element';
+import {
+	Fragment,
+	useState,
+	useEffect,
+	useRef,
+	useCallback,
+	useSyncExternalStore,
+} from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { restFetch } from '../utils/restFetch';
 import {
@@ -20,6 +27,11 @@ import ConsentPolicyNotice from '../components/FormBuilder/ConsentPolicyNotice';
 import { isConsentMissingPolicyLink } from '../data/standardContactForm';
 import FormSettings from '../components/FormBuilder/FormSettings';
 import { validateFormSettingsPanels } from '../data/formSettingsPanels';
+import {
+	getFormEditorAsideSections,
+	subscribeFormEditorAsideSections,
+	getFormEditorAsideSectionsVersion,
+} from '../data/formEditorAsideSections';
 import FormPreview from '../components/FormBuilder/FormPreview';
 import SpotlightTour from '../components/SpotlightTour';
 
@@ -125,6 +137,12 @@ const readErrorMessage = async ( res ) => {
 };
 
 const FormEditorPage = ( { formId } ) => {
+	// 後から登録された区画も描けるよう、登録の版を購読する。
+	useSyncExternalStore(
+		subscribeFormEditorAsideSections,
+		getFormEditorAsideSectionsVersion
+	);
+	const asideSections = getFormEditorAsideSections();
 	const [ tutorialOpen, setTutorialOpen ] = useState( false );
 	const [ isTourActive, setIsTourActive ] = useState( false );
 	const [ form, setForm ] = useState( null );
@@ -141,7 +159,7 @@ const FormEditorPage = ( { formId } ) => {
 	const [ formFields, setFormFields ] = useState( [] );
 	const [ formSettings, setFormSettings ] = useState( {
 		submitLabel: __( 'Submit', 'formii' ),
-		confirmationMessage: __( 'Thank you for your inquiry.', 'formii' ),
+		confirmationMessage: __( 'Please confirm your submission.', 'formii' ),
 		enableConfirmation: true,
 		enableAutoReply: false,
 		autoReplySubject: '',
@@ -208,9 +226,12 @@ const FormEditorPage = ( { formId } ) => {
 				settings = {
 					submitLabel:
 						cfg.settings?.submitLabel || __( 'Submit', 'formii' ),
+					// 空文字は「既定の文を使う」という保存値として尊重する（公開側の
+					// form-confirmation.php が空のとき既定の説明文を出す）。キーが無い
+					// 古いフォームだけ、新規作成時と同じ初期値で補う。
 					confirmationMessage:
-						cfg.settings?.confirmationMessage ||
-						__( 'Thank you for your inquiry.', 'formii' ),
+						cfg.settings?.confirmationMessage ??
+						__( 'Please confirm your submission.', 'formii' ),
 					enableConfirmation:
 						cfg.settings?.enableConfirmation !== undefined
 							? cfg.settings.enableConfirmation
@@ -828,6 +849,18 @@ const FormEditorPage = ( { formId } ) => {
 										</p>
 									</div>
 								</div>
+
+								{ asideSections.map( ( section ) => (
+									<Fragment key={ section.id }>
+										{ section.render( {
+											formId,
+											formTitle: formName,
+											formStatus,
+											isDirty: saveStatus !== 'saved',
+											plan: window.formiiAdmin.plan,
+										} ) }
+									</Fragment>
+								) ) }
 
 								{ /* フォームサマリー */ }
 								<div className="formii-settings-aside__section">

@@ -34,6 +34,7 @@ const DEFAULT_SETTINGS = {
 	admin_email: '',
 	enable_notifications: true,
 	email_show_branding: false,
+	store_sender_technical_info: false,
 };
 
 // 保存完了メッセージの表示時間（ミリ秒）
@@ -93,6 +94,11 @@ const SettingsPage = () => {
 				email_show_branding:
 					typeof data.email_show_branding === 'boolean'
 						? data.email_show_branding
+						: false,
+				// IP・User-Agent の保存: 保存値優先、無ければ保存しない（既定オフ。#102）
+				store_sender_technical_info:
+					typeof data.store_sender_technical_info === 'boolean'
+						? data.store_sender_technical_info
 						: false,
 			};
 
@@ -222,6 +228,7 @@ const SettingsPage = () => {
 				</FormiiRow>
 
 				<FormiiRow
+					className="formii-row--toggle"
 					label={ __( 'Notifications', 'formii' ) }
 					help={ __(
 						'Send email notification to admin when inquiry is received',
@@ -241,6 +248,36 @@ const SettingsPage = () => {
 				</FormiiRow>
 			</FormiiSection>
 
+			{ /* 送信者の IP・User-Agent の保存は全プランで利用者が選ぶ。既定はオフ（#102） */ }
+			<FormiiSection
+				icon="fa-solid fa-user-shield"
+				title={ __( 'Privacy', 'formii' ) }
+				caption={ __(
+					'Choose what Formii stores about the people who submit your forms.',
+					'formii'
+				) }
+			>
+				<FormiiRow
+					className="formii-row--toggle"
+					label={ __( 'Sender technical information', 'formii' ) }
+					help={ __(
+						"Store the sender's IP address and browser user agent with each inquiry. If you turn this on, mention it in your privacy policy.",
+						'formii'
+					) }
+				>
+					<FormiiToggle
+						checked={ settings.store_sender_technical_info }
+						onChange={ ( val ) =>
+							set( 'store_sender_technical_info', val )
+						}
+						aria-label={ __(
+							'Store sender IP address and user agent',
+							'formii'
+						) }
+					/>
+				</FormiiRow>
+			</FormiiSection>
+
 			{ /* メールクレジット（Powered by Formii）は全プランで利用者が選ぶ。既定はオフ（WP.org ガイドライン 10） */ }
 			<FormiiSection
 				icon="fa-solid fa-tag"
@@ -251,6 +288,7 @@ const SettingsPage = () => {
 				) }
 			>
 				<FormiiRow
+					className="formii-row--toggle"
 					label={ __( 'Email credit', 'formii' ) }
 					help={ __(
 						'Show "Powered by Formii" in auto-reply emails',

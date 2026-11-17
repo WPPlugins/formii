@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Formii 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/formii\n"
-"POT-Creation-Date: 2026-10-25T16:41:52+00:00\n"
+"POT-Creation-Date: 2026-11-11T19:02:43+00:00\n"
 "PO-Revision-Date: 2026-02-02T09:00:00+00:00\n"
 "Last-Translator: \n"
 "Language-Team: Japanese\n"
@@ -18,75 +18,79 @@ msgstr ""
 "X-Generator: WP-CLI 2.12.0\n"
 
 #. Plugin Name of the plugin
-#: admin/class-formii-admin.php:267 build/admin/form-builder.js:1 build/admin/inquiry-list.js:6
-#: build/admin/settings.js:1 src/admin/pages/FormBuilderPage.jsx:220
+#: formii.php admin/class-formii-admin.php:274 build/admin/form-builder.js:1
+#: build/admin/inquiry-list.js:6 build/admin/settings.js:1 src/admin/pages/FormBuilderPage.jsx:412
 #: src/admin/pages/InquiryListPage.jsx:909 src/admin/pages/SettingsPage.jsx:302
 msgid "Formii"
 msgstr ""
 
 #. Plugin URI of the plugin
+#: formii.php
 msgid "https://formii.net/"
 msgstr ""
 
 #. Description of the plugin
+#: formii.php
 msgid ""
 "A contact form plugin with a drag-and-drop form builder, a confirmation screen, and built-in "
 "inquiry management. Includes optional fields for Japanese forms, such as furigana and a 47-"
 "prefecture address field."
 msgstr ""
-"ドラッグ & ドロップのフォームビルダー、確認画面、問い合わせ管理を備えたお問い合わせフォームプラグイ"
-"ンです。フリガナや47都道府県の住所欄など、日本のフォーム向けの入力項目も必要に応じて使えます。"
+"ドラッグ & ドロップのフォームビルダー、確認画面、問い合わせ管理を備えたお問い合わせフォームプラグ"
+"インです。フリガナや47都道府県の住所欄など、日本のフォーム向けの入力項目も必要に応じて使えます。"
 
 #. Author of the plugin
+#: formii.php
 msgid "SPIRALEDGE Inc.,"
 msgstr ""
 
 #. Author URI of the plugin
+#: formii.php
 msgid "https://spiraledge.jp"
 msgstr ""
 
-#: admin/class-formii-admin.php:268
+#: admin/class-formii-admin.php:275
 msgid "Inquiry Management"
 msgstr "問い合わせ管理"
 
-#: admin/class-formii-admin.php:279 admin/class-formii-admin.php:280 build/admin/inquiry-list.js:3
+#: admin/class-formii-admin.php:286 admin/class-formii-admin.php:287 build/admin/inquiry-list.js:3
 #: build/admin/inquiry-list.js:6 src/admin/pages/InquiryListPage.jsx:181
 #: src/admin/pages/InquiryListPage.jsx:913
 msgid "Inquiry List"
 msgstr "問い合わせ一覧"
 
-#: admin/class-formii-admin.php:289 admin/class-formii-admin.php:290
+#: admin/class-formii-admin.php:296 admin/class-formii-admin.php:297
 msgid "Form Builder"
 msgstr "フォームビルダー"
 
-#: admin/class-formii-admin.php:299 admin/class-formii-admin.php:300 build/admin/form-builder.js:4
-#: build/admin/settings.js:1 src/admin/pages/FormEditorPage.jsx:618
+#: admin/class-formii-admin.php:306 admin/class-formii-admin.php:307 build/admin/form-builder.js:4
+#: build/admin/settings.js:1 src/admin/pages/FormEditorPage.jsx:663
 #: src/admin/pages/SettingsPage.jsx:304 src/admin/pages/SettingsPage.jsx:306
 msgid "Settings"
 msgstr "設定"
 
-#: admin/class-formii-admin.php:311
+#: admin/class-formii-admin.php:318
 msgid "Formii Pro"
 msgstr ""
 
-#: admin/class-formii-admin.php:386
+#: admin/class-formii-admin.php:393
 msgid "You do not have permission."
 msgstr "権限がありません。"
 
-#: admin/class-formii-admin.php:403 includes/class-formii-form-handler.php:296
+#: admin/class-formii-admin.php:410 includes/class-formii-form-handler.php:296
 #: includes/class-formii-thanks-page-settings.php:286
 msgid "Invalid form ID."
 msgstr "無効なフォーム ID です。"
 
-#: admin/class-formii-admin.php:413
+#: admin/class-formii-admin.php:420
 msgid "Invalid thanks page type."
 msgstr "無効なサンクスページタイプです。"
 
-#: admin/class-formii-admin.php:434
+#: admin/class-formii-admin.php:441
 msgid "Settings saved."
 msgstr "設定を保存しました。"
 
-#: admin/class-formii-admin.php:440
+#: admin/class-formii-admin.php:447
 msgid "Failed to save settings."
 msgstr "設定の保存に失敗しました。"
 
@@ -95,7 +99,7 @@ msgstr "設定の保存に失敗しました。"
 msgid "Loading..."
 msgstr "読み込み中..."
 
-#: admin/partials/pro-page-display.php:29 includes/class-formii-plan-limits.php:251
+#: admin/partials/pro-page-display.php:29 includes/class-formii-plan-limits.php:257
 msgid "Personal"
 msgstr "パーソナル"
 
@@ -104,174 +108,193 @@ msgid "For individuals & freelancers"
 msgstr "個人・フリーランスの方へ"
 
 #: admin/partials/pro-page-display.php:31
-msgid "Richer forms, so no inquiry slips through."
-msgstr "表現力の高いフォームで、問い合わせを取りこぼさない。"
+msgid "Less typing for visitors, less spam for you."
+msgstr "入力はかんたんに、スパムは少なく。"
 
 #: admin/partials/pro-page-display.php:38
-msgid "Advanced field types"
-msgstr "高度なフィールド型"
-
-#: admin/partials/pro-page-display.php:39
-msgid "Date & time, number, rating, confirmation, file upload, section, and hidden fields."
-msgstr "日付・時刻、数値、評価、確認入力、ファイルアップロード、セクション、隠しフィールド。"
-
-#: admin/partials/pro-page-display.php:43
-msgid "Star important inquiries"
-msgstr "重要な問い合わせにスター"
-
-#: admin/partials/pro-page-display.php:44
-msgid "Flag key inquiries and filter your list by starred items."
-msgstr "大切な問い合わせに印を付け、スター付きで一覧を絞り込めます。"
-
-#: admin/partials/pro-page-display.php:50 includes/class-formii-plan-limits.php:252
-msgid "Small Business"
-msgstr "スモールビジネス"
-
-#: admin/partials/pro-page-display.php:51
-msgid "For small teams & growing businesses"
-msgstr "小さなチーム・成長中の事業へ"
-
-#: admin/partials/pro-page-display.php:52
-msgid "Handle inquiries as a team — and keep spam out."
-msgstr "チームで問い合わせをさばき、スパムを防ぐ。"
-
-#: admin/partials/pro-page-display.php:53
-msgid "Everything in Personal, plus:"
-msgstr "パーソナルのすべてに加えて:"
-
-#: admin/partials/pro-page-display.php:60
-msgid "Status management"
-msgstr "対応状況の管理"
-
-#: admin/partials/pro-page-display.php:61
-msgid "Track and filter inquiries by their status."
-msgstr "対応状況で問い合わせを管理・絞り込み。"
-
-#: admin/partials/pro-page-display.php:65
-msgid "Internal memos"
-msgstr "内部メモ"
-
-#: admin/partials/pro-page-display.php:66
-msgid "Share private notes on inquiries across your team."
-msgstr "問い合わせに社内向けメモを残し、チームで共有。"
-
-#: admin/partials/pro-page-display.php:70
-msgid "Bulk operations"
-msgstr "一括操作"
-
-#: admin/partials/pro-page-display.php:71
-msgid "Update or delete up to 1,000 inquiries at once."
-msgstr "最大1,000件の問い合わせを一度に更新・削除。"
-
-#: admin/partials/pro-page-display.php:75
-msgid "Spam protection"
-msgstr "スパム対策"
-
-#: admin/partials/pro-page-display.php:76
-msgid "reCAPTCHA v3, honeypot, and rate limiting."
-msgstr "reCAPTCHA v3、ハニーポット、レート制限。"
-
-#: admin/partials/pro-page-display.php:80
 msgid "Postal code auto-fill"
 msgstr "郵便番号の自動入力"
 
-#: admin/partials/pro-page-display.php:81
+#: admin/partials/pro-page-display.php:39
 msgid "Fills in the address from the postal code, using Japan Post data bundled with Formii Pro."
 msgstr "Formii Pro に同梱した日本郵便のデータから、住所を自動で入力します。"
 
-#: admin/partials/pro-page-display.php:120
-msgid "Inquiry retention"
-msgstr "問い合わせの保存期間"
-
-#: admin/partials/pro-page-display.php:121
-msgid "Automatically delete old inquiries with their attachments and memos, after an advance email notice."
-msgstr "期限を過ぎた問い合わせを、添付ファイルやメモごと自動で削除します。削除の前にメールで予告します。"
-
-#: admin/partials/pro-page-display.php:80
+#: admin/partials/pro-page-display.php:43
 msgid "Furigana auto-fill"
 msgstr "フリガナの自動入力"
 
-#: admin/partials/pro-page-display.php:81
+#: admin/partials/pro-page-display.php:44
 msgid "Fills in furigana as visitors type their name."
 msgstr "氏名を入力すると、フリガナが自動で入ります。"
 
+#: admin/partials/pro-page-display.php:48
+msgid "Add to Page"
+msgstr "ページに追加"
+
+#: admin/partials/pro-page-display.php:49
+msgid "Add forms to pages and posts straight from the form editor."
+msgstr "フォーム編集画面から、フォームを固定ページや投稿へ直接追加できます。"
+
+#: admin/partials/pro-page-display.php:53
+msgid "Spam protection"
+msgstr "スパム対策"
+
+#: admin/partials/pro-page-display.php:54
+msgid "Honeypot and rate limiting block spam bots."
+msgstr "ハニーポットとレート制限でスパムボットをブロックします。"
+
+#: admin/partials/pro-page-display.php:58
+msgid "Advanced field types"
+msgstr "高度なフィールド型"
+
+#: admin/partials/pro-page-display.php:59
+msgid "Date & time, number, rating, confirmation, file upload, section, and hidden fields."
+msgstr "日付・時刻、数値、評価、確認入力、ファイルアップロード、セクション、隠しフィールド。"
+
+#: admin/partials/pro-page-display.php:63
+msgid "Star important inquiries"
+msgstr "重要な問い合わせにスター"
+
+#: admin/partials/pro-page-display.php:64
+msgid "Flag key inquiries and filter your list by starred items."
+msgstr "大切な問い合わせに印を付け、スター付きで一覧を絞り込めます。"
+
+#: admin/partials/pro-page-display.php:70 includes/class-formii-plan-limits.php:258
+msgid "Small Business"
+msgstr "スモールビジネス"
+
+#: admin/partials/pro-page-display.php:71
+msgid "For small teams & growing businesses"
+msgstr "小さなチーム・成長中の事業へ"
+
+#: admin/partials/pro-page-display.php:72
+msgid "Handle inquiries as a team."
+msgstr "チームで問い合わせに対応する。"
+
+#: admin/partials/pro-page-display.php:73
+msgid "Everything in Personal, plus:"
+msgstr "パーソナルのすべてに加えて:"
+
 #: admin/partials/pro-page-display.php:80
+msgid "Status management"
+msgstr "対応状況の管理"
+
+#: admin/partials/pro-page-display.php:81
+msgid "Track and filter inquiries by their status."
+msgstr "対応状況で問い合わせを管理・絞り込み。"
+
+#: admin/partials/pro-page-display.php:85
+msgid "Internal memos"
+msgstr "内部メモ"
+
+#: admin/partials/pro-page-display.php:86
+msgid "Share private notes on inquiries across your team."
+msgstr "問い合わせに社内向けメモを残し、チームで共有。"
+
+#: admin/partials/pro-page-display.php:90
+msgid "Bulk operations"
+msgstr "一括操作"
+
+#: admin/partials/pro-page-display.php:91
+msgid "Update or delete up to 1,000 inquiries at once."
+msgstr "最大1,000件の問い合わせを一度に更新・削除。"
+
+#: admin/partials/pro-page-display.php:95
+msgid "reCAPTCHA v3"
+msgstr "reCAPTCHA v3"
+
+#: admin/partials/pro-page-display.php:96
+msgid "Adds Google reCAPTCHA v3 on top of the Personal spam protection."
+msgstr "パーソナルのスパム対策に Google reCAPTCHA v3 を追加します。"
+
+#: admin/partials/pro-page-display.php:100
 msgid "Submission period & capacity"
 msgstr "受付期間・定員の設定"
 
-#: admin/partials/pro-page-display.php:81
+#: admin/partials/pro-page-display.php:101
 msgid "Close forms automatically by date or once a set number of entries arrive."
 msgstr "日時や先着の件数で、フォームの受付を自動で締め切ります。"
 
-#: admin/partials/pro-page-display.php:87 includes/class-formii-plan-limits.php:253
+#: admin/partials/pro-page-display.php:107 includes/class-formii-plan-limits.php:259
 msgid "Business"
 msgstr "ビジネス"
 
-#: admin/partials/pro-page-display.php:88
+#: admin/partials/pro-page-display.php:108
 msgid "For established teams with advanced needs"
 msgstr "本格運用の組織・チームへ"
 
-#: admin/partials/pro-page-display.php:89
+#: admin/partials/pro-page-display.php:109
 msgid "Build complex forms and workflows, your way."
 msgstr "複雑なフォームと運用を、思いどおりに。"
 
-#: admin/partials/pro-page-display.php:90
+#: admin/partials/pro-page-display.php:110
 msgid "Everything in Small Business, plus:"
 msgstr "スモールビジネスのすべてに加えて:"
 
-#: admin/partials/pro-page-display.php:96
+#: admin/partials/pro-page-display.php:116
 msgid "Conditional logic"
 msgstr "条件分岐"
 
-#: admin/partials/pro-page-display.php:97
+#: admin/partials/pro-page-display.php:117
 msgid "Show or hide fields based on what the user enters."
 msgstr "ユーザーの入力に応じてフィールドを表示・非表示。"
 
-#: admin/partials/pro-page-display.php:101
+#: admin/partials/pro-page-display.php:121
 msgid "Custom statuses"
 msgstr "カスタムステータス"
 
-#: admin/partials/pro-page-display.php:102
+#: admin/partials/pro-page-display.php:122
 msgid "Design your own inquiry workflow with custom statuses."
 msgstr "独自のカスタムステータスで問い合わせ運用を設計。"
 
-#: admin/partials/pro-page-display.php:106
+#: admin/partials/pro-page-display.php:126
 msgid "CSV export"
 msgstr "CSV エクスポート"
 
-#: admin/partials/pro-page-display.php:107
+#: admin/partials/pro-page-display.php:127
 msgid "Download your inquiries as a spreadsheet for analysis."
 msgstr "問い合わせを表計算ファイルとしてダウンロードし、分析。"
 
-#: admin/partials/pro-page-display.php:124 admin/partials/pro-page-display.php:132
+#: admin/partials/pro-page-display.php:131
+msgid "Inquiry retention"
+msgstr "問い合わせの保存期間"
+
+#: admin/partials/pro-page-display.php:132
+msgid ""
+"Automatically delete old inquiries with their attachments and memos, after an advance email "
+"notice."
+msgstr ""
+"期限を過ぎた問い合わせを、添付ファイルやメモごと自動で削除します。削除の前にメールで予告します。"
+
+#: admin/partials/pro-page-display.php:149 admin/partials/pro-page-display.php:157
 msgid "Formii Pro – Contact Form Builder Add-on"
 msgstr "Formii Pro – お問い合わせフォームビルダー アドオン"
 
-#: admin/partials/pro-page-display.php:130
+#: admin/partials/pro-page-display.php:155
 msgid "PRO"
 msgstr "PRO"
 
-#: admin/partials/pro-page-display.php:134
+#: admin/partials/pro-page-display.php:159
 msgid "An optional add-on that extends Formii with advanced capabilities for growing teams."
 msgstr "成長するチーム向けに高度な機能を追加する、オプションのアドオンです。"
 
-#: admin/partials/pro-page-display.php:135
+#: admin/partials/pro-page-display.php:160
 msgid "The free plugin works fully on its own — Pro is only needed when you want more."
 msgstr "無料版だけで完結して動作し、Pro はさらに機能が必要なときにのみ利用します。"
 
-#: admin/partials/pro-page-display.php:136
+#: admin/partials/pro-page-display.php:161
 msgid "Formii Pro is coming soon."
 msgstr "Formii Pro は近日提供予定です。"
 
-#: admin/partials/pro-page-display.php:144
+#: admin/partials/pro-page-display.php:169
 msgid "Learn more about Formii Pro"
 msgstr "Formii Pro について詳しく"
 
-#: admin/partials/pro-page-display.php:151
+#: admin/partials/pro-page-display.php:176
 msgid "A plan for every stage of growth"
 msgstr "成長のステージごとに最適なプラン"
 
-#: admin/partials/pro-page-display.php:154
+#: admin/partials/pro-page-display.php:179
 msgid ""
 "Every Pro plan builds on the one before it. Choose where your team is today — you can always "
 "move up as you grow."
@@ -279,7 +302,7 @@ msgstr ""
 "どの Pro プランも下位プランを内包します。今のチームに合うプランを選べば、成長に合わせていつでも上"
 "位へ移行できます。"
 
-#: admin/partials/pro-page-display.php:212
+#: admin/partials/pro-page-display.php:237
 msgid "Get notified when Formii Pro launches"
 msgstr "提供開始のお知らせを受け取る"
 
@@ -289,69 +312,71 @@ msgstr "お問い合わせ"
 
 #. translators: %s: フォーム名
 #: includes/class-formii-email-notification.php:316
+#, php-format
 msgid "[%s] New inquiry received"
 msgstr "[%s] 新しい問い合わせを受信しました"
 
-#: includes/class-formii-email-notification.php:382
-#: includes/class-formii-email-notification.php:529
+#: includes/class-formii-email-notification.php:385
+#: includes/class-formii-email-notification.php:600
 msgid "New inquiry received"
 msgstr "新しい問い合わせを受信しました"
 
 #. translators: %s: form name
-#: includes/class-formii-email-notification.php:390
-#: includes/class-formii-email-notification.php:532
+#: includes/class-formii-email-notification.php:393
+#: includes/class-formii-email-notification.php:603
+#, php-format
 msgid "An inquiry was submitted from the form \"%s\"."
 msgstr "フォーム「%s」から問い合わせが送信されました。"
 
-#: includes/class-formii-email-notification.php:396
-#: includes/class-formii-email-notification.php:535
+#: includes/class-formii-email-notification.php:399
+#: includes/class-formii-email-notification.php:606
 msgid "Inquiry ID"
 msgstr "問い合わせ ID"
 
-#: includes/class-formii-email-notification.php:404
-#: includes/class-formii-email-notification.php:536
+#: includes/class-formii-email-notification.php:408
+#: includes/class-formii-email-notification.php:610
 msgid "Sender name"
 msgstr "送信者名"
 
-#: includes/class-formii-email-notification.php:412
-#: includes/class-formii-email-notification.php:537
-#: includes/class-formii-email-notification.php:1289
-#: includes/class-formii-email-notification.php:1290 includes/class-formii-privacy.php:225
+#: includes/class-formii-email-notification.php:417
+#: includes/class-formii-email-notification.php:612
+#: includes/class-formii-email-notification.php:1406
+#: includes/class-formii-email-notification.php:1407 includes/class-formii-privacy.php:225
 msgid "Email address"
 msgstr "メールアドレス"
 
-#: includes/class-formii-email-notification.php:443
-#: includes/class-formii-email-notification.php:550
+#: includes/class-formii-email-notification.php:450
+#: includes/class-formii-email-notification.php:626
 msgid "Submission date"
 msgstr "送信日時"
 
-#: includes/class-formii-email-notification.php:450
-#: includes/class-formii-email-notification.php:550
+#: includes/class-formii-email-notification.php:457
+#: includes/class-formii-email-notification.php:626
 msgctxt "email submission date format"
 msgid "Y-m-d H:i:s"
 msgstr "Y年n月j日 H:i:s"
 
-#: includes/class-formii-email-notification.php:457
-#: includes/class-formii-email-notification.php:557 includes/class-formii-privacy.php:255
+#: includes/class-formii-email-notification.php:464
+#: includes/class-formii-email-notification.php:633 includes/class-formii-privacy.php:255
 #: build/admin/inquiry-list.js:1 src/admin/components/InquiryDetailModal.jsx:407
 msgid "Attachments"
 msgstr "添付ファイル"
 
-#: includes/class-formii-email-notification.php:467
+#: includes/class-formii-email-notification.php:474
 msgid "Please view the attachment in the admin panel."
 msgstr "添付ファイルは管理画面でご確認ください。"
 
-#: includes/class-formii-email-notification.php:479
-#: includes/class-formii-email-notification.php:562
+#: includes/class-formii-email-notification.php:486
+#: includes/class-formii-email-notification.php:638
 msgid "View details in admin panel"
 msgstr "管理画面で詳細を確認"
 
-#: includes/class-formii-email-notification.php:490
-#: includes/class-formii-email-notification.php:565
+#: includes/class-formii-email-notification.php:497
+#: includes/class-formii-email-notification.php:641
 msgid "This email was sent automatically."
 msgstr "このメールは自動送信されています。"
 
-#: includes/class-formii-email-notification.php:679
+#: includes/class-formii-email-notification.php:755
 msgid ""
 "Your inquiry has been sent. However, because many inquiries were received in a short period, the "
 "confirmation email (auto-reply) was not sent for security reasons."
@@ -359,106 +384,109 @@ msgstr ""
 "お問い合わせは送信されました。ただし、短時間に多くのお問い合わせがあったため、セキュリティ上の理"
 "由から確認メール (自動返信) は送信していません。"
 
-#: includes/class-formii-email-notification.php:864
-#: includes/class-formii-email-notification.php:966
-#: includes/class-formii-email-notification.php:1108 build/admin/form-builder.js:4
+#: includes/class-formii-email-notification.php:944
+#: includes/class-formii-email-notification.php:1261 build/admin/form-builder.js:4
 #: src/admin/components/FormBuilder/FormSettings.jsx:216
+#: src/admin/components/FormBuilder/FormSettings.jsx:250
 msgid "Thank you for your inquiry"
 msgstr "お問い合わせありがとうございます"
 
 #. translators: %s: 送信者名
-#: includes/class-formii-email-notification.php:975
-#: includes/class-formii-email-notification.php:1113
+#: includes/class-formii-email-notification.php:1055
+#: includes/class-formii-email-notification.php:1193
+#, php-format
 msgid "Dear %s"
 msgstr "%s 様"
 
-#: includes/class-formii-email-notification.php:988
-#: includes/class-formii-email-notification.php:1120
+#: includes/class-formii-email-notification.php:1068
+#: includes/class-formii-email-notification.php:1200
 msgid "Thank you very much for contacting us."
 msgstr "この度はお問い合わせいただき、誠にありがとうございます。"
 
-#: includes/class-formii-email-notification.php:989
-#: includes/class-formii-email-notification.php:1121
+#: includes/class-formii-email-notification.php:1069
+#: includes/class-formii-email-notification.php:1201
 msgid "We have received your inquiry with the following details."
 msgstr "以下の内容でお問い合わせを承りました。"
 
-#: includes/class-formii-email-notification.php:998
-#: includes/class-formii-email-notification.php:1126
+#: includes/class-formii-email-notification.php:1078
+#: includes/class-formii-email-notification.php:1206
 msgid "Submitted content"
 msgstr "送信内容"
 
-#: includes/class-formii-email-notification.php:1021
-#: includes/class-formii-email-notification.php:1139
+#: includes/class-formii-email-notification.php:1101
+#: includes/class-formii-email-notification.php:1219
 msgid "Reference number"
 msgstr "受付番号"
 
-#: includes/class-formii-email-notification.php:1041
-#: includes/class-formii-email-notification.php:1146
+#: includes/class-formii-email-notification.php:1121
+#: includes/class-formii-email-notification.php:1226
 msgid "We will review your inquiry and a representative will contact you shortly."
 msgstr "内容を確認の上、担当者よりご連絡いたします。"
 
-#: includes/class-formii-email-notification.php:1042
-#: includes/class-formii-email-notification.php:1147
+#: includes/class-formii-email-notification.php:1122
+#: includes/class-formii-email-notification.php:1227
 msgid "Thank you for your patience."
 msgstr "今しばらくお待ちくださいますようお願いいたします。"
 
-#: includes/class-formii-email-notification.php:1051
-#: includes/class-formii-email-notification.php:1151
+#: includes/class-formii-email-notification.php:1131
+#: includes/class-formii-email-notification.php:1231
 msgid "This email was sent automatically. Please do not reply to this email."
 msgstr "このメールは自動送信されています。このメールに返信しないでください。"
 
 #. translators: %s: Formii のリンク
-#: includes/class-formii-email-notification.php:1062
-#: includes/class-formii-email-notification.php:1157
+#: includes/class-formii-email-notification.php:1142
+#: includes/class-formii-email-notification.php:1237
+#, php-format
 msgid "Powered by %s"
 msgstr "Powered by %s"
 
-#: includes/class-formii-email-notification.php:1238 includes/class-formii-shortcode.php:444
+#: includes/class-formii-email-notification.php:1355 includes/class-formii-shortcode.php:447
 #: build/admin/inquiry-list.js:1 src/admin/components/InquiryDetailModal.jsx:361
 msgid "Agreed"
 msgstr "同意する"
 
-#: includes/class-formii-email-notification.php:1287
-#: includes/class-formii-email-notification.php:1288 includes/class-formii-privacy.php:221
+#: includes/class-formii-email-notification.php:1404
+#: includes/class-formii-email-notification.php:1405 includes/class-formii-privacy.php:221
 #: build/admin/inquiry-list.js:6 src/admin/pages/InquiryListPage.jsx:716
 msgid "Name"
 msgstr "名前"
 
-#: includes/class-formii-email-notification.php:1291
+#: includes/class-formii-email-notification.php:1408
 msgid "Phone number"
 msgstr "電話番号"
 
-#: includes/class-formii-email-notification.php:1292
+#: includes/class-formii-email-notification.php:1409
 msgid "Company name"
 msgstr "会社名"
 
-#: includes/class-formii-email-notification.php:1293
+#: includes/class-formii-email-notification.php:1410
 msgid "Subject"
 msgstr "件名"
 
-#: includes/class-formii-email-notification.php:1294
-#: includes/class-formii-email-notification.php:1295
-#: includes/class-formii-email-notification.php:1296
+#: includes/class-formii-email-notification.php:1411
+#: includes/class-formii-email-notification.php:1412
+#: includes/class-formii-email-notification.php:1413
 msgid "Inquiry content"
 msgstr "お問い合わせ内容"
 
-#: includes/class-formii-email-notification.php:1297 build/admin/form-builder.js:3
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:238
-#: src/admin/components/FormBuilder/index.jsx:252 src/admin/data/fieldTypes.js:166
+#: includes/class-formii-email-notification.php:1414 build/admin/form-builder.js:1
+#: build/admin/form-builder.js:3 build/admin/form-builder.js:4
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:239 src/admin/data/createField.js:26
+#: src/admin/data/fieldTypes.js:166
 msgid "Address"
 msgstr "住所"
 
-#: includes/class-formii-email-notification.php:1298 public/partials/form-display.php:572
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:506
+#: includes/class-formii-email-notification.php:1415 public/partials/form-display.php:592
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:523
 #: src/admin/components/FormBuilder/FormPreview.jsx:342
 msgid "Prefecture"
 msgstr "都道府県"
 
-#: includes/class-formii-email-notification.php:1299
+#: includes/class-formii-email-notification.php:1416
 msgid "Category"
 msgstr "カテゴリー"
 
-#: includes/class-formii-email-notification.php:1300
+#: includes/class-formii-email-notification.php:1417
 msgid "Inquiry type"
 msgstr "お問い合わせ種別"
 
@@ -466,7 +494,7 @@ msgstr "お問い合わせ種別"
 msgid "This form is not accepting submissions right now."
 msgstr "このフォームは現在受付を行っていません。"
 
-#: includes/class-formii-form-availability.php:146 includes/class-formii-shortcode.php:464
+#: includes/class-formii-form-availability.php:146 includes/class-formii-shortcode.php:467
 msgid "Your entry has not been sent."
 msgstr "入力した内容は送信されていません。"
 
@@ -475,11 +503,11 @@ msgid "Security check failed."
 msgstr "セキュリティチェックに失敗しました。"
 
 #: includes/class-formii-form-handler.php:112 includes/class-formii-form-handler.php:170
-#: includes/class-formii-shortcode.php:360 public/partials/form-display.php:49
+#: includes/class-formii-shortcode.php:362 public/partials/form-display.php:53
 msgid "Your inquiry has been received."
 msgstr "お問い合わせを受け付けました。"
 
-#: includes/class-formii-form-handler.php:142 includes/class-formii-shortcode.php:426
+#: includes/class-formii-form-handler.php:142 includes/class-formii-shortcode.php:428
 msgid "Error"
 msgstr "エラー"
 
@@ -496,77 +524,86 @@ msgstr "このフォームは現在公開されていません。"
 msgid "Invalid form configuration."
 msgstr "無効なフォーム設定です。"
 
-#: includes/class-formii-form-handler.php:408
+#: includes/class-formii-form-handler.php:431
 msgid "Duplicate submission detected. Please try again later."
 msgstr "重複送信が検出されました。しばらくしてからもう一度お試しください。"
 
-#: includes/class-formii-form-handler.php:435
+#: includes/class-formii-form-handler.php:457
 msgid "Failed to save to database."
 msgstr "データベースへの保存に失敗しました。"
 
 #. translators: %s: フィールド名
-#: includes/class-formii-form-handler.php:570 includes/class-formii-form-handler.php:624
-#: includes/class-formii-form-handler.php:676 includes/class-formii-form-handler.php:723
-#: includes/class-formii-form-handler.php:750 includes/class-formii-form-handler.php:786
-#: includes/class-formii-form-handler.php:850
+#: includes/class-formii-form-handler.php:593 includes/class-formii-form-handler.php:647
+#: includes/class-formii-form-handler.php:707 includes/class-formii-form-handler.php:754
+#: includes/class-formii-form-handler.php:781 includes/class-formii-form-handler.php:817
+#: includes/class-formii-form-handler.php:881
+#, php-format
 msgid "%s is required."
 msgstr "%s は必須項目です。"
 
 #. translators: %s: フィールド名
-#: includes/class-formii-form-handler.php:592 includes/class-formii-form-handler.php:901
+#: includes/class-formii-form-handler.php:615 includes/class-formii-form-handler.php:932
+#, php-format
 msgid "%s contains an invalid selection."
 msgstr "%s の選択が正しくありません。"
 
-#: includes/class-formii-form-handler.php:599 includes/class-formii-validator.php:255
+#: includes/class-formii-form-handler.php:622 includes/class-formii-validator.php:298
 msgid "Please enter a valid postal code (e.g. 123-4567)"
 msgstr "有効な郵便番号を入力してください (例: 123-4567)"
 
 #. translators: %s: フィールド名
-#: includes/class-formii-form-handler.php:637
-msgid "Please enter %s in full-width katakana."
-msgstr "%s は全角カタカナで入力してください。"
-
-#. translators: %s: フィールド名
-#: includes/class-formii-form-handler.php:644
+#: includes/class-formii-form-handler.php:666
+#, php-format
 msgid "Please enter %s in full-width hiragana."
 msgstr "%s は全角ひらがなで入力してください。"
 
 #. translators: %s: フィールド名
-#: includes/class-formii-form-handler.php:687
+#: includes/class-formii-form-handler.php:668
+#, php-format
+msgid "Please enter %s in full-width katakana."
+msgstr "%s は全角カタカナで入力してください。"
+
+#. translators: %s: フィールド名
+#: includes/class-formii-form-handler.php:718
+#, php-format
 msgid "Please enter a valid date for %s."
 msgstr "%s には実在する日付を入力してください。"
 
 #. translators: %s: フィールド名
-#: includes/class-formii-form-handler.php:755 includes/class-formii-form-handler.php:957
-#: includes/class-formii-form-handler.php:971
+#: includes/class-formii-form-handler.php:786 includes/class-formii-form-handler.php:992
+#: includes/class-formii-form-handler.php:1006
+#, php-format
 msgid "%s format is invalid."
 msgstr "%s の形式が正しくありません。"
 
 #. translators: %s: フィールド名
-#: includes/class-formii-form-handler.php:837
+#: includes/class-formii-form-handler.php:868
+#, php-format
 msgid "%s does not match the confirmation input."
 msgstr "%s が確認用の入力と一致しません。"
 
-#: includes/class-formii-form-handler.php:926
+#: includes/class-formii-form-handler.php:957
 msgid "There are errors in the input."
 msgstr "入力内容にエラーがあります。"
 
-#: includes/class-formii-form-handler.php:933
+#: includes/class-formii-form-handler.php:968
 msgid "Anonymous"
 msgstr "匿名"
 
 #. translators: %s: フィールド名
-#: includes/class-formii-form-handler.php:989 includes/class-formii-form-handler.php:1004
+#: includes/class-formii-form-handler.php:1024 includes/class-formii-form-handler.php:1039
+#, php-format
 msgid "Please enter a valid phone number for %s."
 msgstr "%s には有効な電話番号を入力してください。"
 
 #. translators: %s: フィールド名
-#: includes/class-formii-form-handler.php:1017
+#: includes/class-formii-form-handler.php:1052
+#, php-format
 msgid "Please enter a number for %s."
 msgstr "%s には数値を入力してください。"
 
-#: includes/class-formii-form-handler.php:1103 includes/class-formii-shortcode.php:439
-#: includes/class-formii-validator.php:281
+#: includes/class-formii-form-handler.php:1138 includes/class-formii-shortcode.php:441
+#: includes/class-formii-validator.php:324
 msgid "Invalid input format"
 msgstr "入力形式が正しくありません"
 
@@ -574,7 +611,7 @@ msgstr "入力形式が正しくありません"
 msgid "You do not have permission to perform this action."
 msgstr "この操作を実行する権限がありません。"
 
-#: includes/class-formii-plan-limits.php:250 includes/class-formii-plan-limits.php:255
+#: includes/class-formii-plan-limits.php:256 includes/class-formii-plan-limits.php:261
 msgid "Free"
 msgstr "無料"
 
@@ -623,13 +660,20 @@ msgstr "提案テキスト:"
 #: includes/class-formii-privacy.php:314
 msgid ""
 "When you submit a contact form on this site, we store the information you enter (such as your "
-"name, email address and message), together with the date and time of submission, your IP address "
-"and your browser user agent. We use this information to respond to your inquiry and to prevent "
-"spam."
+"name, email address and message), together with the date and time of submission. We use this "
+"information to respond to your inquiry."
 msgstr ""
 "当サイトのお問い合わせフォームから送信すると、入力された情報 (お名前・メールアドレス・お問い合わ"
-"せ内容など) を、送信日時・IP アドレス・ブラウザーのユーザーエージェントとあわせて保存します。これ"
-"らの情報は、お問い合わせへの回答とスパム対策のために利用します。"
+"せ内容など) を、送信日時とあわせて保存します。これらの情報は、お問い合わせへの回答のために利用しま"
+"す。"
+
+#: includes/class-formii-privacy.php:317
+msgid ""
+"We also store your IP address and browser user agent with your inquiry to help prevent spam and "
+"abuse."
+msgstr ""
+"また、スパムや不正な利用を防ぐため、お問い合わせとあわせて IP アドレスとブラウザーのユーザーエー"
+"ジェントを保存します。"
 
 #: includes/class-formii-privacy.php:317
 msgid ""
@@ -678,6 +722,7 @@ msgstr "終了日時は開始日時以降にしてください。"
 
 #. translators: %s: フィールドタイプ名
 #: includes/class-formii-rest-api.php:380 includes/class-formii-rest-api.php:639
+#, php-format
 msgid "Field type \"%s\" is not available in your current plan. Please upgrade to use this field."
 msgstr ""
 "フィールド型「%s」は現在のプランでは利用できません。このフィールドを使うにはアップグレードしてく"
@@ -685,24 +730,24 @@ msgstr ""
 
 #: includes/class-formii-rest-api.php:397 includes/class-formii-shortcode.php:214
 #: public/partials/form-confirmation.php:63 build/admin/form-builder.js:1
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FormPreview.jsx:509
-#: src/admin/components/FormBuilder/FormSettings.jsx:96 src/admin/pages/FormBuilderPage.jsx:94
-#: src/admin/pages/FormEditorPage.jsx:140 src/admin/pages/FormEditorPage.jsx:206
-#: src/admin/pages/FormEditorPage.jsx:819
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FormPreview.jsx:515
+#: src/admin/components/FormBuilder/FormSettings.jsx:96 src/admin/pages/FormBuilderPage.jsx:204
+#: src/admin/pages/FormEditorPage.jsx:161 src/admin/pages/FormEditorPage.jsx:228
+#: src/admin/pages/FormEditorPage.jsx:891
 msgid "Submit"
 msgstr "送信"
 
 #: includes/class-formii-rest-api.php:398 build/admin/form-builder.js:1
-#: src/admin/pages/FormBuilderPage.jsx:95
+#: src/admin/pages/FormBuilderPage.jsx:205
 msgid "Please confirm your submission."
 msgstr "送信内容をご確認ください。"
 
 #: includes/class-formii-rest-api.php:402 includes/class-formii-thanks-page-settings.php:53
 #: build/admin/form-builder.js:1 build/admin/form-builder.js:3 build/admin/form-builder.js:4
 #: src/admin/components/ThanksPageSettings.jsx:51 src/admin/components/ThanksPageSettings.jsx:61
-#: src/admin/pages/FormBuilderPage.jsx:102 src/admin/pages/FormEditorPage.jsx:141
-#: src/admin/pages/FormEditorPage.jsx:153 src/admin/pages/FormEditorPage.jsx:209
-#: src/admin/pages/FormEditorPage.jsx:228
+#: src/admin/pages/FormBuilderPage.jsx:212 src/admin/pages/FormEditorPage.jsx:162
+#: src/admin/pages/FormEditorPage.jsx:175 src/admin/pages/FormEditorPage.jsx:231
+#: src/admin/pages/FormEditorPage.jsx:251
 msgid "Thank you for your inquiry."
 msgstr "お問い合わせありがとうございます。"
 
@@ -712,7 +757,7 @@ msgstr "フォームの保存に失敗しました"
 
 #: includes/class-formii-rest-api.php:527 includes/class-formii-rest-api.php:580
 #: includes/class-formii-rest-api.php:734 build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:465
+#: src/admin/pages/FormEditorPage.jsx:506
 msgid "Form not found"
 msgstr "フォームが見つかりません"
 
@@ -745,9 +790,9 @@ msgstr "更新に失敗しました"
 msgid "Settings data is empty"
 msgstr "設定データが空です"
 
-#: includes/class-formii-rest-api.php:1267 includes/class-formii-validator.php:249
-#: build/admin/form-builder.js:4 build/admin/settings.js:1
-#: src/admin/components/FormBuilder/index.jsx:155 src/admin/pages/SettingsPage.jsx:119
+#: includes/class-formii-rest-api.php:1267 includes/class-formii-validator.php:292
+#: build/admin/form-builder.js:1 build/admin/settings.js:1 src/admin/data/createField.js:55
+#: src/admin/pages/SettingsPage.jsx:119
 msgid "Please enter a valid email address"
 msgstr "有効なメールアドレスを入力してください"
 
@@ -802,57 +847,58 @@ msgstr "ページパラメータが不正です。"
 msgid "Form ID is not specified."
 msgstr "フォーム ID が指定されていません。"
 
-#: includes/class-formii-shortcode.php:263 public/partials/form-display.php:864
+#: includes/class-formii-shortcode.php:265 public/partials/form-display.php:883
 msgid "No form fields have been configured."
 msgstr "フォームフィールドが設定されていません。"
 
-#: includes/class-formii-shortcode.php:301 public/partials/form-display.php:219
-#: public/partials/form-display.php:226 build/admin/form-builder.js:4
+#: includes/class-formii-shortcode.php:303 public/partials/form-display.php:241
+#: public/partials/form-display.php:248 build/admin/form-builder.js:4
 #: src/admin/components/FormBuilder/FieldItem.jsx:120
 #: src/admin/components/FormBuilder/FormPreview.jsx:43
-#: src/admin/components/FormBuilder/FormPreview.jsx:487
+#: src/admin/components/FormBuilder/FormPreview.jsx:493
 msgid "Required"
 msgstr "必須"
 
-#: includes/class-formii-shortcode.php:321 public/partials/form-display.php:274
+#: includes/class-formii-shortcode.php:323 public/partials/form-display.php:296
 #: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FormPreview.jsx:102
 msgid "Please select"
 msgstr "選択してください"
 
-#: includes/class-formii-shortcode.php:428
+#: includes/class-formii-shortcode.php:430
 msgid "An error occurred. Please try again."
 msgstr "エラーが発生しました。もう一度お試しください。"
 
-#: includes/class-formii-shortcode.php:430
+#: includes/class-formii-shortcode.php:432
 msgid "Email addresses do not match."
 msgstr "メールアドレスが一致しません。"
 
 #. translators: date format for the birthdate confirmation — %y = year, %m = month, %d = day.
-#: includes/class-formii-shortcode.php:432
+#: includes/class-formii-shortcode.php:434
+#, php-format
 msgid "%y-%m-%d"
 msgstr "%y年%m月%d日"
 
-#: includes/class-formii-shortcode.php:434 includes/class-formii-validator.php:243
+#: includes/class-formii-shortcode.php:436 includes/class-formii-validator.php:286
 msgid "This field is required"
 msgstr "この項目は必須です"
 
-#: includes/class-formii-shortcode.php:435
+#: includes/class-formii-shortcode.php:437
 msgid "Invalid email address format."
 msgstr "メールアドレスの形式が正しくありません。"
 
-#: includes/class-formii-shortcode.php:436 includes/class-formii-thanks-page-settings.php:185
+#: includes/class-formii-shortcode.php:438 includes/class-formii-thanks-page-settings.php:185
 msgid "Invalid URL format."
 msgstr "無効な URL 形式です。"
 
-#: includes/class-formii-shortcode.php:437
+#: includes/class-formii-shortcode.php:439
 msgid "Invalid phone number format."
 msgstr "電話番号の形式が正しくありません。"
 
-#: includes/class-formii-shortcode.php:438
+#: includes/class-formii-shortcode.php:440
 msgid "Please enter a number."
 msgstr "数値を入力してください。"
 
-#: includes/class-formii-shortcode.php:440
+#: includes/class-formii-shortcode.php:442
 msgid "Please enter in full-width katakana."
 msgstr "全角カタカナで入力してください。"
 
@@ -860,60 +906,68 @@ msgstr "全角カタカナで入力してください。"
 msgid "Please enter in full-width hiragana."
 msgstr "全角ひらがなで入力してください。"
 
-#: includes/class-formii-shortcode.php:442
+#: includes/class-formii-shortcode.php:445
 msgid "Please select the year, month, and day."
 msgstr "年・月・日をすべて選択してください。"
 
 #. translators: %s: 最小値
-#: includes/class-formii-shortcode.php:447
+#: includes/class-formii-shortcode.php:450
+#, php-format
 msgid "Please enter a number greater than or equal to %s"
 msgstr "%s 以上の数値を入力してください"
 
 #. translators: %s: 最大値
-#: includes/class-formii-shortcode.php:449
+#: includes/class-formii-shortcode.php:452
+#, php-format
 msgid "Please enter a number less than or equal to %s"
 msgstr "%s 以下の数値を入力してください"
 
 #. translators: %s: 選べる最初の日付
-#: includes/class-formii-shortcode.php:451
+#: includes/class-formii-shortcode.php:454
+#, php-format
 msgid "Please enter a date on or after %s"
 msgstr "%s 以降の日付を入力してください"
 
 #. translators: %s: 選べる最後の日付
-#: includes/class-formii-shortcode.php:453
+#: includes/class-formii-shortcode.php:456
+#, php-format
 msgid "Please enter a date on or before %s"
 msgstr "%s 以前の日付を入力してください"
 
-#: includes/class-formii-shortcode.php:454
+#: includes/class-formii-shortcode.php:457
 msgid "The values do not match. Please re-enter."
 msgstr "値が一致しません。もう一度入力してください。"
 
 #. translators: %d: 最小文字数
-#: includes/class-formii-shortcode.php:456 includes/class-formii-validator.php:268
+#: includes/class-formii-shortcode.php:459 includes/class-formii-validator.php:311
+#, php-format
 msgid "Please enter at least %d characters"
 msgstr "%d文字以上入力してください"
 
 #. translators: %d: 最大文字数
-#: includes/class-formii-shortcode.php:458 includes/class-formii-validator.php:275
+#: includes/class-formii-shortcode.php:461 includes/class-formii-validator.php:318
+#, php-format
 msgid "Please enter no more than %d characters"
 msgstr "%d文字以内で入力してください"
 
 #. translators: %d: 最大ファイルサイズ（MB）
-#: includes/class-formii-shortcode.php:460
+#: includes/class-formii-shortcode.php:463
+#, php-format
 msgid "File size must be less than %dMB."
 msgstr "ファイルサイズは%dMB 未満にしてください。"
 
-#: includes/class-formii-shortcode.php:461
+#: includes/class-formii-shortcode.php:464
 msgid "This file type is not allowed."
 msgstr "このファイル形式は許可されていません。"
 
-#: includes/class-formii-shortcode.php:516
+#: includes/class-formii-shortcode.php:519
 msgid "Formii Error:"
 msgstr "Formii エラー:"
 
 #. translators: %s: 有効なタイプのリスト
 #: includes/class-formii-thanks-page-settings.php:92
 #: includes/class-formii-thanks-page-settings.php:113
+#, php-format
 msgid "Invalid thanks page type. Valid values: %s"
 msgstr "無効なサンクスページタイプです。有効な値: %s"
 
@@ -929,11 +983,11 @@ msgstr "URL は http:// または https:// で始まる必要があります。"
 msgid "Failed to update database."
 msgstr "データベースの更新に失敗しました。"
 
-#: includes/class-formii-validator.php:261
+#: includes/class-formii-validator.php:304
 msgid "Please enter a valid phone number"
 msgstr "有効な電話番号を入力してください"
 
-#: includes/class-formii-validator.php:288
+#: includes/class-formii-validator.php:331
 msgid "You must agree to the terms to proceed"
 msgstr "続行するには規約への同意が必要です"
 
@@ -1129,11 +1183,13 @@ msgstr "沖縄県"
 msgid "Review Your Input"
 msgstr "入力内容の確認"
 
-#: public/partials/form-confirmation.php:41
+#: public/partials/form-confirmation.php:41 build/admin/form-builder.js:4
+#: src/admin/components/FormBuilder/FormSettings.jsx:157
 msgid "Please check the details below before submitting."
 msgstr "送信する前に、以下の内容をご確認ください。"
 
-#: public/partials/form-confirmation.php:43
+#: public/partials/form-confirmation.php:43 build/admin/form-builder.js:4
+#: src/admin/components/FormBuilder/FormSettings.jsx:160
 msgid "If you need to make changes, click the Back button."
 msgstr "内容を変更する場合は「戻る」ボタンをクリックしてください。"
 
@@ -1153,110 +1209,265 @@ msgstr "フォームを送信する"
 msgid "Sending..."
 msgstr "送信中..."
 
-#: public/partials/form-display.php:75
+#: public/partials/form-display.php:79
 msgid "There are errors in your input. Please check the highlighted fields."
 msgstr "入力に誤りがあります。ハイライトされた項目をご確認ください。"
 
-#: public/partials/form-display.php:312 build/admin/form-builder.js:4
+#: public/partials/form-display.php:334 build/admin/form-builder.js:4
 #: src/admin/components/FormBuilder/FormPreview.jsx:191
 msgid "Year"
 msgstr "年"
 
-#: public/partials/form-display.php:321 build/admin/form-builder.js:4
+#: public/partials/form-display.php:343 build/admin/form-builder.js:4
 #: src/admin/components/FormBuilder/FormPreview.jsx:192
 msgid "Month"
 msgstr "月"
 
-#: public/partials/form-display.php:330 build/admin/form-builder.js:4
+#: public/partials/form-display.php:352 build/admin/form-builder.js:4
 #: src/admin/components/FormBuilder/FormPreview.jsx:193
 msgid "Day"
 msgstr "日"
 
-#: public/partials/form-display.php:443 build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:597
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:675
-#: src/admin/components/FormBuilder/FormPreview.jsx:224
-#: src/admin/components/FormBuilder/index.jsx:199
+#: public/partials/form-display.php:463 build/admin/form-builder.js:1 build/admin/form-builder.js:4
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:614
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:692
+#: src/admin/components/FormBuilder/FormPreview.jsx:224 src/admin/data/createField.js:99
 msgid "Last name (kana)"
 msgstr "セイ"
 
-#: public/partials/form-display.php:443 build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:601
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:679
-#: src/admin/components/FormBuilder/FormPreview.jsx:225
-#: src/admin/components/FormBuilder/index.jsx:193
+#: public/partials/form-display.php:463 build/admin/form-builder.js:1 build/admin/form-builder.js:4
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:618
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:696
+#: src/admin/components/FormBuilder/FormPreview.jsx:225 src/admin/data/createField.js:93
 msgid "Last name"
 msgstr "姓"
 
-#: public/partials/form-display.php:446 build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:611
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:689
-#: src/admin/components/FormBuilder/FormPreview.jsx:229
-#: src/admin/components/FormBuilder/index.jsx:200
+#: public/partials/form-display.php:466 build/admin/form-builder.js:1 build/admin/form-builder.js:4
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:628
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:706
+#: src/admin/components/FormBuilder/FormPreview.jsx:229 src/admin/data/createField.js:100
 msgid "First name (kana)"
 msgstr "メイ"
 
-#: public/partials/form-display.php:446 build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:615
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:693
-#: src/admin/components/FormBuilder/FormPreview.jsx:230
-#: src/admin/components/FormBuilder/index.jsx:194
+#: public/partials/form-display.php:466 build/admin/form-builder.js:1 build/admin/form-builder.js:4
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:632
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:710
+#: src/admin/components/FormBuilder/FormPreview.jsx:230 src/admin/data/createField.js:94
 msgid "First name"
 msgstr "名"
 
-#: public/partials/form-display.php:571 build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:499
+#: public/partials/form-display.php:591 build/admin/form-builder.js:4
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:516
 #: src/admin/components/FormBuilder/FormPreview.jsx:340
 msgid "Postal code"
 msgstr "郵便番号"
 
-#: public/partials/form-display.php:573 build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:513
+#: public/partials/form-display.php:593 build/admin/form-builder.js:4
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:530
 #: src/admin/components/FormBuilder/FormPreview.jsx:344
 msgid "City / Ward / Town"
 msgstr "市区町村"
 
-#: public/partials/form-display.php:574 build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:520
+#: public/partials/form-display.php:594 build/admin/form-builder.js:4
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:537
 #: src/admin/components/FormBuilder/FormPreview.jsx:346
 msgid "Town / Street address"
 msgstr "町名・番地"
 
-#: public/partials/form-display.php:575 build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:527
+#: public/partials/form-display.php:595 build/admin/form-builder.js:4
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:544
 #: src/admin/components/FormBuilder/FormPreview.jsx:348
 msgid "Building / Room number"
 msgstr "建物名・部屋番号"
 
-#: public/partials/form-display.php:617 build/admin/form-builder.js:4
+#: public/partials/form-display.php:637 build/admin/form-builder.js:4
 #: src/admin/components/FormBuilder/FormPreview.jsx:375
 msgid "Select prefecture"
 msgstr "都道府県を選択"
 
-#: public/partials/form-display.php:716
+#: public/partials/form-display.php:732 build/admin/form-builder.js:1 build/admin/form-builder.js:4
+#: src/admin/components/FormBuilder/FormPreview.jsx:428 src/admin/data/standardContactForm.js:22
+msgid "I agree to the {link}"
+msgstr "{link}に同意します"
+
+#: public/partials/form-display.php:732
 msgid "I agree to the privacy policy"
 msgstr "プライバシーポリシーに同意します"
 
-#: public/partials/form-display.php:739
+#: public/partials/form-display.php:755 public/partials/form-display.php:758
 msgid "privacy policy"
 msgstr "プライバシーポリシー"
 
-#: public/partials/form-display.php:783 build/admin/form-builder.js:4
+#: public/partials/form-display.php:802 build/admin/form-builder.js:4
 #: src/admin/components/FormBuilder/FormPreview.jsx:152
 msgid "Re-enter for confirmation"
 msgstr "確認のため再入力"
 
 #. translators: %s: field label of the email confirmation field.
-#: public/partials/form-display.php:787
+#: public/partials/form-display.php:806
+#, php-format
 msgid "%s (confirmation)"
 msgstr "%s (確認用)"
 
-#: public/partials/form-display.php:872
+#: public/partials/form-display.php:891
 msgid "Submitting..."
 msgstr "送信中..."
 
+#: build/admin/form-builder.js:1 build/admin/form-builder.js:3 build/admin/form-builder.js:4
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:230 src/admin/data/createField.js:16
+#: src/admin/data/fieldTypes.js:34
+msgid "Text"
+msgstr "テキスト"
+
+#: build/admin/form-builder.js:1 build/admin/form-builder.js:4
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:231 src/admin/data/createField.js:17
+#: src/admin/data/createField.js:18
+msgid "Email Address"
+msgstr "メールアドレス"
+
+#: build/admin/form-builder.js:1 build/admin/inquiry-list.js:1
+#: src/admin/components/InquiryDetailModal.jsx:234 src/admin/data/createField.js:19
+msgid "Inquiry Details"
+msgstr "問い合わせ詳細"
+
+#: build/admin/form-builder.js:1 build/admin/form-builder.js:3 build/admin/form-builder.js:4
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:234 src/admin/data/createField.js:20
+#: src/admin/data/fieldTypes.js:64
+msgid "Checkbox"
+msgstr "チェックボックス"
+
+#: build/admin/form-builder.js:1 build/admin/form-builder.js:3 build/admin/form-builder.js:4
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:235 src/admin/data/createField.js:21
+#: src/admin/data/fieldTypes.js:74
+msgid "Radio Button"
+msgstr "ラジオボタン"
+
+#: build/admin/form-builder.js:1 build/admin/form-builder.js:3 build/admin/form-builder.js:4
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:236 src/admin/data/createField.js:22
+#: src/admin/data/fieldTypes.js:84
+msgid "Select"
+msgstr "セレクト"
+
+#: build/admin/form-builder.js:1 build/admin/form-builder.js:3 build/admin/form-builder.js:4
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:237 src/admin/data/createField.js:23
+#: src/admin/data/fieldTypes.js:105
+msgid "Gender"
+msgstr "性別"
+
+#: build/admin/form-builder.js:1 build/admin/form-builder.js:4
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:238 src/admin/data/createField.js:24
+msgid "File Attachment"
+msgstr "ファイル添付"
+
+#: build/admin/form-builder.js:1 build/admin/form-builder.js:3 build/admin/form-builder.js:4
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:240 src/admin/data/createField.js:25
+#: src/admin/data/fieldTypes.js:176
+msgid "Phone Number"
+msgstr "電話番号"
+
+#: build/admin/form-builder.js:1 build/admin/form-builder.js:4
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:242 src/admin/data/createField.js:27
+msgid "Full Name"
+msgstr "お名前"
+
+#: build/admin/form-builder.js:1 build/admin/form-builder.js:4
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:243 src/admin/data/createField.js:28
+msgid "Furigana"
+msgstr "フリガナ"
+
+#: build/admin/form-builder.js:1 build/admin/form-builder.js:3 build/admin/form-builder.js:4
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:244 src/admin/data/createField.js:29
+#: src/admin/data/fieldTypes.js:95
+msgid "Date of Birth"
+msgstr "生年月日"
+
+#: build/admin/form-builder.js:1 build/admin/form-builder.js:3 build/admin/form-builder.js:4
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:245 src/admin/data/createField.js:31
+#: src/admin/data/fieldTypes.js:131
+msgid "Consent"
+msgstr "同意確認"
+
+#: build/admin/form-builder.js:1 build/admin/form-builder.js:4
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:252 src/admin/data/createField.js:32
+msgid "Section Header"
+msgstr "セクション見出し"
+
+#: build/admin/form-builder.js:1 build/admin/form-builder.js:4
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:253 src/admin/data/createField.js:33
+msgid "Hidden Field"
+msgstr "隠しフィールド"
+
+#: build/admin/form-builder.js:1 build/admin/form-builder.js:3 build/admin/form-builder.js:4
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:249 src/admin/data/createField.js:34
+#: src/admin/data/fieldTypes.js:221
+msgid "Number"
+msgstr "数値"
+
+#: build/admin/form-builder.js:1 build/admin/form-builder.js:3 build/admin/form-builder.js:4
+#: build/admin/inquiry-list.js:6 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:246
+#: src/admin/data/createField.js:35 src/admin/data/fieldTypes.js:215
+#: src/admin/pages/InquiryListPage.jsx:726
+msgid "Date"
+msgstr "日付"
+
+#: build/admin/form-builder.js:1 build/admin/form-builder.js:3 build/admin/form-builder.js:4
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:247 src/admin/data/createField.js:36
+#: src/admin/data/fieldTypes.js:216
+msgid "Time"
+msgstr "時刻"
+
+#: build/admin/form-builder.js:1 build/admin/form-builder.js:3 build/admin/form-builder.js:4
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:248 src/admin/data/createField.js:37
+#: src/admin/data/fieldTypes.js:218
+msgid "Date & Time"
+msgstr "日時"
+
+#: build/admin/form-builder.js:1 build/admin/form-builder.js:3 build/admin/form-builder.js:4
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:251 src/admin/data/createField.js:38
+#: src/admin/data/fieldTypes.js:224
+msgid "Confirmation"
+msgstr "確認入力"
+
+#: build/admin/form-builder.js:1 build/admin/form-builder.js:3 build/admin/form-builder.js:4
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:250 src/admin/data/createField.js:39
+#: src/admin/data/fieldTypes.js:222
+msgid "Rating"
+msgstr "評価 (星)"
+
+#: build/admin/form-builder.js:1 build/admin/form-builder.js:4
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:255
+#: src/admin/components/FormBuilder/index.jsx:418 src/admin/data/createField.js:41
+msgid "Field"
+msgstr "フィールド"
+
+#: build/admin/form-builder.js:1 src/admin/data/createField.js:69
+msgid "Option 1"
+msgstr "選択肢1"
+
+#: build/admin/form-builder.js:1 src/admin/data/createField.js:74
+msgid "Male"
+msgstr "男性"
+
+#: build/admin/form-builder.js:1 src/admin/data/createField.js:75
+msgid "Female"
+msgstr "女性"
+
+#: build/admin/form-builder.js:1 src/admin/data/createField.js:76
+msgid "Other"
+msgstr "その他"
+
+#: build/admin/form-builder.js:1 src/admin/data/createField.js:77
+msgid "Prefer not to say"
+msgstr "回答しない"
+
+#: build/admin/form-builder.js:1 build/admin/form-builder.js:4
+#: src/admin/components/FormBuilder/FormPreview.jsx:448
+#: src/admin/components/FormBuilder/FormPreview.jsx:455 src/admin/data/standardContactForm.js:17
+msgid "Privacy Policy"
+msgstr "プライバシーポリシー"
+
 #: build/admin/form-builder.js:1 build/admin/form-builder.js:4 build/admin/inquiry-list.js:1
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:1111
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:1148
 #: src/admin/components/InquiryDetailModal.jsx:261 src/admin/components/ui/Dialog.jsx:183
 msgid "Close"
 msgstr "閉じる"
@@ -1264,15 +1475,15 @@ msgstr "閉じる"
 #: build/admin/form-builder.js:1 build/admin/form-builder.js:2 build/admin/form-builder.js:3
 #: build/admin/form-builder.js:4 build/admin/inquiry-list.js:1 build/admin/inquiry-list.js:6
 #: build/admin/inquiry-list.js:7 src/admin/components/ConfirmDialog.jsx:58
-#: src/admin/components/FormBuilder/index.jsx:536 src/admin/pages/FormBuilderPage.jsx:460
-#: src/admin/pages/FormBuilderPage.jsx:493 src/admin/pages/InquiryListPage.jsx:841
+#: src/admin/components/FormBuilder/index.jsx:467 src/admin/pages/FormBuilderPage.jsx:798
+#: src/admin/pages/FormBuilderPage.jsx:831 src/admin/pages/InquiryListPage.jsx:841
 #: src/admin/pages/InquiryListPage.jsx:1297
 msgid "Delete"
 msgstr "削除"
 
 #: build/admin/form-builder.js:1 build/admin/form-builder.js:4 build/admin/inquiry-list.js:1
 #: src/admin/components/ConfirmDialog.jsx:80
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:1112
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:1149
 msgid "Cancel"
 msgstr "キャンセル"
 
@@ -1298,168 +1509,169 @@ msgstr "既読"
 msgid "Loading…"
 msgstr "読み込み中…"
 
-#: build/admin/form-builder.js:1 src/admin/pages/FormBuilderPage.jsx:30
+#: build/admin/form-builder.js:1 src/admin/pages/FormBuilderPage.jsx:47
 msgid "Accepting entries"
 msgstr "受付中"
 
-#: build/admin/form-builder.js:1 src/admin/pages/FormBuilderPage.jsx:31
+#: build/admin/form-builder.js:1 src/admin/pages/FormBuilderPage.jsx:48
 msgid "Not yet open"
 msgstr "開始前"
 
-#: build/admin/form-builder.js:1 src/admin/pages/FormBuilderPage.jsx:32
+#: build/admin/form-builder.js:1 src/admin/pages/FormBuilderPage.jsx:49
 msgid "Closed"
 msgstr "終了"
 
-#: build/admin/form-builder.js:1 src/admin/pages/FormBuilderPage.jsx:33
+#: build/admin/form-builder.js:1 src/admin/pages/FormBuilderPage.jsx:50
 msgid "Capacity reached"
 msgstr "定員到達"
 
-#: build/admin/form-builder.js:1 src/admin/pages/FormBuilderPage.jsx:64
+#: build/admin/form-builder.js:1 src/admin/pages/FormBuilderPage.jsx:89
 msgid "Failed to fetch forms"
 msgstr "フォームの取得に失敗しました"
 
-#: build/admin/form-builder.js:1 src/admin/pages/FormBuilderPage.jsx:89
-#: src/admin/pages/FormBuilderPage.jsx:251
-msgid "New Form"
-msgstr "新規フォーム"
-
-#: build/admin/form-builder.js:1 src/admin/pages/FormBuilderPage.jsx:115
+#: build/admin/form-builder.js:1 src/admin/pages/FormBuilderPage.jsx:225
+#: src/admin/pages/FormBuilderPage.jsx:266
 msgid "Failed to create form"
 msgstr "フォームの作成に失敗しました"
 
+#: build/admin/form-builder.js:1 src/admin/pages/FormBuilderPage.jsx:241
+#: src/admin/pages/FormBuilderPage.jsx:460 src/admin/pages/FormBuilderPage.jsx:472
+msgid "New Form"
+msgstr "新規フォーム"
+
+#: build/admin/form-builder.js:1 src/admin/pages/FormBuilderPage.jsx:245
+msgid "Contact Form"
+msgstr "お問い合わせフォーム"
+
+#: build/admin/form-builder.js:1 src/admin/pages/FormBuilderPage.jsx:345
+#: src/admin/pages/FormBuilderPage.jsx:361 src/admin/pages/FormBuilderPage.jsx:459
+msgid "Creating…"
+msgstr "作成中…"
+
+#: build/admin/form-builder.js:1 src/admin/pages/FormBuilderPage.jsx:346
+#: src/admin/pages/FormBuilderPage.jsx:500
+msgid "Start with common fields"
+msgstr "よく使う項目入りで作成"
+
+#: build/admin/form-builder.js:1 src/admin/pages/FormBuilderPage.jsx:375
+#: src/admin/pages/FormBuilderPage.jsx:577
+msgid "Start from a blank form"
+msgstr "空のフォームから作成"
+
 #: build/admin/form-builder.js:1 build/admin/inquiry-list.js:6
-#: src/admin/pages/FormBuilderPage.jsx:209 src/admin/pages/InquiryListPage.jsx:990
+#: src/admin/pages/FormBuilderPage.jsx:401 src/admin/pages/InquiryListPage.jsx:990
 #: src/admin/pages/InquiryListPage.jsx:1018
 msgid "Dismiss"
 msgstr "閉じる"
 
-#: build/admin/form-builder.js:1 src/admin/pages/FormBuilderPage.jsx:222
-#: src/admin/pages/FormBuilderPage.jsx:225
+#: build/admin/form-builder.js:1 src/admin/pages/FormBuilderPage.jsx:414
+#: src/admin/pages/FormBuilderPage.jsx:417
 msgid "Forms"
 msgstr "フォーム一覧"
 
-#: build/admin/form-builder.js:1 src/admin/pages/FormBuilderPage.jsx:226
+#: build/admin/form-builder.js:1 src/admin/pages/FormBuilderPage.jsx:418
 msgid "Create and manage forms. Embed any form into a page using its shortcode."
 msgstr "フォームの作成・管理ができます。ショートコードを使って任意のページに埋め込めます。"
 
 #: build/admin/form-builder.js:1 build/admin/inquiry-list.js:6
-#: src/admin/pages/FormBuilderPage.jsx:237 src/admin/pages/InquiryListPage.jsx:934
+#: src/admin/pages/FormBuilderPage.jsx:429 src/admin/pages/InquiryListPage.jsx:934
 msgid "Refresh"
 msgstr "更新"
 
-#: build/admin/form-builder.js:1 src/admin/pages/FormBuilderPage.jsx:250
-msgid "Creating…"
-msgstr "作成中…"
+#: build/admin/form-builder.js:1 src/admin/pages/FormBuilderPage.jsx:509
+msgid "Name, email, inquiry details, and more"
+msgstr "お名前、メールアドレス、問い合わせ詳細など"
+
+#: build/admin/form-builder.js:1 src/admin/pages/FormBuilderPage.jsx:586
+msgid "Add fields yourself"
+msgstr "項目を自分で追加します"
 
 #. translators: %d = form count
-#: build/admin/form-builder.js:2 src/admin/pages/FormBuilderPage.jsx:288
+#: build/admin/form-builder.js:2 src/admin/pages/FormBuilderPage.jsx:626
 msgid "%d form(s)"
 msgstr "%d件のフォーム"
 
 #: build/admin/form-builder.js:2 build/admin/inquiry-list.js:6
-#: src/admin/pages/FormBuilderPage.jsx:301 src/admin/pages/InquiryListPage.jsx:704
+#: src/admin/pages/FormBuilderPage.jsx:639 src/admin/pages/InquiryListPage.jsx:704
 msgid "ID"
 msgstr "ID"
 
-#: build/admin/form-builder.js:2 src/admin/pages/FormBuilderPage.jsx:307
+#: build/admin/form-builder.js:2 src/admin/pages/FormBuilderPage.jsx:645
 msgid "Form Name"
 msgstr "フォーム名"
 
 #: build/admin/form-builder.js:2 build/admin/form-builder.js:4
-#: src/admin/pages/FormBuilderPage.jsx:310 src/admin/pages/FormEditorPage.jsx:759
+#: src/admin/pages/FormBuilderPage.jsx:648 src/admin/pages/FormEditorPage.jsx:819
 msgid "Shortcode"
 msgstr "ショートコード"
 
-#: build/admin/form-builder.js:2 src/admin/pages/FormBuilderPage.jsx:316
+#: build/admin/form-builder.js:2 src/admin/pages/FormBuilderPage.jsx:654
 msgid "Status"
 msgstr "ステータス"
 
-#: build/admin/form-builder.js:2 src/admin/pages/FormBuilderPage.jsx:322
+#: build/admin/form-builder.js:2 src/admin/pages/FormBuilderPage.jsx:660
 msgid "Updated"
 msgstr "更新日"
 
 #: build/admin/form-builder.js:2 build/admin/inquiry-list.js:3 build/admin/inquiry-list.js:6
-#: src/admin/pages/FormBuilderPage.jsx:328 src/admin/pages/InquiryListPage.jsx:190
+#: src/admin/pages/FormBuilderPage.jsx:666 src/admin/pages/InquiryListPage.jsx:190
 #: src/admin/pages/InquiryListPage.jsx:730
 msgid "Actions"
 msgstr "操作"
 
 #: build/admin/form-builder.js:2 build/admin/form-builder.js:4
-#: src/admin/pages/FormBuilderPage.jsx:174 src/admin/pages/FormEditorPage.jsx:391
+#: src/admin/pages/FormBuilderPage.jsx:318 src/admin/pages/FormEditorPage.jsx:414
 msgid "Failed to update status"
 msgstr "ステータスの更新に失敗しました"
 
-#: build/admin/form-builder.js:2 src/admin/pages/FormBuilderPage.jsx:379
+#: build/admin/form-builder.js:2 src/admin/pages/FormBuilderPage.jsx:717
 msgid "Disable this form"
 msgstr "このフォームを無効にする"
 
-#: build/admin/form-builder.js:2 src/admin/pages/FormBuilderPage.jsx:383
+#: build/admin/form-builder.js:2 src/admin/pages/FormBuilderPage.jsx:721
 msgid "Enable this form"
 msgstr "このフォームを有効にする"
 
 #: build/admin/form-builder.js:2 build/admin/form-builder.js:4
-#: src/admin/pages/FormBuilderPage.jsx:408 src/admin/pages/FormEditorPage.jsx:735
+#: src/admin/pages/FormBuilderPage.jsx:746 src/admin/pages/FormEditorPage.jsx:795
 msgid "Active"
 msgstr "有効"
 
 #: build/admin/form-builder.js:2 build/admin/form-builder.js:4
-#: src/admin/pages/FormBuilderPage.jsx:412 src/admin/pages/FormEditorPage.jsx:736
+#: src/admin/pages/FormBuilderPage.jsx:750 src/admin/pages/FormEditorPage.jsx:796
 msgid "Draft"
 msgstr "下書き"
 
-#: build/admin/form-builder.js:2 src/admin/pages/FormBuilderPage.jsx:438
+#: build/admin/form-builder.js:2 src/admin/pages/FormBuilderPage.jsx:776
 msgid "Edit"
 msgstr "編集"
 
-#: build/admin/form-builder.js:2 src/admin/pages/FormBuilderPage.jsx:261
+#: build/admin/form-builder.js:2 src/admin/pages/FormBuilderPage.jsx:604
 msgid "No forms yet"
 msgstr "フォームがありません"
 
-#: build/admin/form-builder.js:2 src/admin/pages/FormBuilderPage.jsx:276
+#: build/admin/form-builder.js:2 src/admin/pages/FormBuilderPage.jsx:605
 msgid ""
-"Start with a form that includes name, email, inquiry details, and more, or "
-"build your own from a blank form."
-msgstr "お名前、メールアドレス、問い合わせ詳細などが入ったフォームから始めるか、空のフォームから作成してください。"
+"Start with a form that includes name, email, inquiry details, and more, or build your own from a "
+"blank form."
+msgstr ""
+"お名前、メールアドレス、問い合わせ詳細などが入ったフォームから始めるか、空のフォームから作成して"
+"ください。"
 
-#: build/admin/form-builder.js:2 src/admin/pages/FormBuilderPage.jsx:135
-msgid "Contact Form"
-msgstr "お問い合わせフォーム"
-
-#: build/admin/form-builder.js:2 src/admin/pages/FormBuilderPage.jsx:295
-msgid "Start with common fields"
-msgstr "よく使う項目入りで作成"
-
-#: build/admin/form-builder.js:2 src/admin/pages/FormBuilderPage.jsx:430
-msgid "Name, email, inquiry details, and more"
-msgstr "お名前、メールアドレス、問い合わせ詳細など"
-
-#: build/admin/form-builder.js:2 src/admin/pages/FormBuilderPage.jsx:308
-msgid "Start from a blank form"
-msgstr "空のフォームから作成"
-
-#: build/admin/form-builder.js:2 src/admin/pages/FormBuilderPage.jsx:455
-msgid "Add fields yourself"
-msgstr "項目を自分で追加します"
-
-#: build/admin/form-builder.js:2 src/admin/data/standardContactForm.js:29
-#: public/partials/form-display.php:716 src/admin/components/FormBuilder/FormPreview.jsx:428
-msgid "I agree to the {link}"
-msgstr "{link}に同意します"
-
-#: build/admin/form-builder.js:2 src/admin/pages/FormBuilderPage.jsx:478
+#: build/admin/form-builder.js:2 src/admin/pages/FormBuilderPage.jsx:816
 msgid "Delete Form"
 msgstr "フォームを削除"
 
 #. translators: %s = 削除するフォーム名
-#: build/admin/form-builder.js:3 src/admin/pages/FormBuilderPage.jsx:483
+#: build/admin/form-builder.js:3 src/admin/pages/FormBuilderPage.jsx:821
 msgid ""
 "Are you sure you want to delete \"%s\"? This action cannot be undone. Inquiries submitted "
 "through this form will be retained, but will be marked as \"(Deleted)\"."
 msgstr ""
-"本当に「%s」を削除してもよいですか ? この操作は元に戻せません。このフォームから送信された問い合"
-"わせはそのまま残りますが、「(削除済み)」と表示されます。"
+"本当に「%s」を削除してもよいですか ? この操作は元に戻せません。このフォームから送信された問い合わ"
+"せはそのまま残りますが、「(削除済み)」と表示されます。"
 
-#: build/admin/form-builder.js:3 src/admin/pages/FormBuilderPage.jsx:148
+#: build/admin/form-builder.js:3 src/admin/pages/FormBuilderPage.jsx:292
 msgid "Failed to delete form"
 msgstr "フォームの削除に失敗しました"
 
@@ -1519,12 +1731,6 @@ msgstr "メッセージは1000文字以内で入力してください"
 msgid "HTML tags can be used."
 msgstr "HTML タグを使用できます。"
 
-#: build/admin/form-builder.js:3 build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:229
-#: src/admin/components/FormBuilder/index.jsx:242 src/admin/data/fieldTypes.js:34
-msgid "Text"
-msgstr "テキスト"
-
 #: build/admin/form-builder.js:3 src/admin/data/fieldTypes.js:37
 msgid "Single-line text input"
 msgstr "1行テキスト入力"
@@ -1539,7 +1745,7 @@ msgid "Email address input"
 msgstr "メールアドレス入力"
 
 #: build/admin/form-builder.js:3 build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:232 src/admin/data/fieldTypes.js:54
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:233 src/admin/data/fieldTypes.js:54
 msgid "Textarea"
 msgstr "テキストエリア"
 
@@ -1547,70 +1753,34 @@ msgstr "テキストエリア"
 msgid "Multi-line text input"
 msgstr "複数行テキスト入力"
 
-#: build/admin/form-builder.js:3 build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:233
-#: src/admin/components/FormBuilder/index.jsx:246 src/admin/data/fieldTypes.js:64
-msgid "Checkbox"
-msgstr "チェックボックス"
-
 #: build/admin/form-builder.js:3 src/admin/data/fieldTypes.js:67
 msgid "Multiple selection"
 msgstr "複数選択"
-
-#: build/admin/form-builder.js:3 build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:234
-#: src/admin/components/FormBuilder/index.jsx:247 src/admin/data/fieldTypes.js:74
-msgid "Radio Button"
-msgstr "ラジオボタン"
 
 #: build/admin/form-builder.js:3 src/admin/data/fieldTypes.js:77
 msgid "Single selection"
 msgstr "単一選択"
 
-#: build/admin/form-builder.js:3 build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:235
-#: src/admin/components/FormBuilder/index.jsx:248 src/admin/data/fieldTypes.js:84
-msgid "Select"
-msgstr "セレクト"
-
 #: build/admin/form-builder.js:3 src/admin/data/fieldTypes.js:87
 msgid "Dropdown selection"
 msgstr "ドロップダウン選択"
 
-#: build/admin/form-builder.js:3 build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:243
-#: src/admin/components/FormBuilder/index.jsx:255 src/admin/data/fieldTypes.js:95
-msgid "Date of Birth"
-msgstr "生年月日"
-
 #: build/admin/form-builder.js:3 src/admin/data/fieldTypes.js:98
 msgid "Year / month / day dropdowns"
 msgstr "年・月・日のドロップダウン"
-
-#: build/admin/form-builder.js:3 build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:236
-#: src/admin/components/FormBuilder/index.jsx:249 src/admin/data/fieldTypes.js:105
-msgid "Gender"
-msgstr "性別"
 
 #: build/admin/form-builder.js:3 src/admin/data/fieldTypes.js:108
 msgid "Single selection with preset gender options"
 msgstr "既定の性別選択肢から単一選択"
 
 #: build/admin/form-builder.js:3 build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:231 src/admin/data/fieldTypes.js:118
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:232 src/admin/data/fieldTypes.js:118
 msgid "Email (with confirmation)"
 msgstr "入力確認付きメール"
 
 #: build/admin/form-builder.js:3 src/admin/data/fieldTypes.js:121
 msgid "Email input with a re-entry confirmation field"
 msgstr "確認用の再入力欄付きメール入力"
-
-#: build/admin/form-builder.js:3 build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:244
-#: src/admin/components/FormBuilder/index.jsx:257 src/admin/data/fieldTypes.js:131
-msgid "Consent"
-msgstr "同意確認"
 
 #: build/admin/form-builder.js:3 src/admin/data/fieldTypes.js:134
 msgid "Consent checkbox for terms, policies, etc."
@@ -1636,12 +1806,6 @@ msgstr "氏名のカタカナ読み"
 msgid "Prefecture / city subfields"
 msgstr "都道府県・市区町村のサブフィールド"
 
-#: build/admin/form-builder.js:3 build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:239
-#: src/admin/components/FormBuilder/index.jsx:251 src/admin/data/fieldTypes.js:176
-msgid "Phone Number"
-msgstr "電話番号"
-
 #: build/admin/form-builder.js:3 src/admin/data/fieldTypes.js:179
 msgid "Auto-inserts hyphens"
 msgstr "ハイフンを自動挿入"
@@ -1651,7 +1815,7 @@ msgid "Auto-hyphen"
 msgstr "自動ハイフン"
 
 #: build/admin/form-builder.js:3 build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:240 src/admin/data/fieldTypes.js:189
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:241 src/admin/data/fieldTypes.js:189
 msgid "Postal Code"
 msgstr "郵便番号"
 
@@ -1662,43 +1826,6 @@ msgstr "郵便番号入力"
 #: build/admin/form-builder.js:3 src/admin/data/fieldTypes.js:212
 msgid "File Upload"
 msgstr "ファイルアップロード"
-
-#: build/admin/form-builder.js:3 build/admin/form-builder.js:4 build/admin/inquiry-list.js:6
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:245
-#: src/admin/components/FormBuilder/index.jsx:261 src/admin/data/fieldTypes.js:215
-#: src/admin/pages/InquiryListPage.jsx:726
-msgid "Date"
-msgstr "日付"
-
-#: build/admin/form-builder.js:3 build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:246
-#: src/admin/components/FormBuilder/index.jsx:262 src/admin/data/fieldTypes.js:216
-msgid "Time"
-msgstr "時刻"
-
-#: build/admin/form-builder.js:3 build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:247
-#: src/admin/components/FormBuilder/index.jsx:263 src/admin/data/fieldTypes.js:218
-msgid "Date & Time"
-msgstr "日時"
-
-#: build/admin/form-builder.js:3 build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:248
-#: src/admin/components/FormBuilder/index.jsx:260 src/admin/data/fieldTypes.js:221
-msgid "Number"
-msgstr "数値"
-
-#: build/admin/form-builder.js:3 build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:249
-#: src/admin/components/FormBuilder/index.jsx:265 src/admin/data/fieldTypes.js:222
-msgid "Rating"
-msgstr "評価 (星)"
-
-#: build/admin/form-builder.js:3 build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:250
-#: src/admin/components/FormBuilder/index.jsx:264 src/admin/data/fieldTypes.js:224
-msgid "Confirmation"
-msgstr "確認入力"
 
 #: build/admin/form-builder.js:3 src/admin/data/fieldTypes.js:227
 msgid "Section"
@@ -1730,8 +1857,8 @@ msgid "Add field: %s"
 msgstr "フィールドを追加: %s"
 
 #: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldPalette.jsx:109
-#: src/admin/pages/FormEditorPage.jsx:424 src/admin/pages/FormEditorPage.jsx:630
-#: src/admin/pages/FormEditorPage.jsx:802
+#: src/admin/pages/FormEditorPage.jsx:465 src/admin/pages/FormEditorPage.jsx:675
+#: src/admin/pages/FormEditorPage.jsx:874
 msgid "Fields"
 msgstr "フィールド"
 
@@ -1789,7 +1916,7 @@ msgid "Click a field type from the palette to add it, then drag to reorder."
 msgstr "左のパレットからフィールドタイプをクリックして追加し、ドラッグで並び替えてください。"
 
 #: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FormCanvas.jsx:89
-#: src/admin/pages/FormEditorPage.jsx:69
+#: src/admin/pages/FormEditorPage.jsx:83
 msgid "Form Canvas"
 msgstr "フォームキャンバス"
 
@@ -1890,8 +2017,14 @@ msgid "e.g., .jpg,.png,.pdf"
 msgstr "例: .jpg,.png,.pdf"
 
 #: build/admin/form-builder.js:4 src/admin/components/FormBuilder/ValidationRules.jsx:267
-msgid "Specify file extensions separated by commas. If left blank, only JPG, PNG, GIF, PDF, and Word files can be attached. Types that WordPress blocks, such as HTML, cannot be attached by visitors even if specified."
-msgstr "ファイル拡張子をカンマ区切りで指定してください。未指定の場合に添付できるのは JPG、PNG、GIF、PDF、Word ファイルのみです。HTML など WordPress が許可していない形式は、指定しても訪問者は添付できません。"
+msgid ""
+"Specify file extensions separated by commas. If left blank, only JPG, PNG, GIF, PDF, and Word "
+"files can be attached. Types that WordPress blocks, such as HTML, cannot be attached by visitors "
+"even if specified."
+msgstr ""
+"ファイル拡張子をカンマ区切りで指定してください。未指定の場合に添付できるのは JPG、PNG、GIF、PDF、"
+"Word ファイルのみです。HTML など WordPress が許可していない形式は、指定しても訪問者は添付できませ"
+"ん。"
 
 #: build/admin/form-builder.js:4 src/admin/components/FormBuilder/ValidationRules.jsx:277
 msgid "Maximum File Size (MB)"
@@ -1906,52 +2039,17 @@ msgid "Specify the maximum uploadable file size in MB"
 msgstr "アップロードできる最大ファイルサイズを MB で指定してください"
 
 #: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorPlaceholder.jsx:45
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:293
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:299
-#: src/admin/pages/FormEditorPage.jsx:77
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:309
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:315
+#: src/admin/pages/FormEditorPage.jsx:91
 msgid "Field Settings"
 msgstr "フィールド設定"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:230
-#: src/admin/components/FormBuilder/index.jsx:243 src/admin/components/FormBuilder/index.jsx:244
-msgid "Email Address"
-msgstr "メールアドレス"
-
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:237
-#: src/admin/components/FormBuilder/index.jsx:250
-msgid "File Attachment"
-msgstr "ファイル添付"
-
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:241
-#: src/admin/components/FormBuilder/index.jsx:253
-msgid "Full Name"
-msgstr "お名前"
-
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:242
-#: src/admin/components/FormBuilder/index.jsx:254
-msgid "Furigana"
-msgstr "フリガナ"
-
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:251
-#: src/admin/components/FormBuilder/index.jsx:258
-msgid "Section Header"
-msgstr "セクション見出し"
-
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:252
-#: src/admin/components/FormBuilder/index.jsx:259
-msgid "Hidden Field"
-msgstr "隠しフィールド"
-
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:254
-#: src/admin/components/FormBuilder/index.jsx:267 src/admin/components/FormBuilder/index.jsx:487
-msgid "Field"
-msgstr "フィールド"
-
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:329
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:345
 msgid "This field requires Formii Pro"
 msgstr "このフィールドは Formii Pro が必要です"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:335
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:351
 msgid ""
 "This field was created with Formii Pro. Its settings are preserved, but it cannot be edited "
 "while Formii Pro is inactive, and it is not shown on the public form."
@@ -1959,158 +2057,159 @@ msgstr ""
 "この項目は Formii Pro で作成されたものです。設定は保持されていますが、Formii Pro が無効のあいだは"
 "編集できず、公開フォームにも表示されません。"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:350
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:366
 msgid "Label"
 msgstr "ラベル"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:366
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:382
 msgid "e.g. Name"
 msgstr "例: お名前"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:394
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:411
 msgid "Placeholder"
 msgstr "プレースホルダー"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:407
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:424
 msgid "e.g. John Smith"
 msgstr "例: 山田太郎"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:426
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:443
 msgid "Default Value"
 msgstr "デフォルト値"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:451
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:468
 msgid "Enter option values separated by commas to check multiple options by default."
 msgstr "選択肢の値をカンマ区切りで入力すると、複数の選択肢を最初からチェックした状態にできます。"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:479
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:496
 msgid "Make this field required"
 msgstr "必須入力とする"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:493
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:588
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:510
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:605
 msgid "Subfield Labels"
 msgstr "サブフィールドラベル"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:564
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:653
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:581
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:670
 msgid "Customize the label displayed above each subfield. Leave blank to use the default."
 msgstr "各サブフィールドのラベルをカスタマイズできます。空欄にするとデフォルト表示になります。"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:574
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:591
 msgid ""
 "Prefecture is selected via dropdown (47 prefectures). City / Ward / Town auto-loads when a "
 "prefecture is selected."
 msgstr ""
-"都道府県はドロップダウンで選択します (47都道府県)。都道府県を選ぶと、市区町村を自動で読み込みます。"
+"都道府県はドロップダウンで選択します (47都道府県)。都道府県を選ぶと、市区町村を自動で読み込みま"
+"す。"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:663
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:680
 msgid "Subfield Placeholders"
 msgstr "サブフィールドのプレースホルダー"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:725
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:742
 msgid "Placeholder (optional)"
 msgstr "プレースホルダー (任意)"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:734
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:751
 msgid "Set placeholder text shown inside each subfield. Leave blank for none."
 msgstr "各サブフィールド内に表示するプレースホルダーを設定します。空欄の場合は表示されません。"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:747
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:763
 msgid "Character type"
 msgstr "文字種"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:776
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:792
 msgid "Katakana"
 msgstr "カタカナ"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:779
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:795
 msgid "Hiragana"
 msgstr "ひらがな"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:783
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:798
 msgid "No restriction"
 msgstr "指定しない"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:790
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:805
 msgid "Input in the other kana is converted automatically."
 msgstr "もう一方のかなで入力された場合は、自動で変換します。"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:783
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:820
 msgid "Year Range"
 msgstr "年の範囲"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:804
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:841
 msgid "Start year"
 msgstr "開始年"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:830
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:867
 msgid "End year"
 msgstr "終了年"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:837
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:874
 msgid ""
 "Range of years shown in the year dropdown. Leave the end year blank to use the current year."
 msgstr "年ドロップダウンに表示する年の範囲。終了年を空欄にすると当年を使用します。"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:866
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:903
 msgid "Auto-insert hyphens"
 msgstr "ハイフン自動挿入"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:877
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:914
 msgid "Automatically formats the phone number with hyphens (e.g. 090-0000-0000)."
 msgstr "電話番号にハイフンを自動で挿入します (例: 090-0000-0000)。"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:901
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:938
 msgid "Options"
 msgstr "選択肢"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:935
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:972
 msgid "Display name"
 msgstr "表示名"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:951
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:988
 msgid "Value"
 msgstr "値"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:964
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:1001
 msgid "Delete option"
 msgstr "選択肢を削除"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:135
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:136
 msgid "New Option"
 msgstr "新しい選択肢"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:993
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:1030
 msgid "+ Add option"
 msgstr "+ 選択肢を追加"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:1006
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:1043
 msgid "Consent Text"
 msgstr "同意テキスト"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:1019
-#: src/admin/components/FormBuilder/FormPreview.jsx:425
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:1056
+#: src/admin/components/FormBuilder/FormPreview.jsx:429
 msgid "I agree to the Privacy Policy"
 msgstr "プライバシーポリシーに同意します"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:1025
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:1062
 msgid "Use {link} to insert a link to the privacy policy."
 msgstr "{link} をプライバシーポリシーへのリンク挿入箇所として使用してください。"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:1036
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:1073
 msgid "Privacy Policy URL"
 msgstr "プライバシーポリシー URL"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:175
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:176
 msgid "Label is required"
 msgstr "ラベルは必須です"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:185
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:186
 msgid "Please add at least one option"
 msgstr "選択肢を1つ以上追加してください"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:1122
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:1159
 msgid "Apply"
 msgstr "適用"
 
@@ -2140,59 +2239,68 @@ msgid "Click a field placed on the form canvas to configure its settings."
 msgstr "フォームキャンバスに設置したフィールドをクリックして、各種設定を行ってください。"
 
 #: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FieldEditorPlaceholder.jsx:76
-#: src/admin/pages/FormEditorPage.jsx:851
+#: src/admin/pages/FormEditorPage.jsx:923
 msgid "Tips"
 msgstr "ヒント"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/index.jsx:169
-msgid "Option 1"
-msgstr "選択肢1"
-
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/index.jsx:174
-msgid "Male"
-msgstr "男性"
-
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/index.jsx:175
-msgid "Female"
-msgstr "女性"
-
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/index.jsx:176
-msgid "Other"
-msgstr "その他"
-
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/index.jsx:177
-msgid "Prefer not to say"
-msgstr "回答しない"
-
-#: build/admin/form-builder.js:4 build/admin/inquiry-list.js:1
-#: src/admin/components/FormBuilder/index.jsx:245 src/admin/components/InquiryDetailModal.jsx:234
-msgid "Inquiry Details"
-msgstr "問い合わせ詳細"
-
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/index.jsx:439
-#: src/admin/pages/FormEditorPage.jsx:61
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/index.jsx:370
+#: src/admin/pages/FormEditorPage.jsx:75
 msgid "Field Palette"
 msgstr "フィールドパレット"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/index.jsx:447
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/index.jsx:378
 msgid "Form Preview"
 msgstr "フォームプレビュー"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/index.jsx:504
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/index.jsx:435
 msgid "Field settings panel"
 msgstr "フィールド設定パネル"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/index.jsx:523
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/index.jsx:454
 msgid "Confirm Field Deletion"
 msgstr "フィールド削除の確認"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/index.jsx:526
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/index.jsx:457
 msgid "Are you sure you want to delete this field?"
 msgstr "本当にこのフィールドを削除してもよいですか ?"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/index.jsx:531
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/index.jsx:462
 msgid "This action cannot be undone."
 msgstr "この操作は元に戻せません。"
+
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/ConsentPolicyNotice.jsx:19
+msgid "Link to this site's Privacy Policy page, or review the consent field."
+msgstr "このサイトのプライバシーポリシーページにリンクするか、同意確認の項目を見直してください。"
+
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/ConsentPolicyNotice.jsx:24
+msgid ""
+"Set and publish a Privacy Policy page, then reload this screen, or review the consent field."
+msgstr ""
+"プライバシーポリシーページを設定して公開し、この画面を再読み込みするか、同意確認の項目を見直して"
+"ください。"
+
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/ConsentPolicyNotice.jsx:29
+msgid "Enter a privacy policy URL in the consent field, or change its consent text."
+msgstr "同意確認の項目にプライバシーポリシーの URL を入力するか、同意テキストを変更してください。"
+
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/ConsentPolicyNotice.jsx:45
+msgid ""
+"The consent field has no link to a privacy policy, so visitors cannot read it before agreeing."
+msgstr ""
+"同意確認の項目にプライバシーポリシーへのリンクがありません。このままでは、訪問者は内容を読めない"
+"まま同意することになります。"
+
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/ConsentPolicyNotice.jsx:59
+msgid "Use this site's Privacy Policy page"
+msgstr "このサイトのプライバシーポリシーページを使う"
+
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/ConsentPolicyNotice.jsx:76
+msgid "Open Privacy Settings"
+msgstr "プライバシー設定を開く"
+
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/ConsentPolicyNotice.jsx:85
+msgid "Edit consent field"
+msgstr "同意確認の項目を編集"
 
 #: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FormSettings.jsx:72
 msgid "Form Settings"
@@ -2222,9 +2330,9 @@ msgstr "送信前に確認画面を表示します"
 msgid "Confirmation Screen Message"
 msgstr "確認画面のメッセージ"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FormSettings.jsx:155
-msgid "Please confirm your submission below."
-msgstr "以下の内容をご確認ください。"
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FormSettings.jsx:172
+msgid "If left blank, the default message shown in the box is used."
+msgstr "空欄のままにすると、欄内に薄く表示している既定の文を使います。"
 
 #: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FormSettings.jsx:161
 msgid "Message displayed on the confirmation screen before submission"
@@ -2242,31 +2350,31 @@ msgstr "送信者に自動返信メールを送信する"
 msgid "Auto-reply Email Subject"
 msgstr "自動返信メール件名"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FormSettings.jsx:223
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FormSettings.jsx:222
 msgid ""
-"The site name is added to the beginning of the subject automatically, like "
-"\"[Site Name] Subject\". You do not need to include it."
+"The site name is added to the beginning of the subject automatically, like \"[Site Name] "
+"Subject\". You do not need to include it."
 msgstr ""
-"件名の先頭には「[サイト名] 件名」のようにサイト名が自動で付きます。件名にサイト"
-"名を含める必要はありません。"
+"件名の先頭には「[サイト名] 件名」のようにサイト名が自動で付きます。件名にサイト名を含める必要はあ"
+"りません。"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FormSettings.jsx:236
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FormSettings.jsx:237
 msgid "Auto-reply Email Heading"
 msgstr "自動返信メールの見出し"
 
 #: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FormSettings.jsx:256
 msgid ""
-"Shown at the top of the email. Leave empty to use the default text. "
-"Available placeholders: {name}, {email}"
+"Shown at the top of the email. Leave empty to use the default text. Available placeholders: "
+"{name}, {email}"
 msgstr ""
-"メールの上部に表示します。空欄のときは既定の文言を使います。利用可能なプレース"
-"ホルダー: {name}, {email}"
+"メールの上部に表示します。空欄のときは既定の文言を使います。利用可能なプレースホルダー: {name}, "
+"{email}"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FormSettings.jsx:231
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FormSettings.jsx:271
 msgid "Auto-reply Email Body"
 msgstr "自動返信メール本文"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FormSettings.jsx:246
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FormSettings.jsx:286
 msgid ""
 "Thank you for your inquiry.\n"
 "We will review your message and get back to you soon."
@@ -2274,15 +2382,15 @@ msgstr ""
 "お問い合わせありがとうございます。\n"
 "内容を確認の上、折り返しご連絡いたします。"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FormSettings.jsx:253
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FormSettings.jsx:293
 msgid "Available placeholders: {name}, {email}, {message}"
 msgstr "利用可能なプレースホルダー: {name}, {email}, {message}"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FormSettings.jsx:268
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FormSettings.jsx:308
 msgid "Auto-reply Closing Text"
 msgstr "自動返信メールの結び文"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FormSettings.jsx:283
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FormSettings.jsx:323
 msgid ""
 "We will review your inquiry and a representative will contact you shortly.\n"
 "Thank you for your patience."
@@ -2290,7 +2398,7 @@ msgstr ""
 "内容を確認の上、担当者よりご連絡いたします。\n"
 "今しばらくお待ちくださいますようお願いいたします。"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FormSettings.jsx:290
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FormSettings.jsx:330
 msgid ""
 "Shown after the submitted content. Leave empty to use the default text. Available placeholders: "
 "{name}, {email}, {message}"
@@ -2298,15 +2406,15 @@ msgstr ""
 "送信内容の後に表示されます。空欄の場合は既定の文言を使用します。使用可能なプレースホルダー: "
 "{name}, {email}, {message}"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FormSettings.jsx:301
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FormSettings.jsx:341
 msgid "Notification Email Address"
 msgstr "通知メールアドレス"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FormSettings.jsx:311
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FormSettings.jsx:351
 msgid "admin@example.com"
 msgstr "admin@example.com"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FormSettings.jsx:314
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FormSettings.jsx:354
 msgid "Email address to receive inquiry notifications (comma-separated for multiple)"
 msgstr "問い合わせ通知を受信するメールアドレス (複数の場合はカンマ区切り)"
 
@@ -2314,23 +2422,19 @@ msgstr "問い合わせ通知を受信するメールアドレス (複数の場�
 msgid "Auto-fill address"
 msgstr "住所を自動入力"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FormPreview.jsx:445
-msgid "Privacy Policy"
-msgstr "プライバシーポリシー"
-
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FormPreview.jsx:521
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FormPreview.jsx:527
 msgid "Preview Mode"
 msgstr "プレビューモード"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FormPreview.jsx:523
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FormPreview.jsx:529
 msgid "Actual display may vary depending on your theme."
 msgstr "実際の表示はテーマによって異なる場合があります。"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FormPreview.jsx:533
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FormPreview.jsx:539
 msgid "No fields added"
 msgstr "フィールドがありません"
 
-#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FormPreview.jsx:534
+#: build/admin/form-builder.js:4 src/admin/components/FormBuilder/FormPreview.jsx:540
 msgid "Switch to the Fields tab to add fields and see a preview here."
 msgstr "フィールドタブに切り替えてフィールドを追加してください。"
 
@@ -2364,177 +2468,177 @@ msgstr "完了"
 msgid "Next"
 msgstr "次へ"
 
-#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:45
+#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:59
 msgid "Editor Bar"
 msgstr "エディターバー"
 
-#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:46
+#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:60
 msgid "Edit the form name, check save status, and save the form from here."
 msgstr "フォーム名の編集、保存状態の確認、フォームの保存はここから行えます。"
 
-#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:53
+#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:67
 msgid "Tab Navigation"
 msgstr "タブナビゲーション"
 
-#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:54
+#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:68
 msgid "Build your form using the Settings, Fields, and Preview tabs."
 msgstr "「設定」「フィールド」「プレビュー」タブを使ってフォームを構築します。"
 
-#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:62
+#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:76
 msgid "Click a field type to add it to the form canvas."
 msgstr "フィールドタイプをクリックしてフォームキャンバスに追加します。"
 
-#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:70
+#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:84
 msgid "Reorder fields or click one to edit its settings."
 msgstr "フィールドを並び替えたり、クリックして設定を編集できます。"
 
-#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:78
+#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:92
 msgid "Configure the selected field here: its label, whether it is required, options, and more."
 msgstr "選択したフィールドの設定をここで編集します。ラベル・必須の有無・選択肢などを変更できます。"
 
-#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:85
+#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:99
 msgid "Apply Button"
 msgstr "適用ボタン"
 
-#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:86
+#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:100
 msgid "Click Apply to reflect your field setting changes on the form canvas."
 msgstr "「適用」をクリックすると、フィールド設定の変更がフォームキャンバスに反映されます。"
 
-#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:93
-#: src/admin/pages/FormEditorPage.jsx:598
+#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:107
+#: src/admin/pages/FormEditorPage.jsx:643
 msgid "Save Form"
 msgstr "フォームを保存"
 
-#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:94
+#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:108
 msgid "When you are done editing, click Save Form to store your changes."
 msgstr "編集が終わったら「フォームを保存」をクリックして変更を保存します。"
 
 #: build/admin/form-builder.js:4 build/admin/inquiry-list.js:3
-#: src/admin/pages/FormEditorPage.jsx:101 src/admin/pages/InquiryListPage.jsx:198
+#: src/admin/pages/FormEditorPage.jsx:115 src/admin/pages/InquiryListPage.jsx:198
 msgid "All set!"
 msgstr "お疲れさまでした !"
 
-#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:102
+#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:116
 msgid ""
 "You have reviewed the basic features of the form builder. You can reopen this tour anytime from "
 "the Help button."
 msgstr "フォームビルダーの基本機能を確認しました。ヘルプボタンからいつでもツアーを再開できます。"
 
-#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:179
+#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:201
 msgid "Failed to fetch form data"
 msgstr "フォームデータの取得に失敗しました"
 
-#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:421
+#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:462
 msgid "Basic"
 msgstr "基本"
 
-#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:427
-#: src/admin/pages/FormEditorPage.jsx:642
+#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:468
+#: src/admin/pages/FormEditorPage.jsx:687
 msgid "Preview"
 msgstr "プレビュー"
 
-#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:433
+#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:474
 msgid "Loading form"
 msgstr "フォームを読み込み中"
 
-#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:491
-#: src/admin/pages/FormEditorPage.jsx:502
+#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:536
+#: src/admin/pages/FormEditorPage.jsx:547
 msgid "Form name"
 msgstr "フォーム名"
 
 #: build/admin/form-builder.js:4 build/admin/settings.js:1 src/admin/components/ui/SaveBar.jsx:80
-#: src/admin/pages/FormEditorPage.jsx:514 src/admin/pages/FormEditorPage.jsx:597
+#: src/admin/pages/FormEditorPage.jsx:559 src/admin/pages/FormEditorPage.jsx:642
 msgid "Saving…"
 msgstr "保存中…"
 
-#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:523
+#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:568
 msgid "Unsaved changes"
 msgstr "未保存の変更があります"
 
-#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:533
+#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:578
 msgid "Saved"
 msgstr "保存済み"
 
-#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:537
+#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:582
 msgid "Form saved"
 msgstr "フォームを保存しました"
 
 #: build/admin/form-builder.js:4 build/admin/inquiry-list.js:6
-#: src/admin/pages/FormEditorPage.jsx:557 src/admin/pages/InquiryListPage.jsx:921
+#: src/admin/pages/FormEditorPage.jsx:602 src/admin/pages/InquiryListPage.jsx:921
 msgid "Help"
 msgstr "ヘルプ"
 
-#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:579
+#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:624
 msgid "Back to forms"
 msgstr "フォーム一覧に戻る"
 
-#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:349
+#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:372
 msgid "Could not save. Your changes are still here — try again."
 msgstr "保存できませんでした。入力内容は残っています。もう一度お試しください。"
 
-#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:606
+#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:651
 msgid "Editor sections"
 msgstr "エディターセクション"
 
-#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:682
+#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:742
 msgid "Settings will not be applied until you click the Save button"
 msgstr "保存ボタンをクリックするまで設定は反映されません"
 
-#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:692
+#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:752
 msgid "Form summary"
 msgstr "フォームサマリー"
 
-#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:702
+#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:762
 msgid "Publication Status"
 msgstr "公開ステータス"
 
-#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:740
+#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:800
 msgid "This form is publicly visible and accepting submissions."
 msgstr "このフォームは公開中で、送信を受け付けています。"
 
-#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:744
+#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:804
 msgid ""
 "This form is hidden from visitors and not accepting submissions. Only administrators can preview "
 "it."
 msgstr "このフォームは訪問者には非表示で、送信も受け付けていません。管理者のみプレビューできます。"
 
-#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:771
+#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:831
 msgid "Copy shortcode"
 msgstr "ショートコードをコピー"
 
-#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:782
+#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:842
 msgid "Paste this shortcode into any page or post to embed the form."
 msgstr "このショートコードをページや投稿に貼り付けてフォームを埋め込んでください。"
 
-#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:797
+#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:869
 msgid "Form Summary"
 msgstr "フォームサマリー"
 
-#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:812
+#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:884
 msgid "Submit text"
 msgstr "送信ボタンテキスト"
 
-#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:824
+#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:896
 msgid "Auto-reply"
 msgstr "自動返信"
 
-#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:829
+#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:901
 msgid "On"
 msgstr "オン"
 
-#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:833
+#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:905
 msgid "Off"
 msgstr "オフ"
 
-#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:860
+#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:932
 msgid "Add a notification email to receive inquiries instantly."
 msgstr "通知メールアドレスを設定すると、問い合わせをすぐに受け取れます。"
 
-#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:872
+#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:944
 msgid "Enable the confirmation screen to let users review before submitting."
 msgstr "確認画面を有効にすると、送信前にユーザーが内容を確認できます。"
 
-#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:884
+#: build/admin/form-builder.js:4 src/admin/pages/FormEditorPage.jsx:956
 msgid "Switch to the Fields tab to add or reorder form fields."
 msgstr "フィールドタブに切り替えてフィールドの追加・並び替えができます。"
 
@@ -2678,6 +2782,10 @@ msgstr "受信した問い合わせを一覧で確認できます。詳細ボタ
 #: build/admin/inquiry-list.js:3 src/admin/pages/InquiryListPage.jsx:191
 msgid "Use the Details button to open an inquiry, or the Delete button to remove it."
 msgstr "詳細ボタンで問い合わせを開くか、削除ボタンで削除できます。"
+
+#: build/admin/inquiry-list.js:3 src/admin/pages/InquiryListPage.jsx:226
+msgid "Use the Details button to open an inquiry."
+msgstr "詳細ボタンで問い合わせを開けます。"
 
 #: build/admin/inquiry-list.js:3 src/admin/pages/InquiryListPage.jsx:199
 msgid ""
@@ -2884,7 +2992,31 @@ msgstr "ブランディング"
 msgid "Control the \"Powered by Formii\" credit in auto-reply emails."
 msgstr "自動返信メールの「Powered by Formii」クレジットを制御します。"
 
-#: build/admin/settings.js:1 src/admin/pages/SettingsPage.jsx:254
+#: build/admin/settings.js:1 src/admin/pages/SettingsPage.jsx:253
+msgid "Privacy"
+msgstr "プライバシー"
+
+#: build/admin/settings.js:1 src/admin/pages/SettingsPage.jsx:255
+msgid "Choose what Formii stores about the people who submit your forms."
+msgstr "フォームを送信した人について、Formii が保存する情報を選びます。"
+
+#: build/admin/settings.js:1 src/admin/pages/SettingsPage.jsx:260
+msgid "Sender technical information"
+msgstr "送信者の技術情報"
+
+#: build/admin/settings.js:1 src/admin/pages/SettingsPage.jsx:262
+msgid ""
+"Store the sender's IP address and browser user agent with each inquiry. If you turn this on, "
+"mention it in your privacy policy."
+msgstr ""
+"問い合わせごとに、送信者の IP アドレスとブラウザーのユーザーエージェントを保存します。\n"
+"オンにする場合は、プライバシーポリシーにその旨を記載してください。"
+
+#: build/admin/settings.js:1 src/admin/pages/SettingsPage.jsx:272
+msgid "Store sender IP address and user agent"
+msgstr "送信者の IP アドレスとユーザーエージェントを保存"
+
+#: build/admin/settings.js:1 src/admin/pages/SettingsPage.jsx:283
 msgid "Email credit"
 msgstr "メールのクレジット"
 
@@ -2900,30 +3032,6 @@ msgstr "メールに「Powered by Formii」を表示"
 msgid "Configure basic settings, spam protection, statuses, and more."
 msgstr "基本設定・スパム対策・ステータスなど、各種設定を行います。"
 
-#: build/admin/form-builder.js:2 src/admin/components/FormBuilder/ConsentPolicyNotice.jsx:46
-msgid "The consent field has no link to a privacy policy, so visitors cannot read it before agreeing."
-msgstr "同意確認の項目にプライバシーポリシーへのリンクがありません。このままでは、訪問者は内容を読めないまま同意することになります。"
-
-#: build/admin/form-builder.js:2 src/admin/components/FormBuilder/ConsentPolicyNotice.jsx:20
-msgid "Link to this site's Privacy Policy page, or review the consent field."
-msgstr "このサイトのプライバシーポリシーページにリンクするか、同意確認の項目を見直してください。"
-
-#: build/admin/form-builder.js:2 src/admin/components/FormBuilder/ConsentPolicyNotice.jsx:25
-msgid "Set and publish a Privacy Policy page, then reload this screen, or review the consent field."
-msgstr "プライバシーポリシーページを設定して公開し、この画面を再読み込みするか、同意確認の項目を見直してください。"
-
-#: build/admin/form-builder.js:2 src/admin/components/FormBuilder/ConsentPolicyNotice.jsx:30
-msgid "Enter a privacy policy URL in the consent field, or change its consent text."
-msgstr "同意確認の項目にプライバシーポリシーの URL を入力するか、同意テキストを変更してください。"
-
-#: build/admin/form-builder.js:2 src/admin/components/FormBuilder/ConsentPolicyNotice.jsx:60
-msgid "Use this site's Privacy Policy page"
-msgstr "このサイトのプライバシーポリシーページを使う"
-
-#: build/admin/form-builder.js:2 src/admin/components/FormBuilder/ConsentPolicyNotice.jsx:76
-msgid "Open Privacy Settings"
-msgstr "プライバシー設定を開く"
-
-#: build/admin/form-builder.js:2 src/admin/components/FormBuilder/ConsentPolicyNotice.jsx:85
-msgid "Edit consent field"
-msgstr "同意確認の項目を編集"
+#: includes/class-formii-rest-api.php:303
+msgid "You do not have permission to manage inquiries"
+msgstr "問い合わせを管理する権限がありません"

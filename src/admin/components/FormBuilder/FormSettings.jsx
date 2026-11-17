@@ -132,7 +132,8 @@ const FormSettings = ( {
 					</p>
 				</div>
 
-				{ /* 確認画面メッセージ（確認画面が有効な場合のみ） */ }
+				{ /* 確認画面メッセージ（確認画面が有効な場合のみ）。
+				     プレースホルダーには、空欄のとき公開側（form-confirmation.php）が出す既定の文を見せる。 */ }
 				{ formSettings.enableConfirmation && (
 					<div className="formii-form-group formii-form-group--indent">
 						<label
@@ -152,14 +153,22 @@ const FormSettings = ( {
 									e.target.value
 								)
 							}
-							placeholder={ __(
-								'Please confirm your submission below.',
+							placeholder={ `${ __(
+								'Please check the details below before submitting.',
 								'formii'
-							) }
+							) }\n${ __(
+								'If you need to make changes, click the Back button.',
+								'formii'
+							) }` }
 						/>
 						<p className="formii-form-help">
 							{ __(
 								'Message displayed on the confirmation screen before submission',
+								'formii'
+							) }
+							<br />
+							{ __(
+								'If left blank, the default message shown in the box is used.',
 								'formii'
 							) }
 						</p>

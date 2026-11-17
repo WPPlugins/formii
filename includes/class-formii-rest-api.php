@@ -57,7 +57,7 @@ class Formii_REST_API {
 		// Settings API
 		$this->register_settings_routes();
 
-		// 郵便番号検索 API は Formii Pro（Small Business+）へ移設した。
+		// 郵便番号検索 API は Formii Pro（Personal+）へ移設した。
 		// 無料版は住所オートフィルを持たない（外部 API を呼ばない）。
 
 		// License API は Formii Pro へ移設（formii_rest_controllers 経由で登録される）.
@@ -117,7 +117,7 @@ class Formii_REST_API {
 				array(
 					'methods'             => WP_REST_Server::READABLE,
 					'callback'            => array( $this, 'get_forms' ),
-					'permission_callback' => array( $this, 'check_admin_permission' ),
+					'permission_callback' => array( $this, 'check_inquiry_handle_permission' ),
 					'args'                => $this->get_forms_query_params(),
 				),
 				array(
@@ -179,7 +179,7 @@ class Formii_REST_API {
 				array(
 					'methods'             => WP_REST_Server::READABLE,
 					'callback'            => array( $this, 'get_inquiries' ),
-					'permission_callback' => array( $this, 'check_admin_permission' ),
+					'permission_callback' => array( $this, 'check_inquiry_handle_permission' ),
 					'args'                => $this->get_inquiries_query_params(),
 				),
 			)
@@ -195,12 +195,12 @@ class Formii_REST_API {
 				array(
 					'methods'             => WP_REST_Server::READABLE,
 					'callback'            => array( $this, 'get_inquiry' ),
-					'permission_callback' => array( $this, 'check_admin_permission' ),
+					'permission_callback' => array( $this, 'check_inquiry_handle_permission' ),
 				),
 				array(
 					'methods'             => WP_REST_Server::EDITABLE,
 					'callback'            => array( $this, 'update_inquiry' ),
-					'permission_callback' => array( $this, 'check_admin_permission' ),
+					'permission_callback' => array( $this, 'check_inquiry_handle_permission' ),
 					'args'                => array(
 						'status' => array(
 							'type'        => 'string',
@@ -212,7 +212,7 @@ class Formii_REST_API {
 				array(
 					'methods'             => WP_REST_Server::DELETABLE,
 					'callback'            => array( $this, 'delete_inquiry' ),
-					'permission_callback' => array( $this, 'check_admin_permission' ),
+					'permission_callback' => array( $this, 'check_inquiry_delete_permission' ),
 				),
 			)
 		);
@@ -262,7 +262,61 @@ class Formii_REST_API {
 			);
 		}
 
-		// Nonce検証
+		return $this->verify_rest_nonce( $request );
+	}
+
+	/**
+	 * 問い合わせの閲覧・既読更新の権限をチェック（Nonce検証付き）
+	 *
+	 * @since  1.6.0
+	 * @param  WP_REST_Request $request リクエストオブジェクト.
+	 * @return bool|WP_Error 権限があればtrue、なければWP_Error
+	 */
+	public function check_inquiry_handle_permission( $request ) {
+		return $this->check_inquiry_capability( Formii_Permissions::CAP_HANDLE, $request );
+	}
+
+	/**
+	 * 問い合わせの削除権限をチェック（Nonce検証付き）
+	 *
+	 * @since  1.6.0
+	 * @param  WP_REST_Request $request リクエストオブジェクト.
+	 * @return bool|WP_Error 権限があればtrue、なければWP_Error
+	 */
+	public function check_inquiry_delete_permission( $request ) {
+		return $this->check_inquiry_capability( Formii_Permissions::CAP_DELETE, $request );
+	}
+
+	/**
+	 * 指定した問い合わせ用の権限を持つかと Nonce を検証する。
+	 *
+	 * @since  1.6.0
+	 * @access private
+	 * @param  string          $capability 必要な権限.
+	 * @param  WP_REST_Request $request    リクエストオブジェクト.
+	 * @return true|WP_Error
+	 */
+	private function check_inquiry_capability( $capability, $request ) {
+		if ( ! current_user_can( $capability ) ) {
+			return new WP_Error(
+				'rest_forbidden',
+				__( 'You do not have permission to manage inquiries', 'formii' ),
+				array( 'status' => 403 )
+			);
+		}
+
+		return $this->verify_rest_nonce( $request );
+	}
+
+	/**
+	 * REST の Nonce を検証する。
+	 *
+	 * @since  1.6.0
+	 * @access private
+	 * @param  WP_REST_Request $request リクエストオブジェクト.
+	 * @return true|WP_Error
+	 */
+	private function verify_rest_nonce( $request ) {
 		$nonce = $request->get_header( 'X-WP-Nonce' );
 		if ( ! $nonce || ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
 			return new WP_Error(
@@ -301,6 +355,18 @@ class Formii_REST_API {
 			),
 			ARRAY_A
 		);
+
+		// 問い合わせ担当者（管理者でない）には、絞り込み用に ID と名前だけを返す
+		if ( ! current_user_can( 'manage_options' ) ) {
+			$names = array();
+			foreach ( $results as $row ) {
+				$names[] = array(
+					'id'   => (int) $row['id'],
+					'name' => $row['form_name'],
+				);
+			}
+			return new WP_REST_Response( $names, 200 );
+		}
 
 		// フロントエンド用にフィールド名を変換
 		$forms = array();
@@ -1247,11 +1313,12 @@ class Formii_REST_API {
 
 		// 無料コアの基本設定のみをホワイトリスト・サニタイズする。
 		$allowed_keys = array(
-			'sender_email'         => 'sanitize_email',
-			'sender_name'          => 'sanitize_text_field',
-			'admin_email'          => 'sanitize_email',
-			'enable_notifications' => 'rest_sanitize_boolean',
-			'email_show_branding'  => 'rest_sanitize_boolean',
+			'sender_email'                => 'sanitize_email',
+			'sender_name'                 => 'sanitize_text_field',
+			'admin_email'                 => 'sanitize_email',
+			'enable_notifications'        => 'rest_sanitize_boolean',
+			'email_show_branding'         => 'rest_sanitize_boolean',
+			'store_sender_technical_info' => 'rest_sanitize_boolean',
 		);
 
 		// 不正な形式のメールアドレスは sanitize_email で空文字になり、黙って空欄で保存されてしまうため、
@@ -1480,7 +1547,7 @@ class Formii_REST_API {
 			array(
 				'methods'             => WP_REST_Server::READABLE,
 				'callback'            => array( $this, 'get_tutorial_status' ),
-				'permission_callback' => array( $this, 'check_admin_permission' ),
+				'permission_callback' => array( $this, 'check_inquiry_handle_permission' ),
 			)
 		);
 
@@ -1491,7 +1558,7 @@ class Formii_REST_API {
 			array(
 				'methods'             => WP_REST_Server::CREATABLE,
 				'callback'            => array( $this, 'dismiss_tutorial' ),
-				'permission_callback' => array( $this, 'check_admin_permission' ),
+				'permission_callback' => array( $this, 'check_inquiry_handle_permission' ),
 			)
 		);
 
@@ -1502,7 +1569,7 @@ class Formii_REST_API {
 			array(
 				'methods'             => WP_REST_Server::CREATABLE,
 				'callback'            => array( $this, 'reset_tutorial' ),
-				'permission_callback' => array( $this, 'check_admin_permission' ),
+				'permission_callback' => array( $this, 'check_inquiry_handle_permission' ),
 			)
 		);
 	}

@@ -5,9 +5,25 @@
  * @license   https://www.gnu.org/licenses/gpl-2.0.html GPL v2 or later
  */
 
-import { useState, useEffect, useCallback, useRef } from '@wordpress/element';
+import {
+	useState,
+	useEffect,
+	useCallback,
+	useRef,
+	useSyncExternalStore,
+} from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
-import { buildStandardContactFields } from '../data/standardContactForm';
+import {
+	buildStandardContactFields,
+	createConsentField,
+	isJapaneseSite,
+} from '../data/standardContactForm';
+import { createField } from '../data/createField';
+import {
+	subscribeFormTemplates,
+	getFormTemplatesVersion,
+	getFormTemplates,
+} from '../data/formTemplates';
 import ConfirmDialog from '../components/ConfirmDialog';
 import {
 	FormiiPageHero,
@@ -47,6 +63,8 @@ const AvailabilityBadge = ( { availability } ) => {
 };
 
 const FormBuilderPage = () => {
+	useSyncExternalStore( subscribeFormTemplates, getFormTemplatesVersion );
+	const formTemplates = getFormTemplates();
 	const [ forms, setForms ] = useState( [] );
 	const [ loading, setLoading ] = useState( true );
 	const [ error, setError ] = useState( null );
@@ -231,6 +249,26 @@ const FormBuilderPage = () => {
 			} )
 		);
 
+	const handleCreateFromTemplate = ( template ) => {
+		let fields;
+		try {
+			fields = template.buildFields( {
+				createField,
+				createConsentField: () =>
+					createConsentField( window.formiiAdmin.privacyPolicyUrl ),
+				isJapaneseSite: isJapaneseSite( window.formiiAdmin.siteLocale ),
+			} );
+		} catch {
+			fields = null;
+		}
+		// 項目のないフォームを作らないよう、配列以外は作成の失敗として扱う。
+		if ( ! Array.isArray( fields ) ) {
+			setError( { message: __( 'Failed to create form', 'formii' ) } );
+			return;
+		}
+		createForm( `template:${ template.id }`, template.label, fields );
+	};
+
 	const handleEditForm = ( id ) => {
 		window.location.href = `${ window.formiiAdmin.adminUrl }admin.php?page=formii-form-builder&action=edit&form_id=${ id }`;
 	};
@@ -307,6 +345,23 @@ const FormBuilderPage = () => {
 					? __( 'Creating…', 'formii' )
 					: __( 'Start with common fields', 'formii' ) }
 			</FormiiButton>
+			{ formTemplates.map( ( template ) => (
+				<FormiiButton
+					key={ template.id }
+					variant="secondary"
+					icon={
+						creating === `template:${ template.id }`
+							? 'fa-solid fa-spinner fa-spin'
+							: template.icon
+					}
+					onClick={ () => handleCreateFromTemplate( template ) }
+					disabled={ !! creating }
+				>
+					{ creating === `template:${ template.id }`
+						? __( 'Creating…', 'formii' )
+						: template.label }
+				</FormiiButton>
+			) ) }
 			<FormiiButton
 				variant="secondary"
 				icon={
@@ -458,6 +513,44 @@ const FormBuilderPage = () => {
 											</span>
 										</span>
 									</button>
+									{ formTemplates.map( ( template ) => (
+										<button
+											key={ template.id }
+											type="button"
+											role="menuitem"
+											aria-labelledby={ `formii-new-form-template-${ template.id }-label` }
+											aria-describedby={ `formii-new-form-template-${ template.id }-desc` }
+											tabIndex={ -1 }
+											className="formii-new-form-menu__item"
+											disabled={ !! creating }
+											onClick={ () => {
+												setNewFormOpen( false );
+												handleCreateFromTemplate(
+													template
+												);
+												restoreFocusRef.current = true;
+											} }
+										>
+											<i
+												className={ template.icon }
+												aria-hidden="true"
+											/>
+											<span className="formii-new-form-menu__text">
+												<span
+													id={ `formii-new-form-template-${ template.id }-label` }
+													className="formii-new-form-menu__label"
+												>
+													{ template.label }
+												</span>
+												<span
+													id={ `formii-new-form-template-${ template.id }-desc` }
+													className="formii-new-form-menu__desc"
+												>
+													{ template.description }
+												</span>
+											</span>
+										</button>
+									) ) }
 									<button
 										type="button"
 										role="menuitem"

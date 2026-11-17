@@ -19,6 +19,7 @@ import {
 	normalizeReadStatus,
 } from './ui';
 import ConfirmDialog from './ConfirmDialog';
+import { can } from '../data/capabilities';
 import {
 	subscribeInquiryListExtensions,
 	getInquiryListExtensionsVersion,
@@ -248,7 +249,7 @@ const InquiryDetailModal = ( {
 			title={ dialogTitle }
 			large
 			footer={
-				inquiry ? (
+				inquiry && can( 'canDeleteInquiries' ) ? (
 					<FormiiButton
 						variant="danger"
 						icon="fa-solid fa-trash-can"
@@ -308,7 +309,8 @@ const InquiryDetailModal = ( {
 									{ normalizeReadStatus( inquiry.status ) ===
 										'read' && (
 										<FormiiButton
-											variant="ghost"
+											variant="secondary"
+											className="formii-detail-meta__action"
 											icon="fa-solid fa-envelope"
 											onClick={ handleMarkUnread }
 										>
@@ -481,24 +483,26 @@ const InquiryDetailModal = ( {
 						</FormiiSection>
 					) ) }
 
-					{ /* ── メタ情報 ── */ }
-					<FormiiSection
-						icon="fa-solid fa-circle-info"
-						chipVariant="neutral"
-						title={ __( 'Technical Information', 'formii' ) }
-					>
-						<FormiiRow label={ __( 'IP Address', 'formii' ) }>
-							<code className="formii-detail-mono">
-								{ inquiry.ip_address || '—' }
-							</code>
-						</FormiiRow>
-						<FormiiRow label={ __( 'User-Agent', 'formii' ) }>
-							<span className="formii-detail-ua">
-								{ inquiry.user_agent ||
-									__( 'Unknown', 'formii' ) }
-							</span>
-						</FormiiRow>
-					</FormiiSection>
+					{ /* 保存していない問い合わせ（既定。#102）では欄ごと隠す */ }
+					{ ( inquiry.ip_address || inquiry.user_agent ) && (
+						<FormiiSection
+							icon="fa-solid fa-circle-info"
+							chipVariant="neutral"
+							title={ __( 'Technical Information', 'formii' ) }
+						>
+							<FormiiRow label={ __( 'IP Address', 'formii' ) }>
+								<code className="formii-detail-mono">
+									{ inquiry.ip_address || '—' }
+								</code>
+							</FormiiRow>
+							<FormiiRow label={ __( 'User-Agent', 'formii' ) }>
+								<span className="formii-detail-ua">
+									{ inquiry.user_agent ||
+										__( 'Unknown', 'formii' ) }
+								</span>
+							</FormiiRow>
+						</FormiiSection>
+					) }
 				</div>
 			) }
 		</FormiiDialog>

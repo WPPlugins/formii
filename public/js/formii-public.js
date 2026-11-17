@@ -69,23 +69,43 @@
 	 *
 	 * 「1234567」のように数字だけ入力されても「123-4567」に整形する。
 	 * 住所オートフィル（Pro）とは独立した、外部通信を伴わない入力整形。
+	 * 全角数字は半角に直してから整形する。IME で変換中は値を書き換えず、
+	 * 確定（compositionend）した時点で整形する。
 	 */
 	function initializePostalCodeFormat() {
-		$( document ).on( 'input', '.formii-postal-code-input', function () {
-			const el = this;
-			// 数字以外を除去し、最大7桁に制限
-			const digits = ( el.value || '' )
-				.replace( /[^0-9]/g, '' )
-				.slice( 0, 7 );
-			// 3桁を超えたら「123-4567」形式にする
-			const formatted =
-				digits.length > 3
-					? digits.slice( 0, 3 ) + '-' + digits.slice( 3 )
-					: digits;
-			if ( formatted !== el.value ) {
-				el.value = formatted;
+		$( document ).on(
+			'input compositionend',
+			'.formii-postal-code-input',
+			function ( e ) {
+				if ( e.originalEvent && e.originalEvent.isComposing ) {
+					return;
+				}
+				formatPostalCode( this );
 			}
-		} );
+		);
+	}
+
+	/**
+	 * 郵便番号の入力欄の値を「123-4567」形式に整形する。
+	 *
+	 * @param {HTMLInputElement} el 郵便番号の入力欄
+	 */
+	function formatPostalCode( el ) {
+		// 全角数字を半角に直し、数字以外を除去して最大7桁に制限
+		const digits = ( el.value || '' )
+			.replace( /[０-９]/g, function ( s ) {
+				return String.fromCharCode( s.charCodeAt( 0 ) - 0xfee0 );
+			} )
+			.replace( /[^0-9]/g, '' )
+			.slice( 0, 7 );
+		// 3桁を超えたら「123-4567」形式にする
+		const formatted =
+			digits.length > 3
+				? digits.slice( 0, 3 ) + '-' + digits.slice( 3 )
+				: digits;
+		if ( formatted !== el.value ) {
+			el.value = formatted;
+		}
 	}
 
 	/**

@@ -361,9 +361,12 @@ const editorPanels = [];
  * フィールド編集サイドバーへ追加パネルを登録する（Formii Pro 用の拡張ポイント）。
  * 各パネルは全フィールド共通で、編集中フィールドの追加設定（例: 条件分岐）を提供する。
  *
- * @param {Object}   panel           パネル定義
- * @param {string}   panel.key       一意キー（重複登録防止）
- * @param {Function} panel.Component React コンポーネント（props: field/onChange/fields）
+ * @param {Object}   panel             パネル定義
+ * @param {string}   panel.key         一意キー（重複登録防止）
+ * @param {Function} panel.Component   React コンポーネント（props: field/onChange/fields）
+ * @param {string}   [panel.placement] 表示位置。'field'（既定）は型固有の設定の直後、
+ *                                     'end' はバリデーションルールより後ろのサイドバー末尾に出す
+ *                                     （例: 他フィールドの回答に依存する条件分岐）
  */
 export const registerFieldEditorPanel = ( panel ) => {
 	if ( ! panel || ! panel.key || typeof panel.Component !== 'function' ) {

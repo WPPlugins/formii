@@ -512,7 +512,7 @@ $formii_result_values = 'error' === $formii_result_type && isset( $formii_result
 
 						case 'address':
 							/*
-							 * 郵便番号→住所オートフィルは Formii Pro（Small Business+）の機能で、
+							 * 郵便番号→住所オートフィルは Formii Pro（Personal+）の機能で、
 							 * Pro が下記の住所フィールドに JS で自動入力を付け足す。
 							 * このフィルタは住所フィールドの HTML を差し替えたい拡張向け。
 							 * 無料版は下記の静的レンダリング（外部通信ゼロ）。

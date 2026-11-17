@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Formii 1.4.0\n"
+"Project-Id-Version: Formii 1.5.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/formii\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-06T01:58:19+00:00\n"
+"POT-Creation-Date: 2026-11-11T19:02:43+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: formii\n"
@@ -20,7 +20,7 @@ msgstr ""
 #: build/admin/form-builder.js:1
 #: build/admin/inquiry-list.js:6
 #: build/admin/settings.js:1
-#: src/admin/pages/FormBuilderPage.jsx:357
+#: src/admin/pages/FormBuilderPage.jsx:412
 #: src/admin/pages/InquiryListPage.jsx:909
 #: src/admin/pages/SettingsPage.jsx:302
 msgid "Formii"
@@ -68,7 +68,7 @@ msgstr ""
 #: admin/class-formii-admin.php:307
 #: build/admin/form-builder.js:4
 #: build/admin/settings.js:1
-#: src/admin/pages/FormEditorPage.jsx:645
+#: src/admin/pages/FormEditorPage.jsx:663
 #: src/admin/pages/SettingsPage.jsx:304
 #: src/admin/pages/SettingsPage.jsx:306
 msgid "Settings"
@@ -107,7 +107,7 @@ msgid "Loading..."
 msgstr ""
 
 #: admin/partials/pro-page-display.php:29
-#: includes/class-formii-plan-limits.php:251
+#: includes/class-formii-plan-limits.php:257
 msgid "Personal"
 msgstr ""
 
@@ -116,181 +116,197 @@ msgid "For individuals & freelancers"
 msgstr ""
 
 #: admin/partials/pro-page-display.php:31
-msgid "Richer forms, so no inquiry slips through."
+msgid "Less typing for visitors, less spam for you."
 msgstr ""
 
 #: admin/partials/pro-page-display.php:38
-msgid "Advanced field types"
-msgstr ""
-
-#: admin/partials/pro-page-display.php:39
-msgid "Date & time, number, rating, confirmation, file upload, section, and hidden fields."
-msgstr ""
-
-#: admin/partials/pro-page-display.php:43
-msgid "Star important inquiries"
-msgstr ""
-
-#: admin/partials/pro-page-display.php:44
-msgid "Flag key inquiries and filter your list by starred items."
-msgstr ""
-
-#: admin/partials/pro-page-display.php:50
-#: includes/class-formii-plan-limits.php:252
-msgid "Small Business"
-msgstr ""
-
-#: admin/partials/pro-page-display.php:51
-msgid "For small teams & growing businesses"
-msgstr ""
-
-#: admin/partials/pro-page-display.php:52
-msgid "Handle inquiries as a team — and keep spam out."
-msgstr ""
-
-#: admin/partials/pro-page-display.php:53
-msgid "Everything in Personal, plus:"
-msgstr ""
-
-#: admin/partials/pro-page-display.php:60
-msgid "Status management"
-msgstr ""
-
-#: admin/partials/pro-page-display.php:61
-msgid "Track and filter inquiries by their status."
-msgstr ""
-
-#: admin/partials/pro-page-display.php:65
-msgid "Internal memos"
-msgstr ""
-
-#: admin/partials/pro-page-display.php:66
-msgid "Share private notes on inquiries across your team."
-msgstr ""
-
-#: admin/partials/pro-page-display.php:70
-msgid "Bulk operations"
-msgstr ""
-
-#: admin/partials/pro-page-display.php:71
-msgid "Update or delete up to 1,000 inquiries at once."
-msgstr ""
-
-#: admin/partials/pro-page-display.php:75
-msgid "Spam protection"
-msgstr ""
-
-#: admin/partials/pro-page-display.php:76
-msgid "reCAPTCHA v3, honeypot, and rate limiting."
-msgstr ""
-
-#: admin/partials/pro-page-display.php:80
 msgid "Postal code auto-fill"
 msgstr ""
 
-#: admin/partials/pro-page-display.php:81
+#: admin/partials/pro-page-display.php:39
 msgid "Fills in the address from the postal code, using Japan Post data bundled with Formii Pro."
 msgstr ""
 
-#: admin/partials/pro-page-display.php:120
-msgid "Inquiry retention"
-msgstr ""
-
-#: admin/partials/pro-page-display.php:121
-msgid "Automatically delete old inquiries with their attachments and memos, after an advance email notice."
-msgstr ""
-
-#: admin/partials/pro-page-display.php:80
+#: admin/partials/pro-page-display.php:43
 msgid "Furigana auto-fill"
 msgstr ""
 
-#: admin/partials/pro-page-display.php:81
+#: admin/partials/pro-page-display.php:44
 msgid "Fills in furigana as visitors type their name."
 msgstr ""
 
+#: admin/partials/pro-page-display.php:48
+msgid "Add to Page"
+msgstr ""
+
+#: admin/partials/pro-page-display.php:49
+msgid "Add forms to pages and posts straight from the form editor."
+msgstr ""
+
+#: admin/partials/pro-page-display.php:53
+msgid "Spam protection"
+msgstr ""
+
+#: admin/partials/pro-page-display.php:54
+msgid "Honeypot and rate limiting block spam bots."
+msgstr ""
+
+#: admin/partials/pro-page-display.php:58
+msgid "Advanced field types"
+msgstr ""
+
+#: admin/partials/pro-page-display.php:59
+msgid "Date & time, number, rating, confirmation, file upload, section, and hidden fields."
+msgstr ""
+
+#: admin/partials/pro-page-display.php:63
+msgid "Star important inquiries"
+msgstr ""
+
+#: admin/partials/pro-page-display.php:64
+msgid "Flag key inquiries and filter your list by starred items."
+msgstr ""
+
+#: admin/partials/pro-page-display.php:70
+#: includes/class-formii-plan-limits.php:258
+msgid "Small Business"
+msgstr ""
+
+#: admin/partials/pro-page-display.php:71
+msgid "For small teams & growing businesses"
+msgstr ""
+
+#: admin/partials/pro-page-display.php:72
+msgid "Handle inquiries as a team."
+msgstr ""
+
+#: admin/partials/pro-page-display.php:73
+msgid "Everything in Personal, plus:"
+msgstr ""
+
 #: admin/partials/pro-page-display.php:80
-msgid "Submission period & capacity"
+msgid "Status management"
 msgstr ""
 
 #: admin/partials/pro-page-display.php:81
-msgid "Close forms automatically by date or once a set number of entries arrive."
+msgid "Track and filter inquiries by their status."
 msgstr ""
 
-#: admin/partials/pro-page-display.php:87
-#: includes/class-formii-plan-limits.php:253
-msgid "Business"
+#: admin/partials/pro-page-display.php:85
+msgid "Internal memos"
 msgstr ""
 
-#: admin/partials/pro-page-display.php:88
-msgid "For established teams with advanced needs"
-msgstr ""
-
-#: admin/partials/pro-page-display.php:89
-msgid "Build complex forms and workflows, your way."
+#: admin/partials/pro-page-display.php:86
+msgid "Share private notes on inquiries across your team."
 msgstr ""
 
 #: admin/partials/pro-page-display.php:90
-msgid "Everything in Small Business, plus:"
+msgid "Bulk operations"
+msgstr ""
+
+#: admin/partials/pro-page-display.php:91
+msgid "Update or delete up to 1,000 inquiries at once."
+msgstr ""
+
+#: admin/partials/pro-page-display.php:95
+msgid "reCAPTCHA v3"
 msgstr ""
 
 #: admin/partials/pro-page-display.php:96
-msgid "Conditional logic"
+msgid "Adds Google reCAPTCHA v3 on top of the Personal spam protection."
 msgstr ""
 
-#: admin/partials/pro-page-display.php:97
-msgid "Show or hide fields based on what the user enters."
+#: admin/partials/pro-page-display.php:100
+msgid "Submission period & capacity"
 msgstr ""
 
 #: admin/partials/pro-page-display.php:101
-msgid "Custom statuses"
-msgstr ""
-
-#: admin/partials/pro-page-display.php:102
-msgid "Design your own inquiry workflow with custom statuses."
-msgstr ""
-
-#: admin/partials/pro-page-display.php:106
-msgid "CSV export"
+msgid "Close forms automatically by date or once a set number of entries arrive."
 msgstr ""
 
 #: admin/partials/pro-page-display.php:107
+#: includes/class-formii-plan-limits.php:259
+msgid "Business"
+msgstr ""
+
+#: admin/partials/pro-page-display.php:108
+msgid "For established teams with advanced needs"
+msgstr ""
+
+#: admin/partials/pro-page-display.php:109
+msgid "Build complex forms and workflows, your way."
+msgstr ""
+
+#: admin/partials/pro-page-display.php:110
+msgid "Everything in Small Business, plus:"
+msgstr ""
+
+#: admin/partials/pro-page-display.php:116
+msgid "Conditional logic"
+msgstr ""
+
+#: admin/partials/pro-page-display.php:117
+msgid "Show or hide fields based on what the user enters."
+msgstr ""
+
+#: admin/partials/pro-page-display.php:121
+msgid "Custom statuses"
+msgstr ""
+
+#: admin/partials/pro-page-display.php:122
+msgid "Design your own inquiry workflow with custom statuses."
+msgstr ""
+
+#: admin/partials/pro-page-display.php:126
+msgid "CSV export"
+msgstr ""
+
+#: admin/partials/pro-page-display.php:127
 msgid "Download your inquiries as a spreadsheet for analysis."
 msgstr ""
 
-#: admin/partials/pro-page-display.php:124
+#: admin/partials/pro-page-display.php:131
+msgid "Inquiry retention"
+msgstr ""
+
 #: admin/partials/pro-page-display.php:132
+msgid "Automatically delete old inquiries with their attachments and memos, after an advance email notice."
+msgstr ""
+
+#: admin/partials/pro-page-display.php:149
+#: admin/partials/pro-page-display.php:157
 msgid "Formii Pro – Contact Form Builder Add-on"
 msgstr ""
 
-#: admin/partials/pro-page-display.php:130
+#: admin/partials/pro-page-display.php:155
 msgid "PRO"
 msgstr ""
 
-#: admin/partials/pro-page-display.php:134
+#: admin/partials/pro-page-display.php:159
 msgid "An optional add-on that extends Formii with advanced capabilities for growing teams."
 msgstr ""
 
-#: admin/partials/pro-page-display.php:135
+#: admin/partials/pro-page-display.php:160
 msgid "The free plugin works fully on its own — Pro is only needed when you want more."
 msgstr ""
 
-#: admin/partials/pro-page-display.php:136
+#: admin/partials/pro-page-display.php:161
 msgid "Formii Pro is coming soon."
 msgstr ""
 
-#: admin/partials/pro-page-display.php:144
+#: admin/partials/pro-page-display.php:169
 msgid "Learn more about Formii Pro"
 msgstr ""
 
-#: admin/partials/pro-page-display.php:151
+#: admin/partials/pro-page-display.php:176
 msgid "A plan for every stage of growth"
 msgstr ""
 
-#: admin/partials/pro-page-display.php:154
+#: admin/partials/pro-page-display.php:179
 msgid "Every Pro plan builds on the one before it. Choose where your team is today — you can always move up as you grow."
 msgstr ""
 
-#: admin/partials/pro-page-display.php:212
+#: admin/partials/pro-page-display.php:237
 msgid "Get notified when Formii Pro launches"
 msgstr ""
 
@@ -429,7 +445,7 @@ msgid "Powered by %s"
 msgstr ""
 
 #: includes/class-formii-email-notification.php:1355
-#: includes/class-formii-shortcode.php:446
+#: includes/class-formii-shortcode.php:447
 #: build/admin/inquiry-list.js:1
 #: src/admin/components/InquiryDetailModal.jsx:361
 msgid "Agreed"
@@ -465,16 +481,16 @@ msgstr ""
 #: build/admin/form-builder.js:1
 #: build/admin/form-builder.js:3
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:238
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:239
 #: src/admin/data/createField.js:26
 #: src/admin/data/fieldTypes.js:166
 msgid "Address"
 msgstr ""
 
 #: includes/class-formii-email-notification.php:1415
-#: public/partials/form-display.php:576
+#: public/partials/form-display.php:592
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:506
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:523
 #: src/admin/components/FormBuilder/FormPreview.jsx:342
 msgid "Prefecture"
 msgstr ""
@@ -492,7 +508,7 @@ msgid "This form is not accepting submissions right now."
 msgstr ""
 
 #: includes/class-formii-form-availability.php:146
-#: includes/class-formii-shortcode.php:466
+#: includes/class-formii-shortcode.php:467
 msgid "Your entry has not been sent."
 msgstr ""
 
@@ -528,94 +544,94 @@ msgstr ""
 msgid "Invalid form configuration."
 msgstr ""
 
-#: includes/class-formii-form-handler.php:408
+#: includes/class-formii-form-handler.php:431
 msgid "Duplicate submission detected. Please try again later."
 msgstr ""
 
-#: includes/class-formii-form-handler.php:435
+#: includes/class-formii-form-handler.php:457
 msgid "Failed to save to database."
 msgstr ""
 
 #. translators: %s: フィールド名
-#: includes/class-formii-form-handler.php:571
-#: includes/class-formii-form-handler.php:625
-#: includes/class-formii-form-handler.php:677
-#: includes/class-formii-form-handler.php:724
-#: includes/class-formii-form-handler.php:751
-#: includes/class-formii-form-handler.php:787
-#: includes/class-formii-form-handler.php:851
+#: includes/class-formii-form-handler.php:593
+#: includes/class-formii-form-handler.php:647
+#: includes/class-formii-form-handler.php:707
+#: includes/class-formii-form-handler.php:754
+#: includes/class-formii-form-handler.php:781
+#: includes/class-formii-form-handler.php:817
+#: includes/class-formii-form-handler.php:881
 #, php-format
 msgid "%s is required."
 msgstr ""
 
 #. translators: %s: フィールド名
-#: includes/class-formii-form-handler.php:593
-#: includes/class-formii-form-handler.php:902
+#: includes/class-formii-form-handler.php:615
+#: includes/class-formii-form-handler.php:932
 #, php-format
 msgid "%s contains an invalid selection."
 msgstr ""
 
-#: includes/class-formii-form-handler.php:600
-#: includes/class-formii-validator.php:255
+#: includes/class-formii-form-handler.php:622
+#: includes/class-formii-validator.php:298
 msgid "Please enter a valid postal code (e.g. 123-4567)"
 msgstr ""
 
 #. translators: %s: フィールド名
-#: includes/class-formii-form-handler.php:638
-#, php-format
-msgid "Please enter %s in full-width katakana."
-msgstr ""
-
-#. translators: %s: フィールド名
-#: includes/class-formii-form-handler.php:644
+#: includes/class-formii-form-handler.php:666
 #, php-format
 msgid "Please enter %s in full-width hiragana."
 msgstr ""
 
 #. translators: %s: フィールド名
-#: includes/class-formii-form-handler.php:688
+#: includes/class-formii-form-handler.php:668
+#, php-format
+msgid "Please enter %s in full-width katakana."
+msgstr ""
+
+#. translators: %s: フィールド名
+#: includes/class-formii-form-handler.php:718
 #, php-format
 msgid "Please enter a valid date for %s."
 msgstr ""
 
 #. translators: %s: フィールド名
-#: includes/class-formii-form-handler.php:756
-#: includes/class-formii-form-handler.php:962
-#: includes/class-formii-form-handler.php:976
+#: includes/class-formii-form-handler.php:786
+#: includes/class-formii-form-handler.php:992
+#: includes/class-formii-form-handler.php:1006
 #, php-format
 msgid "%s format is invalid."
 msgstr ""
 
 #. translators: %s: フィールド名
-#: includes/class-formii-form-handler.php:838
+#: includes/class-formii-form-handler.php:868
 #, php-format
 msgid "%s does not match the confirmation input."
 msgstr ""
 
-#: includes/class-formii-form-handler.php:927
+#: includes/class-formii-form-handler.php:957
 msgid "There are errors in the input."
 msgstr ""
 
-#: includes/class-formii-form-handler.php:938
+#: includes/class-formii-form-handler.php:968
 msgid "Anonymous"
 msgstr ""
 
 #. translators: %s: フィールド名
-#: includes/class-formii-form-handler.php:994
-#: includes/class-formii-form-handler.php:1009
+#: includes/class-formii-form-handler.php:1024
+#: includes/class-formii-form-handler.php:1039
 #, php-format
 msgid "Please enter a valid phone number for %s."
 msgstr ""
 
 #. translators: %s: フィールド名
-#: includes/class-formii-form-handler.php:1022
+#: includes/class-formii-form-handler.php:1052
 #, php-format
 msgid "Please enter a number for %s."
 msgstr ""
 
-#: includes/class-formii-form-handler.php:1108
+#: includes/class-formii-form-handler.php:1138
 #: includes/class-formii-shortcode.php:441
-#: includes/class-formii-validator.php:281
+#: includes/class-formii-validator.php:324
 msgid "Invalid input format"
 msgstr ""
 
@@ -623,8 +639,8 @@ msgstr ""
 msgid "You do not have permission to perform this action."
 msgstr ""
 
-#: includes/class-formii-plan-limits.php:250
-#: includes/class-formii-plan-limits.php:255
+#: includes/class-formii-plan-limits.php:256
+#: includes/class-formii-plan-limits.php:261
 msgid "Free"
 msgstr ""
 
@@ -670,7 +686,11 @@ msgid "Suggested text:"
 msgstr ""
 
 #: includes/class-formii-privacy.php:314
-msgid "When you submit a contact form on this site, we store the information you enter (such as your name, email address and message), together with the date and time of submission, your IP address and your browser user agent. We use this information to respond to your inquiry and to prevent spam."
+msgid "When you submit a contact form on this site, we store the information you enter (such as your name, email address and message), together with the date and time of submission. We use this information to respond to your inquiry."
+msgstr ""
+
+#: includes/class-formii-privacy.php:317
+msgid "We also store your IP address and browser user agent with your inquiry to help prevent spam and abuse."
 msgstr ""
 
 #: includes/class-formii-privacy.php:317
@@ -720,16 +740,16 @@ msgstr ""
 #: build/admin/form-builder.js:4
 #: src/admin/components/FormBuilder/FormPreview.jsx:515
 #: src/admin/components/FormBuilder/FormSettings.jsx:96
-#: src/admin/pages/FormBuilderPage.jsx:186
-#: src/admin/pages/FormEditorPage.jsx:143
-#: src/admin/pages/FormEditorPage.jsx:210
-#: src/admin/pages/FormEditorPage.jsx:861
+#: src/admin/pages/FormBuilderPage.jsx:204
+#: src/admin/pages/FormEditorPage.jsx:161
+#: src/admin/pages/FormEditorPage.jsx:228
+#: src/admin/pages/FormEditorPage.jsx:891
 msgid "Submit"
 msgstr ""
 
 #: includes/class-formii-rest-api.php:398
 #: build/admin/form-builder.js:1
-#: src/admin/pages/FormBuilderPage.jsx:187
+#: src/admin/pages/FormBuilderPage.jsx:205
 msgid "Please confirm your submission."
 msgstr ""
 
@@ -740,11 +760,11 @@ msgstr ""
 #: build/admin/form-builder.js:4
 #: src/admin/components/ThanksPageSettings.jsx:51
 #: src/admin/components/ThanksPageSettings.jsx:61
-#: src/admin/pages/FormBuilderPage.jsx:194
-#: src/admin/pages/FormEditorPage.jsx:144
-#: src/admin/pages/FormEditorPage.jsx:157
-#: src/admin/pages/FormEditorPage.jsx:213
-#: src/admin/pages/FormEditorPage.jsx:233
+#: src/admin/pages/FormBuilderPage.jsx:212
+#: src/admin/pages/FormEditorPage.jsx:162
+#: src/admin/pages/FormEditorPage.jsx:175
+#: src/admin/pages/FormEditorPage.jsx:231
+#: src/admin/pages/FormEditorPage.jsx:251
 msgid "Thank you for your inquiry."
 msgstr ""
 
@@ -756,7 +776,7 @@ msgstr ""
 #: includes/class-formii-rest-api.php:580
 #: includes/class-formii-rest-api.php:734
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:488
+#: src/admin/pages/FormEditorPage.jsx:506
 msgid "Form not found"
 msgstr ""
 
@@ -792,7 +812,7 @@ msgid "Settings data is empty"
 msgstr ""
 
 #: includes/class-formii-rest-api.php:1267
-#: includes/class-formii-validator.php:249
+#: includes/class-formii-validator.php:292
 #: build/admin/form-builder.js:1
 #: build/admin/settings.js:1
 #: src/admin/data/createField.js:55
@@ -855,13 +875,13 @@ msgid "Form ID is not specified."
 msgstr ""
 
 #: includes/class-formii-shortcode.php:265
-#: public/partials/form-display.php:867
+#: public/partials/form-display.php:883
 msgid "No form fields have been configured."
 msgstr ""
 
 #: includes/class-formii-shortcode.php:303
-#: public/partials/form-display.php:223
-#: public/partials/form-display.php:230
+#: public/partials/form-display.php:241
+#: public/partials/form-display.php:248
 #: build/admin/form-builder.js:4
 #: src/admin/components/FormBuilder/FieldItem.jsx:120
 #: src/admin/components/FormBuilder/FormPreview.jsx:43
@@ -870,7 +890,7 @@ msgid "Required"
 msgstr ""
 
 #: includes/class-formii-shortcode.php:323
-#: public/partials/form-display.php:278
+#: public/partials/form-display.php:296
 #: build/admin/form-builder.js:4
 #: src/admin/components/FormBuilder/FormPreview.jsx:102
 msgid "Please select"
@@ -891,7 +911,7 @@ msgid "%y-%m-%d"
 msgstr ""
 
 #: includes/class-formii-shortcode.php:436
-#: includes/class-formii-validator.php:243
+#: includes/class-formii-validator.php:286
 msgid "This field is required"
 msgstr ""
 
@@ -920,63 +940,63 @@ msgstr ""
 msgid "Please enter in full-width hiragana."
 msgstr ""
 
-#: includes/class-formii-shortcode.php:444
+#: includes/class-formii-shortcode.php:445
 msgid "Please select the year, month, and day."
 msgstr ""
 
 #. translators: %s: 最小値
-#: includes/class-formii-shortcode.php:449
+#: includes/class-formii-shortcode.php:450
 #, php-format
 msgid "Please enter a number greater than or equal to %s"
 msgstr ""
 
 #. translators: %s: 最大値
-#: includes/class-formii-shortcode.php:451
+#: includes/class-formii-shortcode.php:452
 #, php-format
 msgid "Please enter a number less than or equal to %s"
 msgstr ""
 
 #. translators: %s: 選べる最初の日付
-#: includes/class-formii-shortcode.php:453
+#: includes/class-formii-shortcode.php:454
 #, php-format
 msgid "Please enter a date on or after %s"
 msgstr ""
 
 #. translators: %s: 選べる最後の日付
-#: includes/class-formii-shortcode.php:455
+#: includes/class-formii-shortcode.php:456
 #, php-format
 msgid "Please enter a date on or before %s"
 msgstr ""
 
-#: includes/class-formii-shortcode.php:456
+#: includes/class-formii-shortcode.php:457
 msgid "The values do not match. Please re-enter."
 msgstr ""
 
 #. translators: %d: 最小文字数
-#: includes/class-formii-shortcode.php:458
-#: includes/class-formii-validator.php:268
+#: includes/class-formii-shortcode.php:459
+#: includes/class-formii-validator.php:311
 #, php-format
 msgid "Please enter at least %d characters"
 msgstr ""
 
 #. translators: %d: 最大文字数
-#: includes/class-formii-shortcode.php:460
-#: includes/class-formii-validator.php:275
+#: includes/class-formii-shortcode.php:461
+#: includes/class-formii-validator.php:318
 #, php-format
 msgid "Please enter no more than %d characters"
 msgstr ""
 
 #. translators: %d: 最大ファイルサイズ（MB）
-#: includes/class-formii-shortcode.php:462
+#: includes/class-formii-shortcode.php:463
 #, php-format
 msgid "File size must be less than %dMB."
 msgstr ""
 
-#: includes/class-formii-shortcode.php:463
+#: includes/class-formii-shortcode.php:464
 msgid "This file type is not allowed."
 msgstr ""
 
-#: includes/class-formii-shortcode.php:518
+#: includes/class-formii-shortcode.php:519
 msgid "Formii Error:"
 msgstr ""
 
@@ -999,11 +1019,11 @@ msgstr ""
 msgid "Failed to update database."
 msgstr ""
 
-#: includes/class-formii-validator.php:261
+#: includes/class-formii-validator.php:304
 msgid "Please enter a valid phone number"
 msgstr ""
 
-#: includes/class-formii-validator.php:288
+#: includes/class-formii-validator.php:331
 msgid "You must agree to the terms to proceed"
 msgstr ""
 
@@ -1200,10 +1220,14 @@ msgid "Review Your Input"
 msgstr ""
 
 #: public/partials/form-confirmation.php:41
+#: build/admin/form-builder.js:4
+#: src/admin/components/FormBuilder/FormSettings.jsx:157
 msgid "Please check the details below before submitting."
 msgstr ""
 
 #: public/partials/form-confirmation.php:43
+#: build/admin/form-builder.js:4
+#: src/admin/components/FormBuilder/FormSettings.jsx:160
 msgid "If you need to make changes, click the Back button."
 msgstr ""
 
@@ -1227,135 +1251,135 @@ msgstr ""
 msgid "There are errors in your input. Please check the highlighted fields."
 msgstr ""
 
-#: public/partials/form-display.php:316
+#: public/partials/form-display.php:334
 #: build/admin/form-builder.js:4
 #: src/admin/components/FormBuilder/FormPreview.jsx:191
 msgid "Year"
 msgstr ""
 
-#: public/partials/form-display.php:325
+#: public/partials/form-display.php:343
 #: build/admin/form-builder.js:4
 #: src/admin/components/FormBuilder/FormPreview.jsx:192
 msgid "Month"
 msgstr ""
 
-#: public/partials/form-display.php:334
+#: public/partials/form-display.php:352
 #: build/admin/form-builder.js:4
 #: src/admin/components/FormBuilder/FormPreview.jsx:193
 msgid "Day"
 msgstr ""
 
-#: public/partials/form-display.php:447
+#: public/partials/form-display.php:463
 #: build/admin/form-builder.js:1
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:597
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:675
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:614
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:692
 #: src/admin/components/FormBuilder/FormPreview.jsx:224
 #: src/admin/data/createField.js:99
 msgid "Last name (kana)"
 msgstr ""
 
-#: public/partials/form-display.php:447
+#: public/partials/form-display.php:463
 #: build/admin/form-builder.js:1
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:601
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:679
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:618
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:696
 #: src/admin/components/FormBuilder/FormPreview.jsx:225
 #: src/admin/data/createField.js:93
 msgid "Last name"
 msgstr ""
 
-#: public/partials/form-display.php:450
+#: public/partials/form-display.php:466
 #: build/admin/form-builder.js:1
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:611
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:689
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:628
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:706
 #: src/admin/components/FormBuilder/FormPreview.jsx:229
 #: src/admin/data/createField.js:100
 msgid "First name (kana)"
 msgstr ""
 
-#: public/partials/form-display.php:450
+#: public/partials/form-display.php:466
 #: build/admin/form-builder.js:1
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:615
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:693
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:632
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:710
 #: src/admin/components/FormBuilder/FormPreview.jsx:230
 #: src/admin/data/createField.js:94
 msgid "First name"
 msgstr ""
 
-#: public/partials/form-display.php:575
+#: public/partials/form-display.php:591
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:499
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:516
 #: src/admin/components/FormBuilder/FormPreview.jsx:340
 msgid "Postal code"
 msgstr ""
 
-#: public/partials/form-display.php:577
+#: public/partials/form-display.php:593
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:513
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:530
 #: src/admin/components/FormBuilder/FormPreview.jsx:344
 msgid "City / Ward / Town"
 msgstr ""
 
-#: public/partials/form-display.php:578
+#: public/partials/form-display.php:594
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:520
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:537
 #: src/admin/components/FormBuilder/FormPreview.jsx:346
 msgid "Town / Street address"
 msgstr ""
 
-#: public/partials/form-display.php:579
+#: public/partials/form-display.php:595
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:527
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:544
 #: src/admin/components/FormBuilder/FormPreview.jsx:348
 msgid "Building / Room number"
 msgstr ""
 
-#: public/partials/form-display.php:621
+#: public/partials/form-display.php:637
 #: build/admin/form-builder.js:4
 #: src/admin/components/FormBuilder/FormPreview.jsx:375
 msgid "Select prefecture"
 msgstr ""
 
-#: public/partials/form-display.php:716
+#: public/partials/form-display.php:732
 #: build/admin/form-builder.js:1
 #: build/admin/form-builder.js:4
 #: src/admin/components/FormBuilder/FormPreview.jsx:428
-#: src/admin/data/standardContactForm.js:29
+#: src/admin/data/standardContactForm.js:22
 msgid "I agree to the {link}"
 msgstr ""
 
-#: public/partials/form-display.php:716
+#: public/partials/form-display.php:732
 msgid "I agree to the privacy policy"
 msgstr ""
 
-#: public/partials/form-display.php:739
-#: public/partials/form-display.php:742
+#: public/partials/form-display.php:755
+#: public/partials/form-display.php:758
 msgid "privacy policy"
 msgstr ""
 
-#: public/partials/form-display.php:786
+#: public/partials/form-display.php:802
 #: build/admin/form-builder.js:4
 #: src/admin/components/FormBuilder/FormPreview.jsx:152
 msgid "Re-enter for confirmation"
 msgstr ""
 
 #. translators: %s: field label of the email confirmation field.
-#: public/partials/form-display.php:790
+#: public/partials/form-display.php:806
 #, php-format
 msgid "%s (confirmation)"
 msgstr ""
 
-#: public/partials/form-display.php:875
+#: public/partials/form-display.php:891
 msgid "Submitting..."
 msgstr ""
 
 #: build/admin/form-builder.js:1
 #: build/admin/form-builder.js:3
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:229
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:230
 #: src/admin/data/createField.js:16
 #: src/admin/data/fieldTypes.js:34
 msgid "Text"
@@ -1363,7 +1387,7 @@ msgstr ""
 
 #: build/admin/form-builder.js:1
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:230
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:231
 #: src/admin/data/createField.js:17
 #: src/admin/data/createField.js:18
 msgid "Email Address"
@@ -1379,7 +1403,7 @@ msgstr ""
 #: build/admin/form-builder.js:1
 #: build/admin/form-builder.js:3
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:233
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:234
 #: src/admin/data/createField.js:20
 #: src/admin/data/fieldTypes.js:64
 msgid "Checkbox"
@@ -1388,7 +1412,7 @@ msgstr ""
 #: build/admin/form-builder.js:1
 #: build/admin/form-builder.js:3
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:234
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:235
 #: src/admin/data/createField.js:21
 #: src/admin/data/fieldTypes.js:74
 msgid "Radio Button"
@@ -1397,7 +1421,7 @@ msgstr ""
 #: build/admin/form-builder.js:1
 #: build/admin/form-builder.js:3
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:235
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:236
 #: src/admin/data/createField.js:22
 #: src/admin/data/fieldTypes.js:84
 msgid "Select"
@@ -1406,7 +1430,7 @@ msgstr ""
 #: build/admin/form-builder.js:1
 #: build/admin/form-builder.js:3
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:236
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:237
 #: src/admin/data/createField.js:23
 #: src/admin/data/fieldTypes.js:105
 msgid "Gender"
@@ -1414,7 +1438,7 @@ msgstr ""
 
 #: build/admin/form-builder.js:1
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:237
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:238
 #: src/admin/data/createField.js:24
 msgid "File Attachment"
 msgstr ""
@@ -1422,7 +1446,7 @@ msgstr ""
 #: build/admin/form-builder.js:1
 #: build/admin/form-builder.js:3
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:239
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:240
 #: src/admin/data/createField.js:25
 #: src/admin/data/fieldTypes.js:176
 msgid "Phone Number"
@@ -1430,14 +1454,14 @@ msgstr ""
 
 #: build/admin/form-builder.js:1
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:241
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:242
 #: src/admin/data/createField.js:27
 msgid "Full Name"
 msgstr ""
 
 #: build/admin/form-builder.js:1
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:242
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:243
 #: src/admin/data/createField.js:28
 msgid "Furigana"
 msgstr ""
@@ -1445,7 +1469,7 @@ msgstr ""
 #: build/admin/form-builder.js:1
 #: build/admin/form-builder.js:3
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:243
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:244
 #: src/admin/data/createField.js:29
 #: src/admin/data/fieldTypes.js:95
 msgid "Date of Birth"
@@ -1454,7 +1478,7 @@ msgstr ""
 #: build/admin/form-builder.js:1
 #: build/admin/form-builder.js:3
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:244
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:245
 #: src/admin/data/createField.js:31
 #: src/admin/data/fieldTypes.js:131
 msgid "Consent"
@@ -1462,14 +1486,14 @@ msgstr ""
 
 #: build/admin/form-builder.js:1
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:251
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:252
 #: src/admin/data/createField.js:32
 msgid "Section Header"
 msgstr ""
 
 #: build/admin/form-builder.js:1
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:252
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:253
 #: src/admin/data/createField.js:33
 msgid "Hidden Field"
 msgstr ""
@@ -1477,7 +1501,7 @@ msgstr ""
 #: build/admin/form-builder.js:1
 #: build/admin/form-builder.js:3
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:248
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:249
 #: src/admin/data/createField.js:34
 #: src/admin/data/fieldTypes.js:221
 msgid "Number"
@@ -1487,7 +1511,7 @@ msgstr ""
 #: build/admin/form-builder.js:3
 #: build/admin/form-builder.js:4
 #: build/admin/inquiry-list.js:6
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:245
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:246
 #: src/admin/data/createField.js:35
 #: src/admin/data/fieldTypes.js:215
 #: src/admin/pages/InquiryListPage.jsx:726
@@ -1497,7 +1521,7 @@ msgstr ""
 #: build/admin/form-builder.js:1
 #: build/admin/form-builder.js:3
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:246
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:247
 #: src/admin/data/createField.js:36
 #: src/admin/data/fieldTypes.js:216
 msgid "Time"
@@ -1506,7 +1530,7 @@ msgstr ""
 #: build/admin/form-builder.js:1
 #: build/admin/form-builder.js:3
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:247
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:248
 #: src/admin/data/createField.js:37
 #: src/admin/data/fieldTypes.js:218
 msgid "Date & Time"
@@ -1515,7 +1539,7 @@ msgstr ""
 #: build/admin/form-builder.js:1
 #: build/admin/form-builder.js:3
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:250
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:251
 #: src/admin/data/createField.js:38
 #: src/admin/data/fieldTypes.js:224
 msgid "Confirmation"
@@ -1524,7 +1548,7 @@ msgstr ""
 #: build/admin/form-builder.js:1
 #: build/admin/form-builder.js:3
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:249
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:250
 #: src/admin/data/createField.js:39
 #: src/admin/data/fieldTypes.js:222
 msgid "Rating"
@@ -1532,8 +1556,8 @@ msgstr ""
 
 #: build/admin/form-builder.js:1
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:254
-#: src/admin/components/FormBuilder/index.jsx:413
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:255
+#: src/admin/components/FormBuilder/index.jsx:418
 #: src/admin/data/createField.js:41
 msgid "Field"
 msgstr ""
@@ -1565,8 +1589,16 @@ msgstr ""
 
 #: build/admin/form-builder.js:1
 #: build/admin/form-builder.js:4
+#: src/admin/components/FormBuilder/FormPreview.jsx:448
+#: src/admin/components/FormBuilder/FormPreview.jsx:455
+#: src/admin/data/standardContactForm.js:17
+msgid "Privacy Policy"
+msgstr ""
+
+#: build/admin/form-builder.js:1
+#: build/admin/form-builder.js:4
 #: build/admin/inquiry-list.js:1
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:1111
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:1148
 #: src/admin/components/InquiryDetailModal.jsx:261
 #: src/admin/components/ui/Dialog.jsx:183
 msgid "Close"
@@ -1580,9 +1612,9 @@ msgstr ""
 #: build/admin/inquiry-list.js:6
 #: build/admin/inquiry-list.js:7
 #: src/admin/components/ConfirmDialog.jsx:58
-#: src/admin/components/FormBuilder/index.jsx:462
-#: src/admin/pages/FormBuilderPage.jsx:705
-#: src/admin/pages/FormBuilderPage.jsx:738
+#: src/admin/components/FormBuilder/index.jsx:467
+#: src/admin/pages/FormBuilderPage.jsx:798
+#: src/admin/pages/FormBuilderPage.jsx:831
 #: src/admin/pages/InquiryListPage.jsx:841
 #: src/admin/pages/InquiryListPage.jsx:1297
 msgid "Delete"
@@ -1592,7 +1624,7 @@ msgstr ""
 #: build/admin/form-builder.js:4
 #: build/admin/inquiry-list.js:1
 #: src/admin/components/ConfirmDialog.jsx:80
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:1112
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:1149
 msgid "Cancel"
 msgstr ""
 
@@ -1634,149 +1666,143 @@ msgid "Loading…"
 msgstr ""
 
 #: build/admin/form-builder.js:1
-#: src/admin/pages/FormBuilderPage.jsx:31
+#: src/admin/pages/FormBuilderPage.jsx:47
 msgid "Accepting entries"
 msgstr ""
 
 #: build/admin/form-builder.js:1
-#: src/admin/pages/FormBuilderPage.jsx:32
+#: src/admin/pages/FormBuilderPage.jsx:48
 msgid "Not yet open"
 msgstr ""
 
 #: build/admin/form-builder.js:1
-#: src/admin/pages/FormBuilderPage.jsx:33
+#: src/admin/pages/FormBuilderPage.jsx:49
 msgid "Closed"
 msgstr ""
 
 #: build/admin/form-builder.js:1
-#: src/admin/pages/FormBuilderPage.jsx:34
+#: src/admin/pages/FormBuilderPage.jsx:50
 msgid "Capacity reached"
 msgstr ""
 
 #: build/admin/form-builder.js:1
-#: src/admin/pages/FormBuilderPage.jsx:71
+#: src/admin/pages/FormBuilderPage.jsx:89
 msgid "Failed to fetch forms"
 msgstr ""
 
 #: build/admin/form-builder.js:1
-#: src/admin/pages/FormBuilderPage.jsx:207
+#: src/admin/pages/FormBuilderPage.jsx:225
+#: src/admin/pages/FormBuilderPage.jsx:266
 msgid "Failed to create form"
 msgstr ""
 
 #: build/admin/form-builder.js:1
-#: src/admin/pages/FormBuilderPage.jsx:223
-#: src/admin/pages/FormBuilderPage.jsx:405
-#: src/admin/pages/FormBuilderPage.jsx:417
+#: src/admin/pages/FormBuilderPage.jsx:241
+#: src/admin/pages/FormBuilderPage.jsx:460
+#: src/admin/pages/FormBuilderPage.jsx:472
 msgid "New Form"
 msgstr ""
 
 #: build/admin/form-builder.js:1
-#: src/admin/pages/FormBuilderPage.jsx:227
+#: src/admin/pages/FormBuilderPage.jsx:245
 msgid "Contact Form"
 msgstr ""
 
 #: build/admin/form-builder.js:1
-#: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FormPreview.jsx:448
-#: src/admin/components/FormBuilder/FormPreview.jsx:455
-#: src/admin/data/standardContactForm.js:24
-msgid "Privacy Policy"
-msgstr ""
-
-#: build/admin/form-builder.js:1
-#: src/admin/pages/FormBuilderPage.jsx:307
-#: src/admin/pages/FormBuilderPage.jsx:404
+#: src/admin/pages/FormBuilderPage.jsx:345
+#: src/admin/pages/FormBuilderPage.jsx:361
+#: src/admin/pages/FormBuilderPage.jsx:459
 msgid "Creating…"
 msgstr ""
 
 #: build/admin/form-builder.js:1
-#: src/admin/pages/FormBuilderPage.jsx:308
-#: src/admin/pages/FormBuilderPage.jsx:445
+#: src/admin/pages/FormBuilderPage.jsx:346
+#: src/admin/pages/FormBuilderPage.jsx:500
 msgid "Start with common fields"
 msgstr ""
 
 #: build/admin/form-builder.js:1
-#: src/admin/pages/FormBuilderPage.jsx:320
-#: src/admin/pages/FormBuilderPage.jsx:484
+#: src/admin/pages/FormBuilderPage.jsx:375
+#: src/admin/pages/FormBuilderPage.jsx:577
 msgid "Start from a blank form"
 msgstr ""
 
 #: build/admin/form-builder.js:1
 #: build/admin/inquiry-list.js:6
-#: src/admin/pages/FormBuilderPage.jsx:346
+#: src/admin/pages/FormBuilderPage.jsx:401
 #: src/admin/pages/InquiryListPage.jsx:990
 #: src/admin/pages/InquiryListPage.jsx:1018
 msgid "Dismiss"
 msgstr ""
 
 #: build/admin/form-builder.js:1
-#: src/admin/pages/FormBuilderPage.jsx:359
-#: src/admin/pages/FormBuilderPage.jsx:362
+#: src/admin/pages/FormBuilderPage.jsx:414
+#: src/admin/pages/FormBuilderPage.jsx:417
 msgid "Forms"
 msgstr ""
 
 #: build/admin/form-builder.js:1
-#: src/admin/pages/FormBuilderPage.jsx:363
+#: src/admin/pages/FormBuilderPage.jsx:418
 msgid "Create and manage forms. Embed any form into a page using its shortcode."
 msgstr ""
 
 #: build/admin/form-builder.js:1
 #: build/admin/inquiry-list.js:6
-#: src/admin/pages/FormBuilderPage.jsx:374
+#: src/admin/pages/FormBuilderPage.jsx:429
 #: src/admin/pages/InquiryListPage.jsx:934
 msgid "Refresh"
 msgstr ""
 
 #: build/admin/form-builder.js:1
-#: src/admin/pages/FormBuilderPage.jsx:454
+#: src/admin/pages/FormBuilderPage.jsx:509
 msgid "Name, email, inquiry details, and more"
 msgstr ""
 
 #: build/admin/form-builder.js:1
-#: src/admin/pages/FormBuilderPage.jsx:493
+#: src/admin/pages/FormBuilderPage.jsx:586
 msgid "Add fields yourself"
 msgstr ""
 
 #. translators: %d = form count
 #: build/admin/form-builder.js:2
-#: src/admin/pages/FormBuilderPage.jsx:533
+#: src/admin/pages/FormBuilderPage.jsx:626
 #, js-format
 msgid "%d form(s)"
 msgstr ""
 
 #: build/admin/form-builder.js:2
 #: build/admin/inquiry-list.js:6
-#: src/admin/pages/FormBuilderPage.jsx:546
+#: src/admin/pages/FormBuilderPage.jsx:639
 #: src/admin/pages/InquiryListPage.jsx:704
 msgid "ID"
 msgstr ""
 
 #: build/admin/form-builder.js:2
-#: src/admin/pages/FormBuilderPage.jsx:552
+#: src/admin/pages/FormBuilderPage.jsx:645
 msgid "Form Name"
 msgstr ""
 
 #: build/admin/form-builder.js:2
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormBuilderPage.jsx:555
-#: src/admin/pages/FormEditorPage.jsx:801
+#: src/admin/pages/FormBuilderPage.jsx:648
+#: src/admin/pages/FormEditorPage.jsx:819
 msgid "Shortcode"
 msgstr ""
 
 #: build/admin/form-builder.js:2
-#: src/admin/pages/FormBuilderPage.jsx:561
+#: src/admin/pages/FormBuilderPage.jsx:654
 msgid "Status"
 msgstr ""
 
 #: build/admin/form-builder.js:2
-#: src/admin/pages/FormBuilderPage.jsx:567
+#: src/admin/pages/FormBuilderPage.jsx:660
 msgid "Updated"
 msgstr ""
 
 #: build/admin/form-builder.js:2
 #: build/admin/inquiry-list.js:3
 #: build/admin/inquiry-list.js:6
-#: src/admin/pages/FormBuilderPage.jsx:573
+#: src/admin/pages/FormBuilderPage.jsx:666
 #: src/admin/pages/InquiryListPage.jsx:190
 #: src/admin/pages/InquiryListPage.jsx:730
 msgid "Actions"
@@ -1784,64 +1810,64 @@ msgstr ""
 
 #: build/admin/form-builder.js:2
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormBuilderPage.jsx:280
-#: src/admin/pages/FormEditorPage.jsx:396
+#: src/admin/pages/FormBuilderPage.jsx:318
+#: src/admin/pages/FormEditorPage.jsx:414
 msgid "Failed to update status"
 msgstr ""
 
 #: build/admin/form-builder.js:2
-#: src/admin/pages/FormBuilderPage.jsx:624
+#: src/admin/pages/FormBuilderPage.jsx:717
 msgid "Disable this form"
 msgstr ""
 
 #: build/admin/form-builder.js:2
-#: src/admin/pages/FormBuilderPage.jsx:628
+#: src/admin/pages/FormBuilderPage.jsx:721
 msgid "Enable this form"
 msgstr ""
 
 #: build/admin/form-builder.js:2
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormBuilderPage.jsx:653
-#: src/admin/pages/FormEditorPage.jsx:777
+#: src/admin/pages/FormBuilderPage.jsx:746
+#: src/admin/pages/FormEditorPage.jsx:795
 msgid "Active"
 msgstr ""
 
 #: build/admin/form-builder.js:2
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormBuilderPage.jsx:657
-#: src/admin/pages/FormEditorPage.jsx:778
+#: src/admin/pages/FormBuilderPage.jsx:750
+#: src/admin/pages/FormEditorPage.jsx:796
 msgid "Draft"
 msgstr ""
 
 #: build/admin/form-builder.js:2
-#: src/admin/pages/FormBuilderPage.jsx:683
+#: src/admin/pages/FormBuilderPage.jsx:776
 msgid "Edit"
 msgstr ""
 
 #: build/admin/form-builder.js:2
-#: src/admin/pages/FormBuilderPage.jsx:511
+#: src/admin/pages/FormBuilderPage.jsx:604
 msgid "No forms yet"
 msgstr ""
 
 #: build/admin/form-builder.js:2
-#: src/admin/pages/FormBuilderPage.jsx:512
+#: src/admin/pages/FormBuilderPage.jsx:605
 msgid "Start with a form that includes name, email, inquiry details, and more, or build your own from a blank form."
 msgstr ""
 
 #: build/admin/form-builder.js:2
-#: src/admin/pages/FormBuilderPage.jsx:723
+#: src/admin/pages/FormBuilderPage.jsx:816
 msgid "Delete Form"
 msgstr ""
 
 #. translators: %s = 削除するフォーム名
 #: build/admin/form-builder.js:3
-#: src/admin/pages/FormBuilderPage.jsx:728
+#: src/admin/pages/FormBuilderPage.jsx:821
 #, js-format
 msgid "Are you sure you want to delete \"%s\"? This action cannot be undone. Inquiries submitted through this form will be retained, but will be marked as \"(Deleted)\"."
 msgstr ""
 
 #: build/admin/form-builder.js:3
-#: src/admin/pages/FormBuilderPage.jsx:254
+#: src/admin/pages/FormBuilderPage.jsx:292
 msgid "Failed to delete form"
 msgstr ""
 
@@ -1924,7 +1950,7 @@ msgstr ""
 
 #: build/admin/form-builder.js:3
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:232
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:233
 #: src/admin/data/fieldTypes.js:54
 msgid "Textarea"
 msgstr ""
@@ -1961,7 +1987,7 @@ msgstr ""
 
 #: build/admin/form-builder.js:3
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:231
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:232
 #: src/admin/data/fieldTypes.js:118
 msgid "Email (with confirmation)"
 msgstr ""
@@ -2013,7 +2039,7 @@ msgstr ""
 
 #: build/admin/form-builder.js:3
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:240
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:241
 #: src/admin/data/fieldTypes.js:189
 msgid "Postal Code"
 msgstr ""
@@ -2067,9 +2093,9 @@ msgstr ""
 
 #: build/admin/form-builder.js:4
 #: src/admin/components/FormBuilder/FieldPalette.jsx:109
-#: src/admin/pages/FormEditorPage.jsx:447
-#: src/admin/pages/FormEditorPage.jsx:657
-#: src/admin/pages/FormEditorPage.jsx:844
+#: src/admin/pages/FormEditorPage.jsx:465
+#: src/admin/pages/FormEditorPage.jsx:675
+#: src/admin/pages/FormEditorPage.jsx:874
 msgid "Fields"
 msgstr ""
 
@@ -2141,7 +2167,7 @@ msgstr ""
 
 #: build/admin/form-builder.js:4
 #: src/admin/components/FormBuilder/FormCanvas.jsx:89
-#: src/admin/pages/FormEditorPage.jsx:71
+#: src/admin/pages/FormEditorPage.jsx:83
 msgid "Form Canvas"
 msgstr ""
 
@@ -2282,207 +2308,207 @@ msgstr ""
 
 #: build/admin/form-builder.js:4
 #: src/admin/components/FormBuilder/FieldEditorPlaceholder.jsx:45
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:293
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:299
-#: src/admin/pages/FormEditorPage.jsx:79
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:309
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:315
+#: src/admin/pages/FormEditorPage.jsx:91
 msgid "Field Settings"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:329
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:345
 msgid "This field requires Formii Pro"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:335
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:351
 msgid "This field was created with Formii Pro. Its settings are preserved, but it cannot be edited while Formii Pro is inactive, and it is not shown on the public form."
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:350
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:366
 msgid "Label"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:366
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:382
 msgid "e.g. Name"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:394
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:411
 msgid "Placeholder"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:407
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:424
 msgid "e.g. John Smith"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:426
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:443
 msgid "Default Value"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:451
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:468
 msgid "Enter option values separated by commas to check multiple options by default."
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:479
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:496
 msgid "Make this field required"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:493
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:588
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:510
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:605
 msgid "Subfield Labels"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:564
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:653
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:581
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:670
 msgid "Customize the label displayed above each subfield. Leave blank to use the default."
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:574
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:591
 msgid "Prefecture is selected via dropdown (47 prefectures). City / Ward / Town auto-loads when a prefecture is selected."
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:663
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:680
 msgid "Subfield Placeholders"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:725
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:742
 msgid "Placeholder (optional)"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:734
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:751
 msgid "Set placeholder text shown inside each subfield. Leave blank for none."
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:747
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:763
 msgid "Character type"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:776
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:792
 msgid "Katakana"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:779
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:795
 msgid "Hiragana"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:783
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:798
 msgid "No restriction"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:790
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:805
 msgid "Input in the other kana is converted automatically."
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:783
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:820
 msgid "Year Range"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:804
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:841
 msgid "Start year"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:830
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:867
 msgid "End year"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:837
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:874
 msgid "Range of years shown in the year dropdown. Leave the end year blank to use the current year."
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:866
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:903
 msgid "Auto-insert hyphens"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:877
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:914
 msgid "Automatically formats the phone number with hyphens (e.g. 090-0000-0000)."
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:901
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:938
 msgid "Options"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:935
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:972
 msgid "Display name"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:951
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:988
 msgid "Value"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:964
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:1001
 msgid "Delete option"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:135
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:136
 msgid "New Option"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:993
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:1030
 msgid "+ Add option"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:1006
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:1043
 msgid "Consent Text"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:1019
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:1056
 #: src/admin/components/FormBuilder/FormPreview.jsx:429
 msgid "I agree to the Privacy Policy"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:1025
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:1062
 msgid "Use {link} to insert a link to the privacy policy."
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:1036
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:1073
 msgid "Privacy Policy URL"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:175
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:176
 msgid "Label is required"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:185
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:186
 msgid "Please add at least one option"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:1122
+#: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:1159
 msgid "Apply"
 msgstr ""
 
@@ -2519,38 +2545,38 @@ msgstr ""
 
 #: build/admin/form-builder.js:4
 #: src/admin/components/FormBuilder/FieldEditorPlaceholder.jsx:76
-#: src/admin/pages/FormEditorPage.jsx:893
+#: src/admin/pages/FormEditorPage.jsx:923
 msgid "Tips"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/index.jsx:365
-#: src/admin/pages/FormEditorPage.jsx:63
+#: src/admin/components/FormBuilder/index.jsx:370
+#: src/admin/pages/FormEditorPage.jsx:75
 msgid "Field Palette"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/index.jsx:373
+#: src/admin/components/FormBuilder/index.jsx:378
 msgid "Form Preview"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/index.jsx:430
+#: src/admin/components/FormBuilder/index.jsx:435
 msgid "Field settings panel"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/index.jsx:449
+#: src/admin/components/FormBuilder/index.jsx:454
 msgid "Confirm Field Deletion"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/index.jsx:452
+#: src/admin/components/FormBuilder/index.jsx:457
 msgid "Are you sure you want to delete this field?"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/index.jsx:457
+#: src/admin/components/FormBuilder/index.jsx:462
 msgid "This action cannot be undone."
 msgstr ""
 
@@ -2625,8 +2651,8 @@ msgid "Confirmation Screen Message"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/components/FormBuilder/FormSettings.jsx:155
-msgid "Please confirm your submission below."
+#: src/admin/components/FormBuilder/FormSettings.jsx:172
+msgid "If left blank, the default message shown in the box is used."
 msgstr ""
 
 #: build/admin/form-builder.js:4
@@ -2775,217 +2801,217 @@ msgid "Next"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:47
+#: src/admin/pages/FormEditorPage.jsx:59
 msgid "Editor Bar"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:48
+#: src/admin/pages/FormEditorPage.jsx:60
 msgid "Edit the form name, check save status, and save the form from here."
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:55
+#: src/admin/pages/FormEditorPage.jsx:67
 msgid "Tab Navigation"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:56
+#: src/admin/pages/FormEditorPage.jsx:68
 msgid "Build your form using the Settings, Fields, and Preview tabs."
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:64
+#: src/admin/pages/FormEditorPage.jsx:76
 msgid "Click a field type to add it to the form canvas."
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:72
+#: src/admin/pages/FormEditorPage.jsx:84
 msgid "Reorder fields or click one to edit its settings."
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:80
+#: src/admin/pages/FormEditorPage.jsx:92
 msgid "Configure the selected field here: its label, whether it is required, options, and more."
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:87
+#: src/admin/pages/FormEditorPage.jsx:99
 msgid "Apply Button"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:88
+#: src/admin/pages/FormEditorPage.jsx:100
 msgid "Click Apply to reflect your field setting changes on the form canvas."
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:95
-#: src/admin/pages/FormEditorPage.jsx:625
+#: src/admin/pages/FormEditorPage.jsx:107
+#: src/admin/pages/FormEditorPage.jsx:643
 msgid "Save Form"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:96
+#: src/admin/pages/FormEditorPage.jsx:108
 msgid "When you are done editing, click Save Form to store your changes."
 msgstr ""
 
 #: build/admin/form-builder.js:4
 #: build/admin/inquiry-list.js:3
-#: src/admin/pages/FormEditorPage.jsx:103
+#: src/admin/pages/FormEditorPage.jsx:115
 #: src/admin/pages/InquiryListPage.jsx:198
 msgid "All set!"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:104
+#: src/admin/pages/FormEditorPage.jsx:116
 msgid "You have reviewed the basic features of the form builder. You can reopen this tour anytime from the Help button."
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:183
+#: src/admin/pages/FormEditorPage.jsx:201
 msgid "Failed to fetch form data"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:444
+#: src/admin/pages/FormEditorPage.jsx:462
 msgid "Basic"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:450
-#: src/admin/pages/FormEditorPage.jsx:669
+#: src/admin/pages/FormEditorPage.jsx:468
+#: src/admin/pages/FormEditorPage.jsx:687
 msgid "Preview"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:456
+#: src/admin/pages/FormEditorPage.jsx:474
 msgid "Loading form"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:518
-#: src/admin/pages/FormEditorPage.jsx:529
+#: src/admin/pages/FormEditorPage.jsx:536
+#: src/admin/pages/FormEditorPage.jsx:547
 msgid "Form name"
 msgstr ""
 
 #: build/admin/form-builder.js:4
 #: build/admin/settings.js:1
 #: src/admin/components/ui/SaveBar.jsx:80
-#: src/admin/pages/FormEditorPage.jsx:541
-#: src/admin/pages/FormEditorPage.jsx:624
+#: src/admin/pages/FormEditorPage.jsx:559
+#: src/admin/pages/FormEditorPage.jsx:642
 msgid "Saving…"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:550
+#: src/admin/pages/FormEditorPage.jsx:568
 msgid "Unsaved changes"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:560
+#: src/admin/pages/FormEditorPage.jsx:578
 msgid "Saved"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:564
+#: src/admin/pages/FormEditorPage.jsx:582
 msgid "Form saved"
 msgstr ""
 
 #: build/admin/form-builder.js:4
 #: build/admin/inquiry-list.js:6
-#: src/admin/pages/FormEditorPage.jsx:584
+#: src/admin/pages/FormEditorPage.jsx:602
 #: src/admin/pages/InquiryListPage.jsx:921
 msgid "Help"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:606
+#: src/admin/pages/FormEditorPage.jsx:624
 msgid "Back to forms"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:354
+#: src/admin/pages/FormEditorPage.jsx:372
 msgid "Could not save. Your changes are still here — try again."
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:633
+#: src/admin/pages/FormEditorPage.jsx:651
 msgid "Editor sections"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:724
+#: src/admin/pages/FormEditorPage.jsx:742
 msgid "Settings will not be applied until you click the Save button"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:734
+#: src/admin/pages/FormEditorPage.jsx:752
 msgid "Form summary"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:744
+#: src/admin/pages/FormEditorPage.jsx:762
 msgid "Publication Status"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:782
+#: src/admin/pages/FormEditorPage.jsx:800
 msgid "This form is publicly visible and accepting submissions."
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:786
+#: src/admin/pages/FormEditorPage.jsx:804
 msgid "This form is hidden from visitors and not accepting submissions. Only administrators can preview it."
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:813
+#: src/admin/pages/FormEditorPage.jsx:831
 msgid "Copy shortcode"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:824
+#: src/admin/pages/FormEditorPage.jsx:842
 msgid "Paste this shortcode into any page or post to embed the form."
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:839
+#: src/admin/pages/FormEditorPage.jsx:869
 msgid "Form Summary"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:854
+#: src/admin/pages/FormEditorPage.jsx:884
 msgid "Submit text"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:866
+#: src/admin/pages/FormEditorPage.jsx:896
 msgid "Auto-reply"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:871
+#: src/admin/pages/FormEditorPage.jsx:901
 msgid "On"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:875
+#: src/admin/pages/FormEditorPage.jsx:905
 msgid "Off"
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:902
+#: src/admin/pages/FormEditorPage.jsx:932
 msgid "Add a notification email to receive inquiries instantly."
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:914
+#: src/admin/pages/FormEditorPage.jsx:944
 msgid "Enable the confirmation screen to let users review before submitting."
 msgstr ""
 
 #: build/admin/form-builder.js:4
-#: src/admin/pages/FormEditorPage.jsx:926
+#: src/admin/pages/FormEditorPage.jsx:956
 msgid "Switch to the Fields tab to add or reorder form fields."
 msgstr ""
 
@@ -3167,6 +3193,11 @@ msgstr ""
 #: build/admin/inquiry-list.js:3
 #: src/admin/pages/InquiryListPage.jsx:191
 msgid "Use the Details button to open an inquiry, or the Delete button to remove it."
+msgstr ""
+
+#: build/admin/inquiry-list.js:3
+#: src/admin/pages/InquiryListPage.jsx:226
+msgid "Use the Details button to open an inquiry."
 msgstr ""
 
 #: build/admin/inquiry-list.js:3
@@ -3424,7 +3455,27 @@ msgid "Control the \"Powered by Formii\" credit in auto-reply emails."
 msgstr ""
 
 #: build/admin/settings.js:1
-#: src/admin/pages/SettingsPage.jsx:254
+#: src/admin/pages/SettingsPage.jsx:253
+msgid "Privacy"
+msgstr ""
+
+#: src/admin/pages/SettingsPage.jsx:255
+msgid "Choose what Formii stores about the people who submit your forms."
+msgstr ""
+
+#: src/admin/pages/SettingsPage.jsx:260
+msgid "Sender technical information"
+msgstr ""
+
+#: src/admin/pages/SettingsPage.jsx:262
+msgid "Store the sender's IP address and browser user agent with each inquiry. If you turn this on, mention it in your privacy policy."
+msgstr ""
+
+#: src/admin/pages/SettingsPage.jsx:272
+msgid "Store sender IP address and user agent"
+msgstr ""
+
+#: src/admin/pages/SettingsPage.jsx:283
 msgid "Email credit"
 msgstr ""
 
@@ -3441,4 +3492,8 @@ msgstr ""
 #: build/admin/settings.js:1
 #: src/admin/pages/SettingsPage.jsx:292
 msgid "Configure basic settings, spam protection, statuses, and more."
+msgstr ""
+
+#: includes/class-formii-rest-api.php:303
+msgid "You do not have permission to manage inquiries"
 msgstr ""

@@ -1181,6 +1181,22 @@
 	@apply space-y-1;
 }
 
+/* スイッチの説明文は、スイッチ（34px）と間隔（8px）の分だけ字下げし、
+   ラベルの文字の頭にそろえる。どのスイッチの説明かを一目で分かるようにする。 */
+.formii-form-group--checkbox > .formii-form-help {
+	padding-left: 42px;
+}
+
+/* サイドバーのセレクトは、テキスト入力と同じく欄の幅いっぱいに広げる。
+   WP 管理画面の select 既定（幅は内容なり・max-width 25rem）だと、
+   入力欄との右端がそろわず、短い選択肢では欄が極端に細くなるため。 */
+.formii-sidebar__content .formii-form-group > .formii-form-select {
+	display: block;
+	width: 100%;
+	max-width: none;
+	min-height: 40px;
+}
+
 .formii-form-group--indent {
 
 	@apply ml-5 pl-4;

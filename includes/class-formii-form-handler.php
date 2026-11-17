@@ -23,6 +23,37 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Formii_Form_Handler {
 
 	/**
+	 * 重複送信を判定する秒数。
+	 *
+	 * @var int
+	 */
+	const DUPLICATE_WINDOW_SECONDS = 10;
+
+	/**
+	 * メール欄のないフォームの重複判定に使う transient のキーを返す。
+	 * IP と User-Agent をそのまま残さないよう、wp_hash() でハッシュ化する。
+	 *
+	 * @param int    $form_id      フォーム ID.
+	 * @param string $inquiry_json 送信内容の JSON.
+	 * @param string $client_ip    送信元 IP アドレス.
+	 * @param string $user_agent   User-Agent.
+	 * @return string transient のキー.
+	 */
+	public static function duplicate_guard_key( $form_id, $inquiry_json, $client_ip, $user_agent ) {
+		return 'formii_dup_' . substr( wp_hash( (int) $form_id . '|' . $inquiry_json . '|' . $client_ip . '|' . $user_agent ), 0, 32 );
+	}
+
+	/**
+	 * 送信者の IP アドレスと User-Agent を保存するかを返す（既定は保存しない）。
+	 *
+	 * @return bool 保存する場合は true.
+	 */
+	public static function should_store_technical_info() {
+		$settings = get_option( 'formii_settings', array() );
+		return is_array( $settings ) && ! empty( $settings['store_sender_technical_info'] ) && false !== rest_sanitize_boolean( $settings['store_sender_technical_info'] );
+	}
+
+	/**
 	 * 処理済みリクエストを追跡するための配列
 	 *
 	 * @since  1.0.0
@@ -378,16 +409,19 @@ class Formii_Form_Handler {
 		// データベースに保存
 		$table_name = $wpdb->prefix . 'formii_inquiries';
 
-		// 重複送信チェック（過去10秒以内の同一フォーム・送信者からの送信）。
-		// 基準時刻は created_at（current_time('mysql') = サイトタイムゾーン）と
-		// 同一タイムゾーンで算出する。gmdate(UTC) で計算すると created_at との間に
-		// タイムゾーン差（例: JST は +9h）が生じ、過去数時間分が誤って重複扱いに
-		// なり「重複送信が検出されました」が常時発生してしまうため。
-		// 送信者メールが空（email フィールドが無い/任意で未入力のフォーム）の場合は
-		// メールをキーにした重複判定を行わない。空メール同士が一致してしまい、
-		// 別人による正当な匿名送信を誤って「重複」としてブロックするのを防ぐ。
+		// 重複送信チェック（過去10秒以内の同一フォームへの送信）。
+		// メールがある場合は同一メールアドレスを DB で照合する。
+		// 基準時刻は created_at と同じサイトタイムゾーンで算出する。
+		// メールが空の場合は、送信内容・IP・User-Agent のハッシュを
+		// transient に10秒だけ保持する。判定のために IP を DB に残さない。
+		// IP が取れないときは判定しない。
+		$recent_time     = ( new DateTimeImmutable( '-' . self::DUPLICATE_WINDOW_SECONDS . ' seconds', wp_timezone() ) )->format( 'Y-m-d H:i:s' );
+		$inquiry_json    = wp_json_encode( $submission_data, JSON_UNESCAPED_UNICODE );
+		$client_ip       = $this->get_client_ip();
+		$user_agent      = $this->get_user_agent();
+		$duplicate_count = 0;
+		$duplicate_key   = '';
 		if ( '' !== $sender_email ) {
-			$recent_time = ( new DateTimeImmutable( '-10 seconds', wp_timezone() ) )->format( 'Y-m-d H:i:s' );
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 			$duplicate_count = $wpdb->get_var(
 				$wpdb->prepare(
@@ -400,15 +434,22 @@ class Formii_Form_Handler {
 					$recent_time
 				)
 			);
-
-			if ( $duplicate_count > 0 ) {
-				$this->log_debug( 'Duplicate submission detected: form_id=' . $form_id . ', email=' . $sender_email );
-				return new WP_Error(
-					'duplicate_submission',
-					__( 'Duplicate submission detected. Please try again later.', 'formii' )
-				);
+		} elseif ( '' !== $client_ip ) {
+			$duplicate_key = self::duplicate_guard_key( $form_id, $inquiry_json, $client_ip, $user_agent );
+			if ( false !== get_transient( $duplicate_key ) ) {
+				$duplicate_count = 1;
 			}
 		}
+
+		if ( $duplicate_count > 0 ) {
+			$this->log_debug( 'Duplicate submission detected: form_id=' . $form_id );
+			return new WP_Error(
+				'duplicate_submission',
+				__( 'Duplicate submission detected. Please try again later.', 'formii' )
+			);
+		}
+
+		$store_technical = self::should_store_technical_info();
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		$inserted = $wpdb->insert(
@@ -416,11 +457,11 @@ class Formii_Form_Handler {
 			array(
 				'form_id'            => $form_id,
 				'form_name_snapshot' => $form->form_name,
-				'inquiry_data'       => wp_json_encode( $submission_data, JSON_UNESCAPED_UNICODE ),
+				'inquiry_data'       => $inquiry_json,
 				'sender_name'        => $sender_name,
 				'sender_email'       => $sender_email,
-				'ip_address'         => $this->get_client_ip(),
-				'user_agent'         => $this->get_user_agent(),
+				'ip_address'         => $store_technical ? $client_ip : null,
+				'user_agent'         => $store_technical ? $user_agent : null,
 				'status'             => 'unread',
 				'created_at'         => current_time( 'mysql' ),
 			),
@@ -437,6 +478,9 @@ class Formii_Form_Handler {
 		}
 
 		$inquiry_id = $wpdb->insert_id;
+		if ( '' === $sender_email && '' !== $client_ip ) {
+			set_transient( $duplicate_key, 1, self::DUPLICATE_WINDOW_SECONDS );
+		}
 
 		/**
 		 * 問い合わせ挿入後の後処理アクション。
