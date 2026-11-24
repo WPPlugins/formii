@@ -852,7 +852,7 @@ class Formii_Form_Handler {
 				 * 規則は Formii_Validator::validate() の形式（規則名 => パラメータ）。
 				 * 無料コアに無い規則名は formii_validate_field_rule フィルタで拡張が判定する。
 				 *
-				 * @since 1.7.0
+				 * @since 1.0.0
 				 * @param array $rules 検証規則（既定は空。無料コアは追加の規則を持たない）.
 				 * @param array $field フィールド定義.
 				 */

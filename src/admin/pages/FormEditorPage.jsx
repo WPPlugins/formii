@@ -37,17 +37,22 @@ import SpotlightTour from '../components/SpotlightTour';
 
 /** ツアー中にフィールドが0件の場合に一時表示するダミーフィールド */
 const DUMMY_FIELDS = [
-	{ id: '__dummy_f1', type: 'text', label: 'お名前', required: true },
+	{
+		id: '__dummy_f1',
+		type: 'text',
+		label: __( 'Full Name', 'formii' ),
+		required: true,
+	},
 	{
 		id: '__dummy_f2',
 		type: 'email',
-		label: 'メールアドレス',
+		label: __( 'Email Address', 'formii' ),
 		required: true,
 	},
 	{
 		id: '__dummy_f3',
 		type: 'textarea',
-		label: 'お問い合わせ内容',
+		label: __( 'Inquiry content', 'formii' ),
 		required: false,
 	},
 ];

@@ -275,6 +275,10 @@ class Formii_Sanitizer {
 	private static function sanitize_form_config_string( $value, $key, $parent_key ) {
 		$value = wp_check_invalid_utf8( $value );
 
+		if ( self::is_mail_header_key( $key, $parent_key ) ) {
+			$value = self::strip_line_breaks( $value );
+		}
+
 		if ( 'pattern' === $key ) {
 			return $value;
 		}
@@ -292,6 +296,41 @@ class Formii_Sanitizer {
 		}
 
 		return $value;
+	}
+
+	/**
+	 * 文字列から改行（CR・LF）を取り除く
+	 *
+	 * メールヘッダーに入れる値に使う。wp_mail は文字列のヘッダーを改行で分割するため、
+	 * 改行が残ると Bcc: などの任意のヘッダーを足せてしまう（#106）。
+	 *
+	 * @since  1.6.1
+	 * @param  mixed $value 値.
+	 * @return string 改行を取り除いた文字列
+	 */
+	public static function strip_line_breaks( $value ) {
+		return (string) preg_replace( '/[\r\n]+/', '', (string) $value );
+	}
+
+	/**
+	 * フォーム設定のキーが、メールヘッダー（差出人・宛先・件名）に入る値かを判定
+	 *
+	 * フラット構造（settings.autoReplyFromName など）と、
+	 * ネスト構造（emailNotification.adminEmail.to・emailNotification.autoReply.fromName など）の両方を対象にする。
+	 *
+	 * @since  1.6.1
+	 * @param  string $key        キー名.
+	 * @param  string $parent_key 親のキー名.
+	 * @return bool メールヘッダーに入る値なら true
+	 */
+	private static function is_mail_header_key( $key, $parent_key ) {
+		$flat_keys = array( 'adminEmail', 'autoReplyFromName', 'autoReplyFromEmail', 'autoReplySubject' );
+		if ( in_array( $key, $flat_keys, true ) ) {
+			return true;
+		}
+
+		$nested_keys = array( 'to', 'subject', 'fromName', 'fromEmail', 'replyTo' );
+		return in_array( $parent_key, array( 'adminEmail', 'autoReply' ), true ) && in_array( $key, $nested_keys, true );
 	}
 
 	/**

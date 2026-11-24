@@ -4,7 +4,7 @@ Tags: contact form, form builder, inquiry management, confirmation, japanese
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.6.0
+Stable tag: 1.6.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -162,6 +162,14 @@ Yes. Formii has been tested with PHP 8.0, 8.1, and 8.2.
 
 Yes. The plugin follows WCAG 2.1 AA guidelines — keyboard navigation, ARIA attributes, focus management, and sufficient color contrast are all implemented.
 
+= Where do I report security bugs found in this plugin? =
+
+Please report security bugs found in the source code of the Formii plugin through the [Patchstack Vulnerability Disclosure  Program](https://patchstack.com/database/vdp/0a2e4302-c82a-4d11-b1ef-31bc895e7398). The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
+
+= Can I contact the developers directly about a security issue? =
+
+Yes. Email security@spiraledge.jp. Please do not post security issues in the support forums.
+
 == Screenshots ==
 
 1. Form Builder — add fields with a click and drag them to reorder
@@ -171,6 +179,10 @@ Yes. The plugin follows WCAG 2.1 AA guidelines — keyboard navigation, ARIA att
 5. Settings — set the sender address and where notifications are sent
 
 == Changelog ==
+
+= 1.6.1 =
+* Security: line breaks are now removed from values used in email headers, such as the auto-reply sender name and address, the Reply-To address, recipients, and subjects. Previously, a line break in these settings could add extra headers to the email
+* Fixed: the sample data shown during the guided tours of the inquiry list and the form editor can now be translated
 
 = 1.6.0 =
 * Privacy: the IP address and User-Agent of submitters are no longer saved by default. To keep saving them, turn on "Sender technical information" in the Privacy section of the Basic Settings tab (Formii > Settings). Data saved before the update is kept and still shown in the inquiry details
@@ -230,6 +242,9 @@ Yes. The plugin follows WCAG 2.1 AA guidelines — keyboard navigation, ARIA att
 * Full GPL v2 license
 
 == Upgrade Notice ==
+
+= 1.6.1 =
+Security fix: removes line breaks from values used in email headers. Updating is recommended.
 
 = 1.6.0 =
 Submitter IP addresses and User-Agents are no longer saved by default. Turn on "Sender technical information" in Formii > Settings if you need them.

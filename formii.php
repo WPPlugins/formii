@@ -3,7 +3,7 @@
  * Plugin Name:       Formii
  * Plugin URI:        https://formii.net/
  * Description:       A contact form plugin with a drag-and-drop form builder, a confirmation screen, and built-in inquiry management. Includes optional fields for Japanese forms, such as furigana and a 47-prefecture address field.
- * Version:           1.6.0
+ * Version:           1.6.1
  * Requires at least: 6.6
  * Requires PHP:      8.0
  * Author:            SPIRALEDGE Inc.,
@@ -28,7 +28,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @since 1.0.0
  */
-define( 'FORMII_VERSION', '1.6.0' );
+define( 'FORMII_VERSION', '1.6.1' );
 
 /**
  * プラグインのルートディレクトリパス

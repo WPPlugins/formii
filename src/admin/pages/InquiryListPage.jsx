@@ -108,29 +108,38 @@ const readInitialFilters = ( search ) => {
 	};
 };
 
-/** ツアー中に問い合わせが0件の場合に一時表示するダミーデータ */
+/**
+ * ツアー中に問い合わせが0件の場合に一時表示するダミーデータ。
+ * 人名・メールアドレスも翻訳対象にし、サイトの言語に合った例を出す。
+ */
 const DUMMY_INQUIRIES = [
 	{
 		id: '__dummy_1',
-		form_name: 'お問い合わせフォーム',
-		name: '山田 太郎',
-		email: 'yamada@example.com',
+		form_name: __( 'Contact Form', 'formii' ),
+		/* translators: Sample sender name shown in the guided tour. */
+		name: __( 'John Smith', 'formii' ),
+		/* translators: Sample email address shown in the guided tour. */
+		email: __( 'john@example.com', 'formii' ),
 		status: 'unread',
 		created_at: '2026-07-01 09:00:00',
 	},
 	{
 		id: '__dummy_2',
-		form_name: 'お問い合わせフォーム',
-		name: '鈴木 花子',
-		email: 'suzuki@example.com',
+		form_name: __( 'Contact Form', 'formii' ),
+		/* translators: Sample sender name shown in the guided tour. */
+		name: __( 'Jane Doe', 'formii' ),
+		/* translators: Sample email address shown in the guided tour. */
+		email: __( 'jane@example.com', 'formii' ),
 		status: 'read',
 		created_at: '2026-07-02 14:30:00',
 	},
 	{
 		id: '__dummy_3',
-		form_name: 'お問い合わせフォーム',
-		name: '田中 一郎',
-		email: 'tanaka@example.com',
+		form_name: __( 'Contact Form', 'formii' ),
+		/* translators: Sample sender name shown in the guided tour. */
+		name: __( 'Michael Brown', 'formii' ),
+		/* translators: Sample email address shown in the guided tour. */
+		email: __( 'michael@example.com', 'formii' ),
 		status: 'read',
 		created_at: '2026-07-03 11:00:00',
 	},

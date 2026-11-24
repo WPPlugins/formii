@@ -219,9 +219,9 @@ class Formii_Email_Notification {
 		$form_name = isset( $form_config['form_name'] ) ? $form_config['form_name'] : __( 'Contact', 'formii' );
 		$subject   = self::get_admin_subject( $form_config, $form_name );
 
-		// 送信者情報
-		$sender_name  = isset( $submission_data['sender_name'] ) ? $submission_data['sender_name'] : '';
-		$sender_email = isset( $submission_data['sender_email'] ) ? $submission_data['sender_email'] : '';
+		// 送信者情報（Reply-To に入れるため改行を取り除く）
+		$sender_name  = isset( $submission_data['sender_name'] ) ? Formii_Sanitizer::strip_line_breaks( $submission_data['sender_name'] ) : '';
+		$sender_email = isset( $submission_data['sender_email'] ) ? Formii_Sanitizer::strip_line_breaks( $submission_data['sender_email'] ) : '';
 
 		// メール本文を構築（HTML とプレーンテキスト代替の両方）
 		$body = self::build_admin_email_body( $inquiry_id, $form_id, $form_name, $submission_data );
@@ -242,6 +242,12 @@ class Formii_Email_Notification {
 		$subject = apply_filters( 'formii_admin_notification_subject', $subject, $inquiry_id, $form_id );
 		$body    = apply_filters( 'formii_admin_notification_body', $body, $inquiry_id, $form_id, $submission_data );
 		$headers = apply_filters( 'formii_admin_notification_headers', $headers, $inquiry_id, $form_id );
+
+		// 宛先・件名はヘッダーに入るため、フィルター後に改行を取り除く（#106）。
+		if ( is_string( $admin_email ) ) {
+			$admin_email = Formii_Sanitizer::strip_line_breaks( $admin_email );
+		}
+		$subject = Formii_Sanitizer::strip_line_breaks( $subject );
 
 		// プレーンテキスト代替も同じフィルターで拡張可能にする。
 		$text = apply_filters( 'formii_admin_notification_text', $text, $inquiry_id, $form_id, $submission_data );
@@ -683,9 +689,9 @@ class Formii_Email_Notification {
 		$body = self::build_auto_reply_body( $inquiry_id, $form_id, $submission_data, $form_config, $auto_reply_config );
 		$text = self::build_auto_reply_text( $inquiry_id, $form_id, $submission_data, $form_config, $auto_reply_config );
 
-		// 送信者情報
-		$from_name  = self::get_auto_reply_from_name( $auto_reply_config );
-		$from_email = self::get_auto_reply_from_email( $auto_reply_config );
+		// 送信者情報（From ヘッダーに入れるため改行を取り除く。#106）
+		$from_name  = Formii_Sanitizer::strip_line_breaks( self::get_auto_reply_from_name( $auto_reply_config ) );
+		$from_email = Formii_Sanitizer::strip_line_breaks( self::get_auto_reply_from_email( $auto_reply_config ) );
 
 		// メールヘッダー
 		$headers = array(
@@ -700,6 +706,9 @@ class Formii_Email_Notification {
 		$subject = apply_filters( 'formii_auto_reply_subject', $subject, $inquiry_id, $form_id );
 		$body    = apply_filters( 'formii_auto_reply_body', $body, $inquiry_id, $form_id, $submission_data );
 		$headers = apply_filters( 'formii_auto_reply_headers', $headers, $inquiry_id, $form_id );
+
+		// 件名はヘッダーに入るため、フィルター後に改行を取り除く（#106）。
+		$subject = Formii_Sanitizer::strip_line_breaks( $subject );
 
 		// プレーンテキスト代替も同じフィルターで拡張可能にする。
 		$text = apply_filters( 'formii_auto_reply_text', $text, $inquiry_id, $form_id, $submission_data );
