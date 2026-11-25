@@ -87,11 +87,14 @@ class Formii_Shortcode {
 		}
 
 		// フォームが公開されていない場合
+		$draft_notice = '';
 		if ( isset( $form->status ) && $form->status !== 'published' ) {
 			// 管理者のみ下書きフォームを表示
 			if ( ! current_user_can( 'manage_options' ) ) {
 				return $this->render_error( __( 'This form is not currently published.', 'formii' ) );
 			}
+			// 管理者には見えるため、公開し忘れに気づけるよう注意を添える。
+			$draft_notice = $this->render_draft_notice( $form_id );
 		}
 
 		// フォーム設定をパース
@@ -111,18 +114,50 @@ class Formii_Shortcode {
 			// 最後の1枠が埋まった送信のリダイレクト先は、すでに受付終了になっている。
 			// 送信は成功しているため、締め切りの文言ではなく完了メッセージを見せる。
 			if ( is_array( $result ) && isset( $result['type'] ) && 'success' === $result['type'] ) {
-				return $this->render_success_html(
+				return $draft_notice . $this->render_success_html(
 					$form_id,
 					isset( $result['message'] ) ? (string) $result['message'] : '',
 					isset( $result['notice'] ) ? (string) $result['notice'] : ''
 				);
 			}
 			$not_sent = is_array( $result ) && isset( $result['code'] ) && 'form_closed' === $result['code'];
-			return Formii_Form_Availability::render_closed_html( $form_id, $availability, $not_sent );
+			return $draft_notice . Formii_Form_Availability::render_closed_html( $form_id, $availability, $not_sent );
 		}
 
 		// フォームをレンダリング
-		return $this->render_form_html( $form_id, $form->form_name, $form_config );
+		return $draft_notice . $this->render_form_html( $form_id, $form->form_name, $form_config );
+	}
+
+	/**
+	 * 下書きのフォームを管理者が見たときの注意を組み立てる
+	 *
+	 * 訪問者には出さない（呼び出し側で manage_options を確認済み）。
+	 * 編集画面の「公開ステータス」で公開に切り替えられるため、そこへのリンクを添える。
+	 *
+	 * @since  1.7.0
+	 * @access private
+	 * @param  int $form_id フォームID.
+	 * @return string 注意のHTML
+	 */
+	private function render_draft_notice( $form_id ) {
+		$this->enqueue_public_style();
+
+		$edit_url = add_query_arg(
+			array(
+				'page'    => 'formii-form-builder',
+				'action'  => 'edit',
+				'form_id' => absint( $form_id ),
+			),
+			admin_url( 'admin.php' )
+		);
+
+		return '<div class="formii-draft-notice" role="note">'
+			. '<p class="formii-draft-notice__text">'
+			. esc_html__( 'This form is a draft, so visitors cannot see it.', 'formii' )
+			. ' <a href="' . esc_url( $edit_url ) . '">' . esc_html__( 'Publish it in the form editor', 'formii' ) . '</a>'
+			. '</p>'
+			. '<p class="formii-draft-notice__meta">' . esc_html__( 'Only administrators can see this notice.', 'formii' ) . '</p>'
+			. '</div>';
 	}
 
 	/**

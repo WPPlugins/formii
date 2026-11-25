@@ -270,6 +270,122 @@ class Formii_Admin {
 	}
 
 	/**
+	 * 最初のフォーム作成の案内を閉じたかを記録するユーザーメタのキー
+	 *
+	 * @since 1.7.0
+	 * @var   string
+	 */
+	const ONBOARDING_DISMISSED_META = 'formii_onboarding_notice_dismissed';
+
+	/**
+	 * 案内を閉じる admin-post のアクション名（Nonce のアクション名も兼ねる）
+	 *
+	 * @since 1.7.0
+	 * @var   string
+	 */
+	const ONBOARDING_DISMISS_ACTION = 'formii_dismiss_onboarding_notice';
+
+	/**
+	 * プラグイン一覧の Formii の行に「フォームを作成」のリンクを足す
+	 *
+	 * @since  1.7.0
+	 * @param  array $links 既存のリンク（「無効化」など）.
+	 * @return array
+	 */
+	public function add_plugin_action_links( $links ) {
+		if ( ! current_user_can( 'manage_options' ) || ! is_array( $links ) ) {
+			return $links;
+		}
+
+		$create_link = sprintf(
+			'<a href="%s">%s</a>',
+			esc_url( admin_url( 'admin.php?page=formii-form-builder' ) ),
+			esc_html__( 'Create Form', 'formii' )
+		);
+
+		array_unshift( $links, $create_link );
+		return $links;
+	}
+
+	/**
+	 * フォームが 0 件の間、管理画面に最初のフォーム作成の案内を出す
+	 *
+	 * 一度閉じたユーザーには二度と出さない。Formii の自前画面には作成の導線が
+	 * あるため、そこでは出さない。
+	 *
+	 * @since 1.7.0
+	 */
+	public function maybe_render_onboarding_notice() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		if ( get_user_meta( get_current_user_id(), self::ONBOARDING_DISMISSED_META, true ) ) {
+			return;
+		}
+
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( $screen && false !== strpos( (string) $screen->id, 'formii' ) ) {
+			return;
+		}
+
+		if ( $this->count_forms() > 0 ) {
+			return;
+		}
+
+		$create_url  = admin_url( 'admin.php?page=formii-form-builder' );
+		$dismiss_url = wp_nonce_url(
+			add_query_arg( 'action', self::ONBOARDING_DISMISS_ACTION, admin_url( 'admin-post.php' ) ),
+			self::ONBOARDING_DISMISS_ACTION
+		);
+		?>
+		<div class="notice notice-info formii-onboarding-notice">
+			<p>
+				<strong><?php esc_html_e( 'Formii is ready.', 'formii' ); ?></strong>
+				<?php esc_html_e( 'Create your first form, then paste its shortcode into a page.', 'formii' ); ?>
+			</p>
+			<p>
+				<a href="<?php echo esc_url( $create_url ); ?>" class="button button-primary"><?php esc_html_e( 'Create Form', 'formii' ); ?></a>
+				<a href="<?php echo esc_url( $dismiss_url ); ?>" class="button-link" style="margin-left: 12px;"><?php esc_html_e( 'Dismiss', 'formii' ); ?></a>
+			</p>
+		</div>
+		<?php
+	}
+
+	/**
+	 * 最初のフォーム作成の案内を閉じる（admin-post.php のハンドラー）
+	 *
+	 * @since 1.7.0
+	 */
+	public function handle_dismiss_onboarding_notice() {
+		check_admin_referer( self::ONBOARDING_DISMISS_ACTION );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You do not have permission.', 'formii' ), 403 );
+		}
+
+		update_user_meta( get_current_user_id(), self::ONBOARDING_DISMISSED_META, 1 );
+
+		wp_safe_redirect( wp_get_referer() ? wp_get_referer() : admin_url() );
+		exit;
+	}
+
+	/**
+	 * 削除されていないフォームの件数を返す
+	 *
+	 * @since  1.7.0
+	 * @access private
+	 * @return int
+	 */
+	private function count_forms() {
+		global $wpdb;
+
+		$table_name = $wpdb->prefix . 'formii_forms';
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- テーブル名は接頭辞と固定値のみ。管理画面で1回だけ数える。
+		return (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$table_name} WHERE deleted_at IS NULL" );
+	}
+
+	/**
 	 * 管理画面メニューを追加
 	 *
 	 * @since 1.0.0

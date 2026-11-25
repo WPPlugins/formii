@@ -4,7 +4,7 @@ Tags: contact form, form builder, inquiry management, confirmation, japanese
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.6.1
+Stable tag: 1.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -180,6 +180,12 @@ Yes. Email security@spiraledge.jp. Please do not post security issues in the sup
 
 == Changelog ==
 
+= 1.7.0 =
+* New: the Formii row on the Plugins screen has a "Create Form" link
+* New: while there are no forms, admin screens show a notice that links to the form builder. Each administrator can dismiss it, and it is not shown on Formii's own screens
+* Improved: when an administrator views a page that shows a draft form, a notice above the form says that visitors cannot see it and links to the form editor. Visitors do not see the notice
+* Added: FAQ entries on how to report security issues
+
 = 1.6.1 =
 * Security: line breaks are now removed from values used in email headers, such as the auto-reply sender name and address, the Reply-To address, recipients, and subjects. Previously, a line break in these settings could add extra headers to the email
 * Fixed: the sample data shown during the guided tours of the inquiry list and the form editor can now be translated
@@ -242,6 +248,9 @@ Yes. Email security@spiraledge.jp. Please do not post security issues in the sup
 * Full GPL v2 license
 
 == Upgrade Notice ==
+
+= 1.7.0 =
+Shows administrators a notice on pages with a draft form, and adds a "Create Form" link to the Plugins screen.
 
 = 1.6.1 =
 Security fix: removes line breaks from values used in email headers. Updating is recommended.

@@ -122,6 +122,33 @@
 	font-size: 14px;
 }
 
+/* 下書きのフォームを管理者が見たときの注意（訪問者には出ない）。
+ * テーマの見た目に溶け込むよう、色と余白だけを指定し、文字の大きさと書体はテーマに任せる。 */
+.formii-draft-notice {
+	margin: 0 0 1em;
+	padding: 10px 14px;
+	border: 1px solid #f0c36d;
+	border-left-width: 4px;
+	border-radius: 4px;
+	background-color: #fff8e5;
+	color: #3c2a00;
+	line-height: 1.6;
+}
+
+.formii-draft-notice p {
+	margin: 0;
+}
+
+.formii-draft-notice a {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.formii-draft-notice__meta {
+	font-size: 0.875em;
+	opacity: 0.8;
+}
+
 /* 受付期間外・定員到達時にフォームの代わりに出す文言（Formii Pro の受付期間・定員） */
 .formii-form-closed {
 	padding: 20px 24px;

@@ -138,6 +138,11 @@ class Formii {
 		add_action( 'admin_enqueue_scripts', array( $plugin_admin, 'enqueue_styles' ) );
 		add_action( 'admin_enqueue_scripts', array( $plugin_admin, 'enqueue_scripts' ) );
 		add_action( 'admin_menu', array( $plugin_admin, 'add_admin_menu' ) );
+
+		// 有効化後の入口（プラグイン一覧のリンクと、フォームが 0 件の間の案内）.
+		add_filter( 'plugin_action_links_' . FORMII_PLUGIN_BASENAME, array( $plugin_admin, 'add_plugin_action_links' ) );
+		add_action( 'admin_notices', array( $plugin_admin, 'maybe_render_onboarding_notice' ) );
+		add_action( 'admin_post_' . Formii_Admin::ONBOARDING_DISMISS_ACTION, array( $plugin_admin, 'handle_dismiss_onboarding_notice' ) );
 	}
 
 	/**
