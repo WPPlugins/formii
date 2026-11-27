@@ -154,7 +154,7 @@ class Formii_Email_Notification {
 	 * @param int $form_id フォームID
 	 * @return array フォーム設定
 	 */
-	private static function get_form_config( $form_id ) {
+	public static function get_form_config( $form_id ) {
 		global $wpdb;
 
 		$table_name = $wpdb->prefix . 'formii_forms';
@@ -186,7 +186,7 @@ class Formii_Email_Notification {
 	 * @param array $form_config フォーム設定
 	 * @return bool 自動返信が有効な場合はtrue
 	 */
-	private static function is_auto_reply_enabled( $form_config ) {
+	public static function is_auto_reply_enabled( $form_config ) {
 		// フラット構造（settings.enableAutoReply）を優先
 		if ( isset( $form_config['settings']['enableAutoReply'] ) ) {
 			return (bool) $form_config['settings']['enableAutoReply'];
@@ -892,7 +892,7 @@ class Formii_Email_Notification {
 	 * @param array $form_config フォーム設定
 	 * @return array 自動返信設定
 	 */
-	private static function get_auto_reply_config( $form_config ) {
+	public static function get_auto_reply_config( $form_config ) {
 		$settings = isset( $form_config['settings'] ) ? $form_config['settings'] : array();
 
 		// フラット構造から設定を構築
@@ -939,7 +939,7 @@ class Formii_Email_Notification {
 	 * @param array $form_config       フォーム設定
 	 * @return string 件名
 	 */
-	private static function get_auto_reply_subject( $auto_reply_config, $form_config ) {
+	public static function get_auto_reply_subject( $auto_reply_config, $form_config ) {
 		if ( ! empty( $auto_reply_config['subject'] ) ) {
 			$subject   = $auto_reply_config['subject'];
 			$form_name = isset( $form_config['form_name'] ) ? $form_config['form_name'] : '';
@@ -970,7 +970,7 @@ class Formii_Email_Notification {
 	 * @param array $auto_reply_config 自動返信設定
 	 * @return string 送信者名
 	 */
-	private static function get_auto_reply_from_name( $auto_reply_config ) {
+	public static function get_auto_reply_from_name( $auto_reply_config ) {
 		if ( ! empty( $auto_reply_config['fromName'] ) ) {
 			return $auto_reply_config['fromName'];
 		}
@@ -992,7 +992,7 @@ class Formii_Email_Notification {
 	 * @param array $auto_reply_config 自動返信設定
 	 * @return string 送信元メールアドレス
 	 */
-	private static function get_auto_reply_from_email( $auto_reply_config ) {
+	public static function get_auto_reply_from_email( $auto_reply_config ) {
 		if ( ! empty( $auto_reply_config['fromEmail'] ) ) {
 			return $auto_reply_config['fromEmail'];
 		}
@@ -1288,7 +1288,7 @@ class Formii_Email_Notification {
 	 * @param int    $inquiry_id      問い合わせ ID.
 	 * @return string 置換後テキスト（生）.
 	 */
-	private static function apply_auto_reply_placeholders( $template, $submission_data, $form_name, $site_name, $inquiry_id ) {
+	public static function apply_auto_reply_placeholders( $template, $submission_data, $form_name, $site_name, $inquiry_id ) {
 		$inquiry_data     = isset( $submission_data['inquiry_data'] ) ? $submission_data['inquiry_data'] : array();
 		$raw_sender_name  = isset( $submission_data['sender_name'] ) ? (string) $submission_data['sender_name'] : '';
 		$raw_sender_email = isset( $submission_data['sender_email'] ) ? (string) $submission_data['sender_email'] : '';

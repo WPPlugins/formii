@@ -324,7 +324,7 @@ class Formii_Privacy {
 			. esc_html__( 'Your inquiries are kept until the site administrators delete them. You can request an export or erasure of the inquiries linked to your email address.', 'formii' )
 			. '</p>'
 			. '<p>'
-			. esc_html__( 'When an erasure request is carried out, the inquiries linked to your email address are deleted, including any attachments and notes.', 'formii' )
+			. esc_html__( 'When an erasure request is carried out, the inquiries linked to your email address are deleted, including any attachments, notes and replies sent to you.', 'formii' )
 			. '</p>';
 
 		wp_add_privacy_policy_content( 'Formii', wp_kses_post( $content ) );

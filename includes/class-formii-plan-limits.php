@@ -48,6 +48,7 @@ class Formii_Plan_Limits {
 	const FEATURE_PAGE_EMBED           = 'page_embed';
 	const FEATURE_DASHBOARD_WIDGET     = 'dashboard_widget';
 	const FEATURE_INQUIRY_ACCESS       = 'inquiry_access';
+	const FEATURE_INQUIRY_REPLY        = 'inquiry_reply';
 
 	/**
 	 * プラン別機能フラグ（true = 利用可能）.
@@ -85,6 +86,9 @@ class Formii_Plan_Limits {
 		// 問い合わせ担当者の権限（管理者以外のユーザーへ問い合わせ対応の権限を割り当てる）はビジネスのみの Pro 機能。
 		// 割り当ての保存と付与は Formii Pro が行う。
 		self::FEATURE_INQUIRY_ACCESS       => array( self::PLAN_BUSINESS ),
+		// 管理画面からの返信（問い合わせ詳細から問い合わせ者へメールを送り、履歴を残す）はビジネスのみの Pro 機能。
+		// 送信と履歴の保存は Formii Pro の Formii_Pro_Inquiry_Reply が行う。
+		self::FEATURE_INQUIRY_REPLY        => array( self::PLAN_BUSINESS ),
 		// ページ挿入（フォーム編集画面から固定ページへショートコードを足す）はパーソナル以上の Pro 機能。
 		// 処理は Formii Pro の Formii_Pro_Page_Embed_Controller が行う。
 		self::FEATURE_PAGE_EMBED           => array( self::PLAN_PERSONAL, self::PLAN_SMALL_BUSINESS, self::PLAN_BUSINESS ),

@@ -4,7 +4,7 @@ Tags: contact form, form builder, inquiry management, confirmation, japanese
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.7.0
+Stable tag: 1.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -96,7 +96,7 @@ It shows a notice only when it is needed — for example, when the auto-reply em
 
 = Formii Pro =
 
-Formii Pro is a separate add-on that will be available from https://formii.net/ (coming soon). It adds team workflow and extra field types on top of the free plugin: inquiry status tracking for your team (in progress / completed / spam, plus custom statuses), starred inquiries, advanced field types (date/time, number, rating, confirmation, section, hidden, file upload), internal memos, bulk operations, CSV export (UTF-8 & Shift_JIS), postal-code address auto-fill, furigana auto-fill, adding forms to pages and posts from the form editor, spam protection (reCAPTCHA v3, honeypot, rate limiting), submission periods and capacity limits, inquiry retention (automatic deletion of old inquiries), and conditional logic. Formii Pro is optional — the free plugin above works fully on its own, with no limit on the number of forms.
+Formii Pro is a separate add-on that will be available from https://formii.net/ (coming soon). It adds team workflow and extra field types on top of the free plugin: inquiry status tracking for your team (in progress / completed / spam, plus custom statuses), starred inquiries, advanced field types (date/time, number, rating, confirmation, section, hidden, file upload), internal memos, replying to inquiries by email from the admin screen with a reply history, bulk operations, CSV export (UTF-8 & Shift_JIS), postal-code address auto-fill, furigana auto-fill, adding forms to pages and posts from the form editor, spam protection (reCAPTCHA v3, honeypot, rate limiting), submission periods and capacity limits, inquiry retention (automatic deletion of old inquiries), and conditional logic. Formii Pro is optional — the free plugin above works fully on its own, with no limit on the number of forms.
 
 = External Services =
 
@@ -180,6 +180,11 @@ Yes. Email security@spiraledge.jp. Please do not post security issues in the sup
 
 == Changelog ==
 
+= 1.8.0 =
+* New: the plan definitions include replying to inquiries from the admin screen, a Formii Pro feature for the Business plan
+* New: extensions can reuse the auto-reply placeholders and sender settings. Several `Formii_Email_Notification` methods are now public
+* Improved: the suggested privacy policy text now says that replies sent to the submitter are also deleted when an erasure request is carried out
+
 = 1.7.0 =
 * New: the Formii row on the Plugins screen has a "Create Form" link
 * New: while there are no forms, admin screens show a notice that links to the form builder. Each administrator can dismiss it, and it is not shown on Formii's own screens
@@ -248,6 +253,9 @@ Yes. Email security@spiraledge.jp. Please do not post security issues in the sup
 * Full GPL v2 license
 
 == Upgrade Notice ==
+
+= 1.8.0 =
+Prepares the free plugin for replying to inquiries from the admin screen in Formii Pro. No changes to your forms are needed.
 
 = 1.7.0 =
 Shows administrators a notice on pages with a draft form, and adds a "Create Form" link to the Plugins screen.

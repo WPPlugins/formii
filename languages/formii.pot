@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Formii 1.6.1\n"
+"Project-Id-Version: Formii 1.7.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/formii\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-24T18:21:47+00:00\n"
+"POT-Creation-Date: 2026-11-26T06:15:37+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.9.0\n"
 "X-Domain: formii\n"
@@ -125,7 +125,7 @@ msgid "Loading..."
 msgstr ""
 
 #: admin/partials/pro-page-display.php:29
-#: includes/class-formii-plan-limits.php:265
+#: includes/class-formii-plan-limits.php:269
 msgid "Personal"
 msgstr ""
 
@@ -186,7 +186,7 @@ msgid "Flag key inquiries and filter your list by starred items."
 msgstr ""
 
 #: admin/partials/pro-page-display.php:70
-#: includes/class-formii-plan-limits.php:266
+#: includes/class-formii-plan-limits.php:270
 msgid "Small Business"
 msgstr ""
 
@@ -243,7 +243,7 @@ msgid "Close forms automatically by date or once a set number of entries arrive.
 msgstr ""
 
 #: admin/partials/pro-page-display.php:107
-#: includes/class-formii-plan-limits.php:267
+#: includes/class-formii-plan-limits.php:271
 msgid "Business"
 msgstr ""
 
@@ -646,8 +646,8 @@ msgstr ""
 msgid "You do not have permission to perform this action."
 msgstr ""
 
-#: includes/class-formii-plan-limits.php:264
-#: includes/class-formii-plan-limits.php:269
+#: includes/class-formii-plan-limits.php:268
+#: includes/class-formii-plan-limits.php:273
 msgid "Free"
 msgstr ""
 
@@ -709,7 +709,7 @@ msgid "Your inquiries are kept until the site administrators delete them. You ca
 msgstr ""
 
 #: includes/class-formii-privacy.php:327
-msgid "When an erasure request is carried out, the inquiries linked to your email address are deleted, including any attachments and notes."
+msgid "When an erasure request is carried out, the inquiries linked to your email address are deleted, including any attachments, notes and replies sent to you."
 msgstr ""
 
 #: includes/class-formii-rest-api.php:208
