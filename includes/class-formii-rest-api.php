@@ -447,7 +447,7 @@ class Formii_REST_API {
 								esc_html( $field_type )
 							),
 							'code'     => 'field_type_not_allowed',
-							'salesUrl' => defined( 'FORMII_SALES_URL' ) ? FORMII_SALES_URL : '',
+							'salesUrl' => formii_get_sales_url(),
 						),
 						403
 					);
@@ -706,7 +706,7 @@ class Formii_REST_API {
 									esc_html( $field_type )
 								),
 								'code'     => 'field_type_not_allowed',
-								'salesUrl' => defined( 'FORMII_SALES_URL' ) ? FORMII_SALES_URL : '',
+								'salesUrl' => formii_get_sales_url(),
 							),
 							403
 						);

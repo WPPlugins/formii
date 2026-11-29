@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$formii_sales_url = defined( 'FORMII_SALES_URL' ) ? FORMII_SALES_URL : 'https://formii.net/';
+$formii_sales_url = formii_get_sales_url();
 
 /*
  * プランのティア構成。上位プランは下位を内包する。各ティアは「ターゲット層

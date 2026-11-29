@@ -2,19 +2,20 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Formii 1.7.0\n"
+"Project-Id-Version: Formii 1.9.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/formii\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-26T06:15:37+00:00\n"
+"POT-Creation-Date: 2026-11-29T08:31:13+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.9.0\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: formii\n"
 
 #. Plugin Name of the plugin
+#: formii.php
 #: admin/class-formii-admin.php:396
 #: build/admin/form-builder.js:1
 #: build/admin/inquiry-list.js:18
@@ -26,18 +27,22 @@ msgid "Formii"
 msgstr ""
 
 #. Plugin URI of the plugin
+#: formii.php
 msgid "https://formii.net/"
 msgstr ""
 
 #. Description of the plugin
+#: formii.php
 msgid "A contact form plugin with a drag-and-drop form builder, a confirmation screen, and built-in inquiry management. Includes optional fields for Japanese forms, such as furigana and a 47-prefecture address field."
 msgstr ""
 
 #. Author of the plugin
+#: formii.php
 msgid "SPIRALEDGE Inc.,"
 msgstr ""
 
 #. Author URI of the plugin
+#: formii.php
 msgid "https://spiraledge.jp"
 msgstr ""
 
@@ -334,6 +339,7 @@ msgstr ""
 
 #. translators: %s: フォーム名
 #: includes/class-formii-email-notification.php:322
+#, php-format
 msgid "[%s] New inquiry received"
 msgstr ""
 
@@ -345,6 +351,7 @@ msgstr ""
 #. translators: %s: form name
 #: includes/class-formii-email-notification.php:399
 #: includes/class-formii-email-notification.php:609
+#, php-format
 msgid "An inquiry was submitted from the form \"%s\"."
 msgstr ""
 
@@ -414,6 +421,7 @@ msgstr ""
 #. translators: %s: 送信者名
 #: includes/class-formii-email-notification.php:1064
 #: includes/class-formii-email-notification.php:1202
+#, php-format
 msgid "Dear %s"
 msgstr ""
 
@@ -455,6 +463,7 @@ msgstr ""
 #. translators: %s: Formii のリンク
 #: includes/class-formii-email-notification.php:1151
 #: includes/class-formii-email-notification.php:1246
+#, php-format
 msgid "Powered by %s"
 msgstr ""
 
@@ -576,32 +585,37 @@ msgstr ""
 #: includes/class-formii-form-handler.php:803
 #: includes/class-formii-form-handler.php:839
 #: includes/class-formii-form-handler.php:903
+#, php-format
 msgid "%s is required."
 msgstr ""
 
 #. translators: %s: フィールド名
 #: includes/class-formii-form-handler.php:637
 #: includes/class-formii-form-handler.php:954
+#, php-format
 msgid "%s contains an invalid selection."
 msgstr ""
 
 #: includes/class-formii-form-handler.php:644
-#: includes/class-formii-validator.php:298
+#: includes/class-formii-validator.php:303
 msgid "Please enter a valid postal code (e.g. 123-4567)"
 msgstr ""
 
 #. translators: %s: フィールド名
 #: includes/class-formii-form-handler.php:688
+#, php-format
 msgid "Please enter %s in full-width hiragana."
 msgstr ""
 
 #. translators: %s: フィールド名
 #: includes/class-formii-form-handler.php:690
+#, php-format
 msgid "Please enter %s in full-width katakana."
 msgstr ""
 
 #. translators: %s: フィールド名
 #: includes/class-formii-form-handler.php:740
+#, php-format
 msgid "Please enter a valid date for %s."
 msgstr ""
 
@@ -609,11 +623,13 @@ msgstr ""
 #: includes/class-formii-form-handler.php:808
 #: includes/class-formii-form-handler.php:1014
 #: includes/class-formii-form-handler.php:1028
+#, php-format
 msgid "%s format is invalid."
 msgstr ""
 
 #. translators: %s: フィールド名
 #: includes/class-formii-form-handler.php:890
+#, php-format
 msgid "%s does not match the confirmation input."
 msgstr ""
 
@@ -628,17 +644,19 @@ msgstr ""
 #. translators: %s: フィールド名
 #: includes/class-formii-form-handler.php:1046
 #: includes/class-formii-form-handler.php:1061
+#, php-format
 msgid "Please enter a valid phone number for %s."
 msgstr ""
 
 #. translators: %s: フィールド名
 #: includes/class-formii-form-handler.php:1074
+#, php-format
 msgid "Please enter a number for %s."
 msgstr ""
 
 #: includes/class-formii-form-handler.php:1160
 #: includes/class-formii-shortcode.php:476
-#: includes/class-formii-validator.php:324
+#: includes/class-formii-validator.php:329
 msgid "Invalid input format"
 msgstr ""
 
@@ -740,6 +758,7 @@ msgstr ""
 #. translators: %s: フィールドタイプ名
 #: includes/class-formii-rest-api.php:446
 #: includes/class-formii-rest-api.php:705
+#, php-format
 msgid "Field type \"%s\" is not available in your current plan. Please upgrade to use this field."
 msgstr ""
 
@@ -823,7 +842,7 @@ msgid "Settings data is empty"
 msgstr ""
 
 #: includes/class-formii-rest-api.php:1334
-#: includes/class-formii-validator.php:292
+#: includes/class-formii-validator.php:297
 #: build/admin/form-builder.js:1
 #: build/admin/settings.js:1
 #: src/admin/data/createField.js:55
@@ -929,11 +948,12 @@ msgstr ""
 
 #. translators: date format for the birthdate confirmation — %y = year, %m = month, %d = day.
 #: includes/class-formii-shortcode.php:469
+#, php-format
 msgid "%y-%m-%d"
 msgstr ""
 
 #: includes/class-formii-shortcode.php:471
-#: includes/class-formii-validator.php:286
+#: includes/class-formii-validator.php:291
 msgid "This field is required"
 msgstr ""
 
@@ -968,21 +988,25 @@ msgstr ""
 
 #. translators: %s: 最小値
 #: includes/class-formii-shortcode.php:485
+#, php-format
 msgid "Please enter a number greater than or equal to %s"
 msgstr ""
 
 #. translators: %s: 最大値
 #: includes/class-formii-shortcode.php:487
+#, php-format
 msgid "Please enter a number less than or equal to %s"
 msgstr ""
 
 #. translators: %s: 選べる最初の日付
 #: includes/class-formii-shortcode.php:489
+#, php-format
 msgid "Please enter a date on or after %s"
 msgstr ""
 
 #. translators: %s: 選べる最後の日付
 #: includes/class-formii-shortcode.php:491
+#, php-format
 msgid "Please enter a date on or before %s"
 msgstr ""
 
@@ -992,18 +1016,21 @@ msgstr ""
 
 #. translators: %d: 最小文字数
 #: includes/class-formii-shortcode.php:494
-#: includes/class-formii-validator.php:311
+#: includes/class-formii-validator.php:316
+#, php-format
 msgid "Please enter at least %d characters"
 msgstr ""
 
 #. translators: %d: 最大文字数
 #: includes/class-formii-shortcode.php:496
-#: includes/class-formii-validator.php:318
+#: includes/class-formii-validator.php:323
+#, php-format
 msgid "Please enter no more than %d characters"
 msgstr ""
 
 #. translators: %d: 最大ファイルサイズ（MB）
 #: includes/class-formii-shortcode.php:498
+#, php-format
 msgid "File size must be less than %dMB."
 msgstr ""
 
@@ -1018,6 +1045,7 @@ msgstr ""
 #. translators: %s: 有効なタイプのリスト
 #: includes/class-formii-thanks-page-settings.php:92
 #: includes/class-formii-thanks-page-settings.php:113
+#, php-format
 msgid "Invalid thanks page type. Valid values: %s"
 msgstr ""
 
@@ -1033,11 +1061,11 @@ msgstr ""
 msgid "Failed to update database."
 msgstr ""
 
-#: includes/class-formii-validator.php:304
+#: includes/class-formii-validator.php:309
 msgid "Please enter a valid phone number"
 msgstr ""
 
-#: includes/class-formii-validator.php:331
+#: includes/class-formii-validator.php:336
 msgid "You must agree to the terms to proceed"
 msgstr ""
 
@@ -1382,6 +1410,7 @@ msgstr ""
 
 #. translators: %s: field label of the email confirmation field.
 #: public/partials/form-display.php:806
+#, php-format
 msgid "%s (confirmation)"
 msgstr ""
 
@@ -1779,6 +1808,7 @@ msgstr ""
 #. translators: %d = form count
 #: build/admin/form-builder.js:2
 #: src/admin/pages/FormBuilderPage.jsx:626
+#, js-format
 msgid "%d form(s)"
 msgstr ""
 
@@ -1874,6 +1904,7 @@ msgstr ""
 #. translators: %s = 削除するフォーム名
 #: build/admin/form-builder.js:3
 #: src/admin/pages/FormBuilderPage.jsx:821
+#, js-format
 msgid "Are you sure you want to delete \"%s\"? This action cannot be undone. Inquiries submitted through this form will be retained, but will be marked as \"(Deleted)\"."
 msgstr ""
 
@@ -2098,6 +2129,7 @@ msgstr ""
 #. translators: %s = フィールドの名称
 #: build/admin/form-builder.js:4
 #: src/admin/components/FormBuilder/FieldPalette.jsx:75
+#, js-format
 msgid "Add field: %s"
 msgstr ""
 
@@ -3094,6 +3126,7 @@ msgstr ""
 #. translators: %d: 削除された添付ファイル数
 #: build/admin/inquiry-list.js:2
 #: src/admin/components/InquiryDetailModal.jsx:456
+#, js-format
 msgid "%d attachment(s) were automatically deleted after the retention period."
 msgstr ""
 
@@ -3170,6 +3203,7 @@ msgstr ""
 #. translators: %d = number of selected items
 #: build/admin/inquiry-list.js:3
 #: src/admin/components/InquiryList/BulkActions.jsx:55
+#, js-format
 msgid "%d selected"
 msgstr ""
 
@@ -3257,18 +3291,21 @@ msgstr ""
 #. translators: %d = number of matching inquiries
 #: build/admin/inquiry-list.js:16
 #: src/admin/pages/InquiryListPage.jsx:654
+#, js-format
 msgid "%d results"
 msgstr ""
 
 #. translators: 1: first item number, 2: last item number, 3: total item count
 #: build/admin/inquiry-list.js:17
 #: src/admin/pages/InquiryListPage.jsx:659
+#, js-format
 msgid "Showing %1$d–%2$d of %3$d"
 msgstr ""
 
 #. translators: %s = search keyword
 #: build/admin/inquiry-list.js:18
 #: src/admin/pages/InquiryListPage.jsx:689
+#, js-format
 msgid "“%s”"
 msgstr ""
 
@@ -3396,6 +3433,7 @@ msgstr ""
 #. translators: %s: 送信者名
 #: build/admin/inquiry-list.js:19
 #: src/admin/pages/InquiryListPage.jsx:1342
+#, js-format
 msgid "Delete the inquiry from \"%s\"? This cannot be undone."
 msgstr ""
 

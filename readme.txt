@@ -4,7 +4,7 @@ Tags: contact form, form builder, inquiry management, confirmation, japanese
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.8.0
+Stable tag: 1.9.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -180,6 +180,10 @@ Yes. Email security@spiraledge.jp. Please do not post security issues in the sup
 
 == Changelog ==
 
+= 1.9.0 =
+* Improved: links to Formii Pro go to the Japanese pricing page when the site language is Japanese, and to the English pricing page otherwise. Use the `formii_sales_url` filter or the `FORMII_SALES_URL` constant to change the destination
+* Fixed: a multi-line text field that passed the browser's character limit could be rejected after submission, because the server counted each line break as two characters. Line breaks now count as one character on both sides
+
 = 1.8.0 =
 * New: the plan definitions include replying to inquiries from the admin screen, a Formii Pro feature for the Business plan
 * New: extensions can reuse the auto-reply placeholders and sender settings. Several `Formii_Email_Notification` methods are now public
@@ -253,6 +257,9 @@ Yes. Email security@spiraledge.jp. Please do not post security issues in the sup
 * Full GPL v2 license
 
 == Upgrade Notice ==
+
+= 1.9.0 =
+Fixes multi-line text fields being rejected when line breaks pushed them over the character limit. No changes to your forms are needed.
 
 = 1.8.0 =
 Prepares the free plugin for replying to inquiries from the admin screen in Formii Pro. No changes to your forms are needed.

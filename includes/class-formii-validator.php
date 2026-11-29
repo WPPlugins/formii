@@ -155,14 +155,19 @@ class Formii_Validator {
 	/**
 	 * 文字列の長さが範囲内かチェック
 	 *
+	 * ブラウザは送信時に改行を CRLF（2文字）に変えるが、入力中の文字数は改行を1文字と数える。
+	 * 数え方をそろえるため、CRLF と CR を LF にしてから数える。
+	 *
 	 * @since  1.0.0
+	 * @since  1.9.0 改行を1文字として数える。
 	 * @param  string   $value チェックする文字列.
 	 * @param  int      $min   最小文字数.
 	 * @param  int|null $max   最大文字数（nullの場合は無制限）.
 	 * @return bool 範囲内の場合true
 	 */
 	public static function is_length_between( $value, $min, $max = null ) {
-		$length = mb_strlen( $value, 'UTF-8' );
+		$normalized = str_replace( array( "\r\n", "\r" ), "\n", (string) $value );
+		$length     = mb_strlen( $normalized, 'UTF-8' );
 
 		if ( $length < $min ) {
 			return false;

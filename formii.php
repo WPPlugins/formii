@@ -3,7 +3,7 @@
  * Plugin Name:       Formii
  * Plugin URI:        https://formii.net/
  * Description:       A contact form plugin with a drag-and-drop form builder, a confirmation screen, and built-in inquiry management. Includes optional fields for Japanese forms, such as furigana and a 47-prefecture address field.
- * Version:           1.8.0
+ * Version:           1.9.0
  * Requires at least: 6.6
  * Requires PHP:      8.0
  * Author:            SPIRALEDGE Inc.,
@@ -28,7 +28,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @since 1.0.0
  */
-define( 'FORMII_VERSION', '1.8.0' );
+define( 'FORMII_VERSION', '1.9.0' );
 
 /**
  * プラグインのルートディレクトリパス
@@ -59,12 +59,38 @@ define( 'FORMII_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
 define( 'FORMII_DB_VERSION', '1.1.0' );
 
 /**
- * セールスサイトURL（アップグレード案内リンク）
+ * Pro の購入・アップグレード案内リンクの飛び先を返す
  *
- * @since 1.1.0
+ * 表示言語が日本語なら日本語の料金ページ、それ以外は英語の料金ページを返す。
+ * wp-config.php などで FORMII_SALES_URL を定義したときは、言語にかかわらずその値を使う
+ * （空文字を定義すると、案内ボタンを出さない）。
+ *
+ * @since  1.9.0
+ * @param  string|null $locale 判定に使うロケール。省略時は determine_locale() の値.
+ * @return string
  */
-if ( ! defined( 'FORMII_SALES_URL' ) ) {
-	define( 'FORMII_SALES_URL', 'https://formii.net/' );
+function formii_get_sales_url( $locale = null ) {
+	if ( null === $locale ) {
+		$locale = determine_locale();
+	}
+	$locale = (string) $locale;
+
+	if ( defined( 'FORMII_SALES_URL' ) ) {
+		$url = (string) FORMII_SALES_URL;
+	} elseif ( 0 === strpos( $locale, 'ja' ) ) {
+		$url = 'https://formii.net/pricing';
+	} else {
+		$url = 'https://formii.net/en/pricing';
+	}
+
+	/**
+	 * Pro の購入・アップグレード案内リンクの飛び先を差し替える
+	 *
+	 * @since 1.9.0
+	 * @param string $url    飛び先の URL.
+	 * @param string $locale 判定に使ったロケール.
+	 */
+	return (string) apply_filters( 'formii_sales_url', $url, $locale );
 }
 
 /**

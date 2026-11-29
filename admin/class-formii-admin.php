@@ -231,7 +231,7 @@ class Formii_Admin {
 			'nonce'             => wp_create_nonce( 'wp_rest' ),
 			'ajaxNonce'         => wp_create_nonce( 'formii_save_thanks_page_settings' ),
 			'pluginUrl'         => FORMII_PLUGIN_URL,
-			'salesUrl'          => defined( 'FORMII_SALES_URL' ) ? FORMII_SALES_URL : '',
+			'salesUrl'          => formii_get_sales_url(),
 			// ユーザー情報（ツアーの既読キーに使う）.
 			'currentUserId'     => get_current_user_id(),
 			// プラン情報.

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Formii 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/formii\n"
-"POT-Creation-Date: 2026-11-26T06:15:37+00:00\n"
+"POT-Creation-Date: 2026-11-29T08:31:13+00:00\n"
 "PO-Revision-Date: 2026-02-02T09:00:00+00:00\n"
 "Last-Translator: \n"
 "Language-Team: Japanese\n"
@@ -18,17 +18,19 @@ msgstr ""
 "X-Generator: WP-CLI 2.12.0\n"
 
 #. Plugin Name of the plugin
-#: admin/class-formii-admin.php:396 build/admin/form-builder.js:1 build/admin/inquiry-list.js:18
-#: build/admin/settings.js:1 src/admin/pages/FormBuilderPage.jsx:412
+#: formii.php admin/class-formii-admin.php:396 build/admin/form-builder.js:1
+#: build/admin/inquiry-list.js:18 build/admin/settings.js:1 src/admin/pages/FormBuilderPage.jsx:412
 #: src/admin/pages/InquiryListPage.jsx:964 src/admin/pages/SettingsPage.jsx:340
 msgid "Formii"
 msgstr ""
 
 #. Plugin URI of the plugin
+#: formii.php
 msgid "https://formii.net/"
 msgstr ""
 
 #. Description of the plugin
+#: formii.php
 msgid ""
 "A contact form plugin with a drag-and-drop form builder, a confirmation screen, and built-in "
 "inquiry management. Includes optional fields for Japanese forms, such as furigana and a 47-"
@@ -38,10 +40,12 @@ msgstr ""
 "インです。フリガナや47都道府県の住所欄など、日本のフォーム向けの入力項目も必要に応じて使えます。"
 
 #. Author of the plugin
+#: formii.php
 msgid "SPIRALEDGE Inc.,"
 msgstr ""
 
 #. Author URI of the plugin
+#: formii.php
 msgid "https://spiraledge.jp"
 msgstr ""
 
@@ -326,6 +330,7 @@ msgstr "お問い合わせ"
 
 #. translators: %s: フォーム名
 #: includes/class-formii-email-notification.php:322
+#, php-format
 msgid "[%s] New inquiry received"
 msgstr "[%s] 新しい問い合わせを受信しました"
 
@@ -337,6 +342,7 @@ msgstr "新しい問い合わせを受信しました"
 #. translators: %s: form name
 #: includes/class-formii-email-notification.php:399
 #: includes/class-formii-email-notification.php:609
+#, php-format
 msgid "An inquiry was submitted from the form \"%s\"."
 msgstr "フォーム「%s」から問い合わせが送信されました。"
 
@@ -406,6 +412,7 @@ msgstr "お問い合わせありがとうございます"
 #. translators: %s: 送信者名
 #: includes/class-formii-email-notification.php:1064
 #: includes/class-formii-email-notification.php:1202
+#, php-format
 msgid "Dear %s"
 msgstr "%s 様"
 
@@ -447,6 +454,7 @@ msgstr "このメールは自動送信されています。このメールに返
 #. translators: %s: Formii のリンク
 #: includes/class-formii-email-notification.php:1151
 #: includes/class-formii-email-notification.php:1246
+#, php-format
 msgid "Powered by %s"
 msgstr "Powered by %s"
 
@@ -548,41 +556,48 @@ msgstr "データベースへの保存に失敗しました。"
 #: includes/class-formii-form-handler.php:729 includes/class-formii-form-handler.php:776
 #: includes/class-formii-form-handler.php:803 includes/class-formii-form-handler.php:839
 #: includes/class-formii-form-handler.php:903
+#, php-format
 msgid "%s is required."
 msgstr "%s は必須項目です。"
 
 #. translators: %s: フィールド名
 #: includes/class-formii-form-handler.php:637 includes/class-formii-form-handler.php:954
+#, php-format
 msgid "%s contains an invalid selection."
 msgstr "%s の選択が正しくありません。"
 
-#: includes/class-formii-form-handler.php:644 includes/class-formii-validator.php:298
+#: includes/class-formii-form-handler.php:644 includes/class-formii-validator.php:303
 msgid "Please enter a valid postal code (e.g. 123-4567)"
 msgstr "有効な郵便番号を入力してください (例: 123-4567)"
 
 #. translators: %s: フィールド名
 #: includes/class-formii-form-handler.php:688
+#, php-format
 msgid "Please enter %s in full-width hiragana."
 msgstr "%s は全角ひらがなで入力してください。"
 
 #. translators: %s: フィールド名
 #: includes/class-formii-form-handler.php:690
+#, php-format
 msgid "Please enter %s in full-width katakana."
 msgstr "%s は全角カタカナで入力してください。"
 
 #. translators: %s: フィールド名
 #: includes/class-formii-form-handler.php:740
+#, php-format
 msgid "Please enter a valid date for %s."
 msgstr "%s には実在する日付を入力してください。"
 
 #. translators: %s: フィールド名
 #: includes/class-formii-form-handler.php:808 includes/class-formii-form-handler.php:1014
 #: includes/class-formii-form-handler.php:1028
+#, php-format
 msgid "%s format is invalid."
 msgstr "%s の形式が正しくありません。"
 
 #. translators: %s: フィールド名
 #: includes/class-formii-form-handler.php:890
+#, php-format
 msgid "%s does not match the confirmation input."
 msgstr "%s が確認用の入力と一致しません。"
 
@@ -596,16 +611,18 @@ msgstr "匿名"
 
 #. translators: %s: フィールド名
 #: includes/class-formii-form-handler.php:1046 includes/class-formii-form-handler.php:1061
+#, php-format
 msgid "Please enter a valid phone number for %s."
 msgstr "%s には有効な電話番号を入力してください。"
 
 #. translators: %s: フィールド名
 #: includes/class-formii-form-handler.php:1074
+#, php-format
 msgid "Please enter a number for %s."
 msgstr "%s には数値を入力してください。"
 
 #: includes/class-formii-form-handler.php:1160 includes/class-formii-shortcode.php:476
-#: includes/class-formii-validator.php:324
+#: includes/class-formii-validator.php:329
 msgid "Invalid input format"
 msgstr "入力形式が正しくありません"
 
@@ -728,6 +745,7 @@ msgstr "終了日時は開始日時以降にしてください。"
 
 #. translators: %s: フィールドタイプ名
 #: includes/class-formii-rest-api.php:446 includes/class-formii-rest-api.php:705
+#, php-format
 msgid "Field type \"%s\" is not available in your current plan. Please upgrade to use this field."
 msgstr ""
 "フィールド型「%s」は現在のプランでは利用できません。このフィールドを使うにはアップグレードしてく"
@@ -795,7 +813,7 @@ msgstr "更新に失敗しました"
 msgid "Settings data is empty"
 msgstr "設定データが空です"
 
-#: includes/class-formii-rest-api.php:1334 includes/class-formii-validator.php:292
+#: includes/class-formii-rest-api.php:1334 includes/class-formii-validator.php:297
 #: build/admin/form-builder.js:1 build/admin/settings.js:1 src/admin/data/createField.js:55
 #: src/admin/pages/SettingsPage.jsx:125
 msgid "Please enter a valid email address"
@@ -891,10 +909,11 @@ msgstr "メールアドレスが一致しません。"
 
 #. translators: date format for the birthdate confirmation — %y = year, %m = month, %d = day.
 #: includes/class-formii-shortcode.php:469
+#, php-format
 msgid "%y-%m-%d"
 msgstr "%y年%m月%d日"
 
-#: includes/class-formii-shortcode.php:471 includes/class-formii-validator.php:286
+#: includes/class-formii-shortcode.php:471 includes/class-formii-validator.php:291
 msgid "This field is required"
 msgstr "この項目は必須です"
 
@@ -928,21 +947,25 @@ msgstr "年・月・日をすべて選択してください。"
 
 #. translators: %s: 最小値
 #: includes/class-formii-shortcode.php:485
+#, php-format
 msgid "Please enter a number greater than or equal to %s"
 msgstr "%s 以上の数値を入力してください"
 
 #. translators: %s: 最大値
 #: includes/class-formii-shortcode.php:487
+#, php-format
 msgid "Please enter a number less than or equal to %s"
 msgstr "%s 以下の数値を入力してください"
 
 #. translators: %s: 選べる最初の日付
 #: includes/class-formii-shortcode.php:489
+#, php-format
 msgid "Please enter a date on or after %s"
 msgstr "%s 以降の日付を入力してください"
 
 #. translators: %s: 選べる最後の日付
 #: includes/class-formii-shortcode.php:491
+#, php-format
 msgid "Please enter a date on or before %s"
 msgstr "%s 以前の日付を入力してください"
 
@@ -951,17 +974,20 @@ msgid "The values do not match. Please re-enter."
 msgstr "値が一致しません。もう一度入力してください。"
 
 #. translators: %d: 最小文字数
-#: includes/class-formii-shortcode.php:494 includes/class-formii-validator.php:311
+#: includes/class-formii-shortcode.php:494 includes/class-formii-validator.php:316
+#, php-format
 msgid "Please enter at least %d characters"
 msgstr "%d文字以上入力してください"
 
 #. translators: %d: 最大文字数
-#: includes/class-formii-shortcode.php:496 includes/class-formii-validator.php:318
+#: includes/class-formii-shortcode.php:496 includes/class-formii-validator.php:323
+#, php-format
 msgid "Please enter no more than %d characters"
 msgstr "%d文字以内で入力してください"
 
 #. translators: %d: 最大ファイルサイズ（MB）
 #: includes/class-formii-shortcode.php:498
+#, php-format
 msgid "File size must be less than %dMB."
 msgstr "ファイルサイズは%dMB 未満にしてください。"
 
@@ -976,6 +1002,7 @@ msgstr "Formii エラー:"
 #. translators: %s: 有効なタイプのリスト
 #: includes/class-formii-thanks-page-settings.php:92
 #: includes/class-formii-thanks-page-settings.php:113
+#, php-format
 msgid "Invalid thanks page type. Valid values: %s"
 msgstr "無効なサンクスページタイプです。有効な値: %s"
 
@@ -991,11 +1018,11 @@ msgstr "URL は http:// または https:// で始まる必要があります。"
 msgid "Failed to update database."
 msgstr "データベースの更新に失敗しました。"
 
-#: includes/class-formii-validator.php:304
+#: includes/class-formii-validator.php:309
 msgid "Please enter a valid phone number"
 msgstr "有効な電話番号を入力してください"
 
-#: includes/class-formii-validator.php:331
+#: includes/class-formii-validator.php:336
 msgid "You must agree to the terms to proceed"
 msgstr "続行するには規約への同意が必要です"
 
@@ -1313,6 +1340,7 @@ msgstr "確認のため再入力"
 
 #. translators: %s: field label of the email confirmation field.
 #: public/partials/form-display.php:806
+#, php-format
 msgid "%s (confirmation)"
 msgstr "%s (確認用)"
 
