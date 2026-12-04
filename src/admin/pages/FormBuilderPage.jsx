@@ -25,6 +25,7 @@ import {
 	getFormTemplates,
 } from '../data/formTemplates';
 import ConfirmDialog from '../components/ConfirmDialog';
+import ImportDialog from '../components/ImportDialog';
 import {
 	FormiiPageHero,
 	FormiiSkeleton,
@@ -78,6 +79,7 @@ const FormBuilderPage = () => {
 	const [ deleting, setDeleting ] = useState( null );
 	const [ deleteConfirm, setDeleteConfirm ] = useState( null );
 	const [ togglingStatus, setTogglingStatus ] = useState( null );
+	const [ importOpen, setImportOpen ] = useState( false );
 
 	const fetchForms = useCallback( async () => {
 		setLoading( true );
@@ -427,6 +429,14 @@ const FormBuilderPage = () => {
 							onClick={ fetchForms }
 						>
 							{ __( 'Refresh', 'formii' ) }
+						</FormiiButton>
+						{ /* 取り込み元が1件もないサイトでも出し、ダイアログの中で「見つからない」と伝える。 */ }
+						<FormiiButton
+							variant="secondary"
+							icon="fa-solid fa-file-import"
+							onClick={ () => setImportOpen( true ) }
+						>
+							{ __( 'Import from another plugin', 'formii' ) }
 						</FormiiButton>
 						{ /* 初回読み込み後にメニューが消えないよう既存フォームがあるときだけ表示し、再取得中は一覧を保持する。 */ }
 						{ forms.length > 0 && (
@@ -830,6 +840,12 @@ const FormBuilderPage = () => {
 				onCancel={ () => setDeleteConfirm( null ) }
 				confirmText={ __( 'Delete', 'formii' ) }
 				confirmStyle="danger"
+			/>
+
+			<ImportDialog
+				open={ importOpen }
+				onClose={ () => setImportOpen( false ) }
+				onImported={ fetchForms }
 			/>
 		</div>
 	);

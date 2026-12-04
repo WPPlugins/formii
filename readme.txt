@@ -4,7 +4,7 @@ Tags: contact form, form builder, inquiry management, confirmation, japanese
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.9.0
+Stable tag: 1.10.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -96,7 +96,7 @@ It shows a notice only when it is needed — for example, when the auto-reply em
 
 = Formii Pro =
 
-Formii Pro is a separate add-on that will be available from https://formii.net/ (coming soon). It adds team workflow and extra field types on top of the free plugin: inquiry status tracking for your team (in progress / completed / spam, plus custom statuses), starred inquiries, advanced field types (date/time, number, rating, confirmation, section, hidden, file upload), internal memos, replying to inquiries by email from the admin screen with a reply history, bulk operations, CSV export (UTF-8 & Shift_JIS), postal-code address auto-fill, furigana auto-fill, adding forms to pages and posts from the form editor, spam protection (reCAPTCHA v3, honeypot, rate limiting), submission periods and capacity limits, inquiry retention (automatic deletion of old inquiries), and conditional logic. Formii Pro is optional — the free plugin above works fully on its own, with no limit on the number of forms.
+Formii Pro is a separate paid add-on available from https://formii.net/en/pricing. It adds team workflow and extra field types on top of the free plugin: inquiry status tracking for your team (in progress / completed / spam, plus custom statuses), starred inquiries, advanced field types (date/time, number, rating, confirmation, section, hidden, file upload), internal memos, replying to inquiries by email from the admin screen with a reply history, bulk operations, CSV export (UTF-8 & Shift_JIS), postal-code address auto-fill, furigana auto-fill, adding forms to pages and posts from the form editor, spam protection (reCAPTCHA v3, honeypot, rate limiting), submission periods and capacity limits, inquiry retention (automatic deletion of old inquiries), and conditional logic. Formii Pro is optional — the free plugin above works fully on its own, with no limit on the number of forms.
 
 = External Services =
 
@@ -180,6 +180,13 @@ Yes. Email security@spiraledge.jp. Please do not post security issues in the sup
 
 == Changelog ==
 
+= 1.10.0 =
+* New: import forms from MW WP Form and Contact Form 7. Click "Import from another plugin" in the form list, review what will be imported, and the forms are created as Formii drafts. The original forms are not changed, and settings that cannot be imported are listed on the review and result screens
+* New: add CC and BCC addresses to the admin notification email of each form
+* New: set the subject of the admin notification email for each form. Placeholders such as `{form_name}`, `{name}`, `{email}`, and field placeholders insert the submitted values
+* Fixed: the confirmation screen heading no longer shows a focus outline, and the arrow on the back button is aligned with its label
+* Fixed: icons in admin buttons are vertically centered with their labels
+
 = 1.9.0 =
 * Improved: links to Formii Pro go to the Japanese pricing page when the site language is Japanese, and to the English pricing page otherwise. Use the `formii_sales_url` filter or the `FORMII_SALES_URL` constant to change the destination
 * Fixed: a multi-line text field that passed the browser's character limit could be rejected after submission, because the server counted each line break as two characters. Line breaks now count as one character on both sides
@@ -257,6 +264,9 @@ Yes. Email security@spiraledge.jp. Please do not post security issues in the sup
 * Full GPL v2 license
 
 == Upgrade Notice ==
+
+= 1.10.0 =
+Adds importing forms from MW WP Form and Contact Form 7, and CC, BCC, and a custom subject for admin notification emails. No changes to your forms are needed.
 
 = 1.9.0 =
 Fixes multi-line text fields being rejected when line breaks pushed them over the character limit. No changes to your forms are needed.

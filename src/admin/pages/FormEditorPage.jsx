@@ -14,8 +14,9 @@ import {
 	useCallback,
 	useSyncExternalStore,
 } from '@wordpress/element';
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import { restFetch } from '../utils/restFetch';
+import { findInvalidEmails } from '../utils/emailList';
 import {
 	FormiiButton,
 	FormiiBreadcrumbs,
@@ -172,6 +173,9 @@ const FormEditorPage = ( { formId } ) => {
 		autoReplyBody: '',
 		autoReplyClosing: '',
 		adminEmail: '',
+		adminSubject: '',
+		adminCc: '',
+		adminBcc: '',
 		redirectUrl: '',
 	} );
 	const [ thanksPageSettings, setThanksPageSettings ] = useState( {
@@ -247,6 +251,15 @@ const FormEditorPage = ( { formId } ) => {
 					autoReplyBody: cfg.settings?.autoReplyBody || '',
 					autoReplyClosing: cfg.settings?.autoReplyClosing || '',
 					adminEmail: cfg.settings?.adminEmail || '',
+					// adminSubject を持たない古い設定は、メールが使う旧キーの件名を初期値に出す
+					// （保存すると adminSubject に移り、送信時の件名と画面の表示が一致する）。
+					adminSubject:
+						( cfg.settings?.adminSubject !== undefined
+							? cfg.settings.adminSubject
+							: cfg.emailNotification?.adminEmail?.subject ) ||
+						'',
+					adminCc: cfg.settings?.adminCc || '',
+					adminBcc: cfg.settings?.adminBcc || '',
 					redirectUrl: cfg.settings?.redirectUrl || '',
 				};
 			}
@@ -343,6 +356,24 @@ const FormEditorPage = ( { formId } ) => {
 		);
 		if ( panelErrors.length > 0 ) {
 			setError( panelErrors.join( ' ' ) );
+			setActiveTab( 'basic' );
+			return;
+		}
+
+		// 管理者通知の CC・BCC に形式の合わないアドレスがあれば保存しない
+		// （サーバー側は合わないアドレスを捨てて保存するため、黙って消えるのを防ぐ）。
+		const invalidCopyAddresses = [
+			...findInvalidEmails( formSettings.adminCc ),
+			...findInvalidEmails( formSettings.adminBcc ),
+		];
+		if ( invalidCopyAddresses.length > 0 ) {
+			setError(
+				sprintf(
+					/* translators: %s: 形式の合わないメールアドレス（カンマ区切り） */
+					__( 'Check the CC/BCC email addresses: %s', 'formii' ),
+					invalidCopyAddresses.join( ', ' )
+				)
+			);
 			setActiveTab( 'basic' );
 			return;
 		}

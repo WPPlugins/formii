@@ -162,7 +162,53 @@ class Formii_Sanitizer {
 			$sanitized['availability'] = self::sanitize_availability( $sanitized['availability'] );
 		}
 
+		// 管理者通知の CC・BCC は、検証を通ったアドレスだけを「, 」区切りで保存する。
+		// 汎用の処理は改行を取り除いて前後のアドレスをつなげてしまうため、元の入力値を区切り直す
+		// （改行も区切りとして扱い、1件ずつ is_email() で確かめる）。
+		if ( isset( $sanitized['settings'] ) && is_array( $sanitized['settings'] ) ) {
+			foreach ( array( 'adminCc', 'adminBcc' ) as $copy_key ) {
+				if ( array_key_exists( $copy_key, $sanitized['settings'] ) ) {
+					$raw = $config['settings'][ $copy_key ] ?? '';
+
+					$sanitized['settings'][ $copy_key ] = implode(
+						', ',
+						self::sanitize_email_list( is_string( $raw ) ? $raw : '' )
+					);
+				}
+			}
+		}
+
 		return $sanitized;
+	}
+
+	/**
+	 * カンマ区切りのメールアドレスを、検証を通ったものだけの配列にする
+	 *
+	 * カンマと改行（CR・LF）で区切り、各要素の前後の空白（全角スペースを含む）を除いて
+	 * is_email() で確かめる。改行は区切りとして扱うため、ヘッダーには入らない。
+	 * 同じアドレスは1つにまとめる。文字列以外は空配列を返す。
+	 *
+	 * @since  1.10.0
+	 * @param  mixed $value カンマ区切りのメールアドレス.
+	 * @return string[] 検証を通ったメールアドレスの配列
+	 */
+	public static function sanitize_email_list( $value ) {
+		if ( ! is_string( $value ) ) {
+			return array();
+		}
+
+		$addresses = array();
+		foreach ( preg_split( '/[,\r\n]+/', $value ) as $candidate ) {
+			$candidate = (string) preg_replace( '/^[\s\x{3000}]+|[\s\x{3000}]+$/u', '', $candidate );
+			if ( '' === $candidate || ! is_email( $candidate ) ) {
+				continue;
+			}
+			if ( ! in_array( $candidate, $addresses, true ) ) {
+				$addresses[] = $candidate;
+			}
+		}
+
+		return $addresses;
 	}
 
 	/**
@@ -324,7 +370,7 @@ class Formii_Sanitizer {
 	 * @return bool メールヘッダーに入る値なら true
 	 */
 	private static function is_mail_header_key( $key, $parent_key ) {
-		$flat_keys = array( 'adminEmail', 'autoReplyFromName', 'autoReplyFromEmail', 'autoReplySubject' );
+		$flat_keys = array( 'adminEmail', 'adminCc', 'adminBcc', 'adminSubject', 'autoReplyFromName', 'autoReplyFromEmail', 'autoReplySubject' );
 		if ( in_array( $key, $flat_keys, true ) ) {
 			return true;
 		}

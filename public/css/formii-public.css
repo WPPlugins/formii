@@ -546,6 +546,12 @@
 	color: var(--formii-text);
 }
 
+/* 確認画面を開いたとき、読み上げのために JS が見出しへフォーカスを移す（tabindex="-1"）。
+   見出しは操作できる要素ではないため、ブラウザ既定のフォーカス枠は出さない。 */
+.formii-confirmation-title:focus {
+	outline: none;
+}
+
 .formii-confirmation-description {
 	margin: 0;
 	font-size: 14px;
@@ -655,7 +661,14 @@
 
 /* ボタンアイコン */
 .formii-button-icon {
-	font-size: 18px;
+	display: inline-flex;
+	flex-shrink: 0;
+}
+
+.formii-button-icon svg {
+	display: block;
+	width: 16px;
+	height: 16px;
 }
 
 /* ボタンローディング */

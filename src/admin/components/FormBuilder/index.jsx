@@ -105,6 +105,24 @@ const FormBuilder = forwardRef(
 		const [ justAddedId, setJustAddedId ] = useState( null );
 		const [ removingId, setRemovingId ] = useState( null );
 
+		// アニメーション用の setTimeout のIDを保持し、アンマウント時にまとめて解除する。
+		// 解除しないと、アンマウント後（テストでは環境の破棄後）に setState が走る。
+		const animationTimersRef = useRef( new Set() );
+		const scheduleAnimationTimer = useCallback( ( callback, delay ) => {
+			const timerId = setTimeout( () => {
+				animationTimersRef.current.delete( timerId );
+				callback();
+			}, delay );
+			animationTimersRef.current.add( timerId );
+		}, [] );
+		useEffect( () => {
+			const timers = animationTimersRef.current;
+			return () => {
+				timers.forEach( ( timerId ) => clearTimeout( timerId ) );
+				timers.clear();
+			};
+		}, [] );
+
 		/**
 		 * T244: 画面幅変更を検知してモバイル判定を更新
 		 * FR-LAYOUT-012: ビューポート高さを計算してフォームビルダーに適用
@@ -174,9 +192,9 @@ const FormBuilder = forwardRef(
 				// 追加アニメーション（入場＋最下部ハイライト）を発火。
 				// ハイライト(1.2s)が途中で切れないよう、それより長く保持してから解除する。
 				setJustAddedId( newField.id );
-				setTimeout( () => setJustAddedId( null ), 1400 );
+				scheduleAnimationTimer( () => setJustAddedId( null ), 1400 );
 			},
-			[ fields, onFieldsChange ]
+			[ fields, onFieldsChange, scheduleAnimationTimer ]
 		);
 
 		/**
@@ -251,7 +269,7 @@ const FormBuilder = forwardRef(
 
 			// 退場アニメーションを見せてから実データを削除する。
 			setRemovingId( fieldId );
-			setTimeout( () => {
+			scheduleAnimationTimer( () => {
 				const newFields = fieldsRef.current.filter(
 					( f ) => f.id !== fieldId
 				);
@@ -263,7 +281,12 @@ const FormBuilder = forwardRef(
 				}
 				setRemovingId( null );
 			}, 300 );
-		}, [ deleteConfirmDialog.fieldId, onFieldsChange, editingField ] );
+		}, [
+			deleteConfirmDialog.fieldId,
+			onFieldsChange,
+			editingField,
+			scheduleAnimationTimer,
+		] );
 
 		/**
 		 * 削除確認ダイアログ - キャンセルボタンクリック

@@ -6,8 +6,9 @@
  * @since 1.0.0
  */
 
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import { useSyncExternalStore } from '@wordpress/element';
+import { findInvalidEmails } from '../../utils/emailList';
 import {
 	subscribeFormSettingsPanels,
 	getFormSettingsPanelsVersion,
@@ -52,6 +53,20 @@ const FormSettings = ( {
 		getFormSettingsPanelsVersion
 	);
 	const panels = getFormSettingsPanels();
+
+	// 件名に差し込める項目（入力を受ける項目だけ。見出しなど値を持たない型は除く）。
+	// 差し込みの名前は、送信データの保存キー（PHP の sanitize_key( name ?? id )）に合わせる。
+	const fieldPlaceholders = (
+		Array.isArray( formConfig.fields ) ? formConfig.fields : []
+	)
+		.filter( ( field ) => field?.id && field.type !== 'section' )
+		.map( ( field ) => ( {
+			id: String( field.name ?? field.id )
+				.toLowerCase()
+				.replace( /[^a-z0-9_-]/g, '' ),
+			label: field.label || field.type,
+		} ) )
+		.filter( ( item ) => item.id !== '' );
 
 	/**
 	 * 設定値変更ハンドラー
@@ -366,6 +381,102 @@ const FormSettings = ( {
 						) }
 					</p>
 				</div>
+
+				{ /* 管理者通知の件名（項目の差し込みは自動返信の本文と同じ {項目ID} の書式） */ }
+				<div className="formii-form-group">
+					<label
+						htmlFor="admin-subject"
+						className="formii-form-label"
+					>
+						{ __( 'Notification Email Subject', 'formii' ) }
+					</label>
+					<input
+						id="admin-subject"
+						type="text"
+						className="formii-form-input"
+						value={ formSettings.adminSubject || '' }
+						onChange={ ( e ) =>
+							handleChange( 'adminSubject', e.target.value )
+						}
+						placeholder={ __( 'New inquiry received', 'formii' ) }
+						aria-describedby="admin-subject-help"
+					/>
+					<p id="admin-subject-help" className="formii-form-help">
+						{ __(
+							'Leave empty to use the default subject. The site name is added to the beginning automatically. Available placeholders: {form_name}, {name}, {email}, and the field placeholders below.',
+							'formii'
+						) }
+					</p>
+					{ fieldPlaceholders.length > 0 && (
+						<ul className="formii-form-help">
+							{ fieldPlaceholders.map( ( item ) => (
+								<li key={ item.id }>
+									<code>{ `{${ item.id }}` }</code>
+									{ ` ${ item.label }` }
+								</li>
+							) ) }
+						</ul>
+					) }
+				</div>
+
+				{ /* 管理者通知の CC・BCC（カンマ区切り。形式の合わないアドレスはその場で知らせる） */ }
+				{ [
+					{
+						key: 'adminCc',
+						id: 'admin-cc',
+						label: __( 'Notification Email CC', 'formii' ),
+					},
+					{
+						key: 'adminBcc',
+						id: 'admin-bcc',
+						label: __( 'Notification Email BCC', 'formii' ),
+					},
+				].map( ( copy ) => {
+					const invalid = findInvalidEmails(
+						formSettings[ copy.key ]
+					);
+					return (
+						<div className="formii-form-group" key={ copy.key }>
+							<label
+								htmlFor={ copy.id }
+								className="formii-form-label"
+							>
+								{ copy.label }
+							</label>
+							<input
+								id={ copy.id }
+								type="text"
+								inputMode="email"
+								className="formii-form-input"
+								value={ formSettings[ copy.key ] || '' }
+								onChange={ ( e ) =>
+									handleChange( copy.key, e.target.value )
+								}
+								placeholder="cc@example.com"
+								aria-invalid={ invalid.length > 0 }
+								aria-describedby={ `${ copy.id }-help` }
+							/>
+							<p
+								id={ `${ copy.id }-help` }
+								className="formii-form-help"
+							>
+								{ invalid.length > 0
+									? sprintf(
+											/* translators: %s: 形式の合わないメールアドレス（カンマ区切り） */
+											__(
+												'This email address is not valid: %s',
+												'formii'
+											),
+											invalid.join( ', ' )
+										)
+									: __(
+											'Optional. Separate multiple addresses with commas.',
+											'formii'
+										) }
+							</p>
+						</div>
+					);
+				} ) }
 
 				{ /* スパム対策（ハニーポット / reCAPTCHA 等）は Formii Pro が提供する */ }
 			</div>

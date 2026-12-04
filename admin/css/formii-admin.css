@@ -196,9 +196,9 @@
 	font-size: 11px;
 	flex-shrink: 0;
 
-	/* FA solid のグリフは字面が上寄りのため、視覚中心を 0.5px 下げて
-	   隣接するラベルのベースラインと揃える。 */
-	transform: translateY(0.5px);
+	/* 縦位置の補正はしない。ヒラギノのラベルと FA のグリフは、flex の中央揃えだけで
+	   字面の中心がほぼ一致する（実測の差は 0.3px 以内）。以前の translateY(0.5px) は
+	   アイコンを下げすぎていた（#122）。 */
 }
 
 .formii-btn--primary {
@@ -2267,6 +2267,243 @@
 .formii-dialog--large .formii-dialog__body {
 	max-height: calc(100vh - 200px);
 	overflow-y: auto;
+}
+
+/* ========================================
+ * 他のプラグインからの取り込みダイアログ（ImportDialog）
+ * ======================================== */
+
+.formii-import {
+	display: flex;
+	flex-direction: column;
+	gap: var(--formii-space-4);
+	font-size: var(--formii-fs-body);
+	line-height: var(--formii-lh-body);
+	color: var(--formii-text);
+}
+
+.formii-import .formii-notice {
+	margin: 0;
+}
+
+.formii-import__lead,
+.formii-import__muted {
+	margin: 0;
+	color: var(--formii-text-sub);
+}
+
+.formii-import__muted {
+	color: var(--formii-muted);
+}
+
+.formii-import__source {
+	margin: 0;
+	padding: 0;
+	border: 1px solid var(--formii-border);
+	border-radius: var(--formii-radius-md);
+	overflow: hidden;
+}
+
+.formii-import__source-title {
+	display: flex;
+	align-items: center;
+	gap: var(--formii-space-2);
+	float: left;
+	width: 100%;
+	box-sizing: border-box;
+	padding: var(--formii-space-3) var(--formii-space-4);
+	background: var(--formii-surface-2);
+	border-bottom: 1px solid var(--formii-border);
+	font-weight: var(--formii-fw-bold);
+}
+
+.formii-import__state {
+	padding: 0 var(--formii-space-2);
+	border: 1px solid transparent;
+	border-radius: var(--formii-radius-xs);
+	font-size: var(--formii-fs-caption);
+	line-height: var(--formii-lh-caption);
+	font-weight: var(--formii-fw-normal);
+}
+
+.formii-import__state--active {
+	background: var(--formii-success-soft);
+	color: var(--formii-success);
+}
+
+.formii-import__state--inactive {
+	background: var(--formii-surface);
+	color: var(--formii-muted);
+	border-color: var(--formii-border);
+}
+
+.formii-import__forms {
+	clear: both;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.formii-import__form {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--formii-space-2) var(--formii-space-3);
+	margin: 0;
+	padding: var(--formii-space-3) var(--formii-space-4);
+	border-top: 1px solid var(--formii-border);
+}
+
+.formii-import__form:first-child {
+	border-top: 0;
+}
+
+.formii-import__form input[type="checkbox"] {
+	margin: 0;
+}
+
+.formii-import__form label {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: var(--formii-space-2);
+	cursor: pointer;
+}
+
+.formii-import__form-id,
+.formii-import__item-source,
+.formii-import__field-type {
+	font-size: var(--formii-fs-caption);
+	color: var(--formii-muted);
+}
+
+.formii-import__imported {
+	margin-left: auto;
+	font-size: var(--formii-fs-caption);
+	color: var(--formii-text-sub);
+}
+
+.formii-import__item {
+	padding: var(--formii-space-4);
+	border: 1px solid var(--formii-border);
+	border-radius: var(--formii-radius-md);
+}
+
+.formii-import__item--error {
+	border-color: var(--formii-danger-soft);
+	background: var(--formii-danger-soft);
+}
+
+.formii-import__item-title {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: var(--formii-space-2);
+	margin: 0 0 var(--formii-space-3);
+	font-size: var(--formii-fs-body-lg);
+	font-weight: var(--formii-fw-bold);
+	color: var(--formii-text);
+}
+
+.formii-import__item-source {
+	font-weight: var(--formii-fw-normal);
+}
+
+.formii-import__subheading {
+	margin: var(--formii-space-3) 0 var(--formii-space-2);
+	font-size: var(--formii-fs-body);
+	font-weight: var(--formii-fw-bold);
+	color: var(--formii-text);
+}
+
+.formii-import__fields,
+.formii-import__notices ul,
+.formii-import__next ol {
+	margin: 0;
+	padding-left: var(--formii-space-5);
+}
+
+.formii-import__fields li,
+.formii-import__notices li,
+.formii-import__next li {
+	margin: 0 0 var(--formii-space-1);
+}
+
+.formii-import__field-type,
+.formii-import__field-required {
+	margin-left: var(--formii-space-2);
+}
+
+.formii-import__field-required {
+	font-size: var(--formii-fs-caption);
+	color: var(--formii-danger);
+}
+
+.formii-import__mail {
+	margin: 0;
+}
+
+.formii-import__mail-row {
+	display: grid;
+	grid-template-columns: minmax(8em, 14em) 1fr;
+	gap: var(--formii-space-3);
+	padding: var(--formii-space-1) 0;
+}
+
+.formii-import__mail-row dt {
+	color: var(--formii-text-sub);
+}
+
+.formii-import__mail-row dd {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+.formii-import__notices {
+	margin-top: var(--formii-space-3);
+	padding: var(--formii-space-3) var(--formii-space-4);
+	background: var(--formii-warn-soft);
+	border-radius: var(--formii-radius-md);
+}
+
+.formii-import__notices .formii-import__subheading {
+	margin-top: 0;
+	color: var(--formii-warn);
+}
+
+.formii-import__shortcode,
+.formii-import__error {
+	margin: 0;
+}
+
+.formii-import__shortcode code {
+	font-family: var(--formii-font-mono);
+}
+
+.formii-import__error {
+	color: var(--formii-danger);
+}
+
+.formii-import__next {
+	padding: var(--formii-space-4);
+	background: var(--formii-accent-soft);
+	border-radius: var(--formii-radius-md);
+}
+
+.formii-import__next .formii-import__subheading {
+	margin-top: 0;
+}
+
+@media (max-width: 600px) {
+
+	.formii-import__mail-row {
+		grid-template-columns: 1fr;
+		gap: 0;
+	}
+
+	.formii-import__imported {
+		margin-left: 0;
+	}
 }
 
 /* ========================================

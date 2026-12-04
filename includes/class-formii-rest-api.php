@@ -57,6 +57,9 @@ class Formii_REST_API {
 		// Settings API
 		$this->register_settings_routes();
 
+		// 他のフォームプラグインからの取り込み API
+		$this->register_import_routes();
+
 		// 郵便番号検索 API は Formii Pro（Personal+）へ移設した。
 		// 無料版は住所オートフィルを持たない（外部 API を呼ばない）。
 
@@ -404,9 +407,6 @@ class Formii_REST_API {
 	 * @return WP_REST_Response
 	 */
 	public function create_form( $request ) {
-		global $wpdb;
-
-		$table_name  = $wpdb->prefix . 'formii_forms';
 		$name        = sanitize_text_field( $request->get_param( 'name' ) );
 		$form_config = $request->get_param( 'form_config' );
 		$status      = sanitize_text_field( $request->get_param( 'status' ) ?? 'draft' );
@@ -429,10 +429,6 @@ class Formii_REST_API {
 				400
 			);
 		}
-
-		// 同名フォームが既に存在する場合は連番を付与して一意にする
-		// （「新規フォーム」等の既定名が重複するのを防ぐ）。
-		$name = $this->generate_unique_form_name( $name, $table_name );
 
 		// フォーム設定内のフィールドタイプをプランでチェック
 		if ( ! empty( $form_config['fields'] ) ) {
@@ -471,6 +467,48 @@ class Formii_REST_API {
 			);
 		}
 
+		$form = $this->insert_form( $name, $form_config, $status );
+		if ( null === $form ) {
+			return new WP_REST_Response(
+				array( 'message' => __( 'Failed to save form', 'formii' ) ),
+				500
+			);
+		}
+
+		$response = array(
+			'id'          => (int) $form['id'],
+			'name'        => $form['form_name'],
+			'form_config' => json_decode( $form['form_config'], true ),
+			'shortcode'   => $form['shortcode'],
+			'status'      => $form['status'],
+			'created_at'  => $form['created_at'],
+			'updated_at'  => $form['updated_at'],
+		);
+
+		return new WP_REST_Response( $response, 201 );
+	}
+
+	/**
+	 * フォームを1件作る（フォーム作成 API と取り込みで共通の手順）。
+	 *
+	 * 名前は既存と重ならないよう連番を付け、挿入後に id 入りのショートコードへ更新する。
+	 * form_config はサニタイズ済みのものを渡すこと。
+	 *
+	 * @since  1.10.0
+	 * @param  string $name        フォーム名.
+	 * @param  array  $form_config サニタイズ済みのフォーム設定.
+	 * @param  string $status      状態（draft / published）.
+	 * @return array|null 作成したフォームの行。失敗したら null.
+	 */
+	private function insert_form( $name, $form_config, $status ) {
+		global $wpdb;
+
+		$table_name = $wpdb->prefix . 'formii_forms';
+
+		// 同名フォームが既に存在する場合は連番を付与して一意にする
+		// （「新規フォーム」等の既定名や、同じフォームの再取り込みで名前が重複するのを防ぐ）。
+		$name = $this->generate_unique_form_name( $name, $table_name );
+
 		// ショートコード生成（挿入後に id で更新する）。
 		// shortcode は UNIQUE 制約があるため、確定前の一時値は必ず一意にする
 		// （空文字にすると既存の空 shortcode 行と衝突し挿入が失敗するため）。
@@ -491,10 +529,7 @@ class Formii_REST_API {
 		);
 
 		if ( false === $result ) {
-			return new WP_REST_Response(
-				array( 'message' => __( 'Failed to save form', 'formii' ) ),
-				500
-			);
+			return null;
 		}
 
 		$form_id = $wpdb->insert_id;
@@ -515,17 +550,7 @@ class Formii_REST_API {
 			ARRAY_A
 		);
 
-		$response = array(
-			'id'          => (int) $form['id'],
-			'name'        => $form['form_name'],
-			'form_config' => json_decode( $form['form_config'], true ),
-			'shortcode'   => $form['shortcode'],
-			'status'      => $form['status'],
-			'created_at'  => $form['created_at'],
-			'updated_at'  => $form['updated_at'],
-		);
-
-		return new WP_REST_Response( $response, 201 );
+		return is_array( $form ) ? $form : null;
 	}
 
 	/**
@@ -1572,6 +1597,290 @@ class Formii_REST_API {
 				'permission_callback' => array( $this, 'check_inquiry_handle_permission' ),
 			)
 		);
+	}
+
+	/**
+	 * 取り込み API のルートを登録
+	 *
+	 * どれもフォームビルダーと同じ権限（manage_options と REST の nonce）で確かめる。
+	 *
+	 * @since  1.10.0
+	 * @access private
+	 */
+	private function register_import_routes() {
+		$target_args = array(
+			'plugin'   => array(
+				'required' => true,
+				'type'     => 'string',
+				'enum'     => array_keys( Formii_Importer::get_importers() ),
+			),
+			'post_ids' => array(
+				'required' => true,
+				'type'     => 'array',
+				'items'    => array(
+					'type'    => 'integer',
+					'minimum' => 1,
+				),
+				'minItems' => 1,
+				'maxItems' => 100,
+			),
+		);
+
+		// GET /formii/v1/import/sources - 取り込み元ごとのフォーム一覧
+		register_rest_route(
+			$this->namespace,
+			'/import/sources',
+			array(
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => array( $this, 'get_import_sources' ),
+				'permission_callback' => array( $this, 'check_admin_permission' ),
+			)
+		);
+
+		// POST /formii/v1/import/preview - 選んだフォームの変換結果（保存しない）
+		register_rest_route(
+			$this->namespace,
+			'/import/preview',
+			array(
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => array( $this, 'preview_import' ),
+				'permission_callback' => array( $this, 'check_admin_permission' ),
+				'args'                => $target_args,
+			)
+		);
+
+		// POST /formii/v1/import - 取り込みの実行（下書きのフォームを作る）
+		register_rest_route(
+			$this->namespace,
+			'/import',
+			array(
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => array( $this, 'run_import' ),
+				'permission_callback' => array( $this, 'check_admin_permission' ),
+				'args'                => $target_args,
+			)
+		);
+	}
+
+	/**
+	 * 取り込み元ごとのフォーム一覧を返す
+	 *
+	 * 取り込み元のプラグインが無効でも、残っている投稿を一覧に出す。
+	 * 同じ取り込み元・投稿IDから作った Formii のフォームがあれば imported に並べる。
+	 *
+	 * @since  1.10.0
+	 * @return WP_REST_Response
+	 */
+	public function get_import_sources() {
+		$imported_by_plugin = $this->find_imported_forms();
+
+		$sources = array();
+		foreach ( Formii_Importer::get_importers() as $slug => $importer ) {
+			$imported = isset( $imported_by_plugin[ $slug ] ) ? $imported_by_plugin[ $slug ] : array();
+			$forms    = array();
+			foreach ( $importer->get_source_posts() as $post ) {
+				$title   = trim( wp_strip_all_tags( $post->post_title ) );
+				$forms[] = array(
+					'postId'   => (int) $post->ID,
+					'title'    => $title,
+					'status'   => $post->post_status,
+					'imported' => isset( $imported[ $post->ID ] ) ? $imported[ $post->ID ] : array(),
+				);
+			}
+			$sources[] = array(
+				'plugin'  => $slug,
+				'label'   => $importer->get_label(),
+				'active'  => $importer->is_plugin_active(),
+				'version' => $importer->get_plugin_version(),
+				'forms'   => $forms,
+			);
+		}
+
+		return new WP_REST_Response( array( 'sources' => $sources ), 200 );
+	}
+
+	/**
+	 * 選んだフォームの変換結果を返す（保存しない）
+	 *
+	 * @since  1.10.0
+	 * @param  WP_REST_Request $request リクエストオブジェクト.
+	 * @return WP_REST_Response|WP_Error
+	 */
+	public function preview_import( $request ) {
+		$targets = $this->resolve_import_targets( $request );
+		if ( is_wp_error( $targets ) ) {
+			return $targets;
+		}
+
+		$items = array();
+		foreach ( $targets['posts'] as $post ) {
+			$converted = $this->convert_import_post( $targets['importer'], $post );
+			$items[]   = array(
+				'postId'      => (int) $post->ID,
+				'name'        => $this->import_form_name( $converted['name'] ),
+				'form_config' => Formii_Sanitizer::sanitize_form_config( $converted['form_config'] ),
+				'notices'     => $converted['notices'],
+			);
+		}
+
+		return new WP_REST_Response( array( 'items' => $items ), 200 );
+	}
+
+	/**
+	 * 選んだフォームを Formii の下書きとして作る
+	 *
+	 * 取り込み元のデータは読むだけで書き換えない。同じフォームをもう一度取り込んだときは、
+	 * 上書きせず新しいフォームとして作る（名前には連番が付く）。
+	 * 途中の1件の保存に失敗しても残りは続け、失敗した分は error を付けて返す
+	 * （作れた分を巻き戻さずに全体を失敗にすると、再実行で作れた分が重複するため）。
+	 *
+	 * @since  1.10.0
+	 * @param  WP_REST_Request $request リクエストオブジェクト.
+	 * @return WP_REST_Response|WP_Error
+	 */
+	public function run_import( $request ) {
+		$targets = $this->resolve_import_targets( $request );
+		if ( is_wp_error( $targets ) ) {
+			return $targets;
+		}
+
+		$items = array();
+		foreach ( $targets['posts'] as $post ) {
+			$converted = $this->convert_import_post( $targets['importer'], $post );
+			$form      = $this->insert_form(
+				$this->import_form_name( $converted['name'] ),
+				Formii_Sanitizer::sanitize_form_config( $converted['form_config'] ),
+				'draft'
+			);
+			if ( null === $form ) {
+				$items[] = array(
+					'postId' => (int) $post->ID,
+					'name'   => $this->import_form_name( $converted['name'] ),
+					'error'  => __( 'Failed to save form', 'formii' ),
+				);
+				continue;
+			}
+
+			$items[] = array(
+				'postId'    => (int) $post->ID,
+				'formId'    => (int) $form['id'],
+				'name'      => $form['form_name'],
+				'shortcode' => $form['shortcode'],
+				'editUrl'   => admin_url( 'admin.php?page=formii-form-builder&action=edit&form_id=' . (int) $form['id'] ),
+				'notices'   => $converted['notices'],
+			);
+		}
+
+		return new WP_REST_Response( array( 'items' => $items ), 201 );
+	}
+
+	/**
+	 * 取り込み元のフォームを変換する
+	 *
+	 * 保存する設定（検証メッセージなど）はフォームを見る訪問者向けなので、サイトの言語で作る。
+	 * 確認画面と結果画面に出す注意書きは管理画面を使う人向けなので、利用者の言語で作る。
+	 * 変換は保存を伴わないため、利用者の言語がサイトの言語と違うときだけ、
+	 * 利用者の言語でもう一度変換して注意書きを差し替える。
+	 * 注意書きの件数と code は言語によらず同じになる前提で、2回目の変換は注意書きだけを使う。
+	 * 切り替え先の言語パックが入っていないと switch_to_locale() は切り替えないため、
+	 * その言語の訳は出ず、そのときの要求の言語のまま作る。
+	 *
+	 * @since  1.10.0
+	 * @param  Formii_Importer $importer 取り込み元.
+	 * @param  WP_Post         $post     取り込み元のフォームの投稿.
+	 * @return array{name: string, form_config: array, notices: array}
+	 */
+	private function convert_import_post( Formii_Importer $importer, WP_Post $post ) {
+		$switched  = switch_to_locale( get_locale() );
+		$converted = $importer->convert( $post );
+		if ( $switched ) {
+			restore_previous_locale();
+		}
+
+		if ( get_user_locale() !== get_locale() ) {
+			$switched             = switch_to_user_locale( get_current_user_id() );
+			$converted['notices'] = $importer->convert( $post )['notices'];
+			if ( $switched ) {
+				restore_previous_locale();
+			}
+		}
+
+		return $converted;
+	}
+
+	/**
+	 * リクエストの取り込み元と投稿IDを確かめ、取り込むフォームの投稿を返す
+	 *
+	 * 投稿タイプが取り込み元と違う ID が1つでもあれば、何もせずに拒否する。
+	 *
+	 * @since  1.10.0
+	 * @param  WP_REST_Request $request リクエストオブジェクト.
+	 * @return array{importer: Formii_Importer, posts: WP_Post[]}|WP_Error
+	 */
+	private function resolve_import_targets( $request ) {
+		$importer = Formii_Importer::get_importer( (string) $request->get_param( 'plugin' ) );
+		if ( null === $importer ) {
+			return new WP_Error( 'unknown_import_plugin', __( 'Unknown import source.', 'formii' ), array( 'status' => 400 ) );
+		}
+
+		$posts = array();
+		foreach ( array_unique( array_map( 'absint', (array) $request->get_param( 'post_ids' ) ) ) as $post_id ) {
+			$post = $importer->get_source_post( $post_id );
+			if ( null === $post ) {
+				return new WP_Error( 'invalid_import_source', __( 'The selected form was not found in the source plugin.', 'formii' ), array( 'status' => 400 ) );
+			}
+			$posts[] = $post;
+		}
+
+		return array(
+			'importer' => $importer,
+			'posts'    => $posts,
+		);
+	}
+
+	/**
+	 * 取り込むフォームの名前（タグを除き、form_name 列の 255 文字に連番の分を残して収める）
+	 *
+	 * @since  1.10.0
+	 * @param  string $name 変換結果のフォーム名.
+	 * @return string
+	 */
+	private function import_form_name( $name ) {
+		return mb_substr( sanitize_text_field( $name ), 0, 240 );
+	}
+
+	/**
+	 * 取り込み元から作った Formii のフォームを、取り込み元・元の投稿IDごとに返す（削除済みを除く）
+	 *
+	 * @since  1.10.0
+	 * @return array<string, array<int, array<int, array{id: int, name: string}>>>
+	 */
+	private function find_imported_forms() {
+		global $wpdb;
+
+		$table_name = $wpdb->prefix . 'formii_forms';
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- 一覧を開いたときだけ読む独自テーブル.
+		$rows = $wpdb->get_results(
+			$wpdb->prepare(
+				// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- テーブル名は接頭辞から組み立てた固定値.
+				"SELECT id, form_name, form_config FROM {$table_name} WHERE deleted_at IS NULL AND form_config LIKE %s ORDER BY id ASC",
+				'%' . $wpdb->esc_like( '"importSource"' ) . '%'
+			),
+			ARRAY_A
+		);
+
+		$result = array();
+		foreach ( (array) $rows as $row ) {
+			$config = json_decode( (string) $row['form_config'], true );
+			if ( ! isset( $config['importSource']['plugin'], $config['importSource']['postId'] ) ) {
+				continue;
+			}
+			$result[ (string) $config['importSource']['plugin'] ][ (int) $config['importSource']['postId'] ][] = array(
+				'id'   => (int) $row['id'],
+				'name' => (string) $row['form_name'],
+			);
+		}
+		return $result;
 	}
 
 	/**

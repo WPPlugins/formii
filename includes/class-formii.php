@@ -103,6 +103,11 @@ class Formii {
 		require_once FORMII_PLUGIN_DIR . 'includes/class-formii-nonce.php';
 		require_once FORMII_PLUGIN_DIR . 'includes/class-formii-permissions.php';
 
+		// 他のフォームプラグイン（MW WP Form・Contact Form 7）からの取り込み.
+		require_once FORMII_PLUGIN_DIR . 'includes/importers/class-formii-importer.php';
+		require_once FORMII_PLUGIN_DIR . 'includes/importers/class-formii-importer-mw-wp-form.php';
+		require_once FORMII_PLUGIN_DIR . 'includes/importers/class-formii-importer-contact-form-7.php';
+
 		// パフォーマンスクラス
 		require_once FORMII_PLUGIN_DIR . 'includes/class-formii-transient.php';
 		require_once FORMII_PLUGIN_DIR . 'includes/class-formii-pagination.php';

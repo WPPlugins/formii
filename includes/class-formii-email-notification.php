@@ -217,7 +217,7 @@ class Formii_Email_Notification {
 
 		// 件名を取得
 		$form_name = isset( $form_config['form_name'] ) ? $form_config['form_name'] : __( 'Contact', 'formii' );
-		$subject   = self::get_admin_subject( $form_config, $form_name );
+		$subject   = self::get_admin_subject( $form_config, $form_name, $submission_data, $inquiry_id );
 
 		// 送信者情報（Reply-To に入れるため改行を取り除く）
 		$sender_name  = isset( $submission_data['sender_name'] ) ? Formii_Sanitizer::strip_line_breaks( $submission_data['sender_name'] ) : '';
@@ -236,6 +236,16 @@ class Formii_Email_Notification {
 		if ( ! empty( $sender_email ) ) {
 			$reply_to  = $sender_name ? "{$sender_name} <{$sender_email}>" : $sender_email;
 			$headers[] = "Reply-To: {$reply_to}";
+		}
+
+		// フォームごとの CC・BCC（検証を通ったアドレスだけを付ける。空なら付けない）。
+		$cc = self::get_admin_copy_recipients( $form_config, 'adminCc' );
+		if ( '' !== $cc ) {
+			$headers[] = "Cc: {$cc}";
+		}
+		$bcc = self::get_admin_copy_recipients( $form_config, 'adminBcc' );
+		if ( '' !== $bcc ) {
+			$headers[] = "Bcc: {$bcc}";
 		}
 
 		// フィルターフックで件名とメッセージをカスタマイズ可能に
@@ -303,19 +313,96 @@ class Formii_Email_Notification {
 	}
 
 	/**
+	 * 管理者通知の CC または BCC の宛先を取得
+	 *
+	 * settings.adminCc / settings.adminBcc（カンマ区切り）から、改行を除いたうえで
+	 * is_email() を通るアドレスだけを残して「, 」でつなぐ。1つも残らなければ空文字。
+	 * 値はヘッダーに入るため、改行や不正な文字を含むアドレスはここで落とす（#106 と同じ方針）。
+	 *
+	 * @since 1.10.0
+	 * @param array  $form_config フォーム設定.
+	 * @param string $key         adminCc または adminBcc.
+	 * @return string ヘッダーに入れる宛先。無ければ空文字.
+	 */
+	private static function get_admin_copy_recipients( $form_config, $key ) {
+		$raw = isset( $form_config['settings'][ $key ] ) && is_string( $form_config['settings'][ $key ] )
+			? $form_config['settings'][ $key ]
+			: '';
+
+		return implode( ', ', Formii_Sanitizer::sanitize_email_list( $raw ) );
+	}
+
+	/**
+	 * フォームの項目から、差し込みに使うキーの一覧を返す
+	 *
+	 * 送信データ（inquiry_data）のキーと同じ規則にする（Formii_Form_Handler: name があれば
+	 * sanitize_key( name )、無ければ sanitize_key( id )）。
+	 *
+	 * @since 1.10.0
+	 * @param array $form_config フォーム設定.
+	 * @return string[] 差し込みのキー.
+	 */
+	private static function get_field_placeholder_keys( $form_config ) {
+		$keys = array();
+		if ( empty( $form_config['fields'] ) || ! is_array( $form_config['fields'] ) ) {
+			return $keys;
+		}
+		foreach ( $form_config['fields'] as $field ) {
+			if ( ! is_array( $field ) ) {
+				continue;
+			}
+			$id  = isset( $field['id'] ) ? sanitize_key( (string) $field['id'] ) : '';
+			$key = isset( $field['name'] ) ? sanitize_key( (string) $field['name'] ) : $id;
+			if ( '' !== $key ) {
+				$keys[] = $key;
+			}
+		}
+		return $keys;
+	}
+
+	/**
 	 * 管理者通知の件名を取得
 	 *
+	 * 件名は settings.adminSubject（フォームの設定画面で入力）を使う。このキーが無いフォーム
+	 * （設定画面で保存する前の古いフォーム）だけ、旧来の emailNotification.adminEmail.subject を使う。
+	 * 差し込みは自動返信の本文と同じ apply_auto_reply_placeholders() で置き換える
+	 * （{項目ID}・{name}・{email}・{form_name} など）。空で送られて送信データに無い項目の差し込みは
+	 * 空文字にする。差し込んだ値の改行は半角スペースにする（ヘッダーに改行を入れないため）。
+	 *
 	 * @since 1.0.0
-	 * @param array  $form_config フォーム設定
-	 * @param string $form_name   フォーム名
+	 * @param array  $form_config     フォーム設定
+	 * @param string $form_name       フォーム名
+	 * @param array  $submission_data 送信データ
+	 * @param int    $inquiry_id      問い合わせID
 	 * @return string 件名
 	 */
-	private static function get_admin_subject( $form_config, $form_name ) {
-		// フォーム設定から取得
-		if ( ! empty( $form_config['emailNotification']['adminEmail']['subject'] ) ) {
-			$subject = $form_config['emailNotification']['adminEmail']['subject'];
-			// プレースホルダーを置換
-			$subject = str_replace( '{form_name}', $form_name, $subject );
+	private static function get_admin_subject( $form_config, $form_name, $submission_data = array(), $inquiry_id = 0 ) {
+		$custom_subject = '';
+		if ( isset( $form_config['settings'] ) && is_array( $form_config['settings'] ) && array_key_exists( 'adminSubject', $form_config['settings'] ) ) {
+			$custom_subject = is_string( $form_config['settings']['adminSubject'] ) ? trim( $form_config['settings']['adminSubject'] ) : '';
+		} elseif ( ! empty( $form_config['emailNotification']['adminEmail']['subject'] ) ) {
+			$custom_subject = (string) $form_config['emailNotification']['adminEmail']['subject'];
+		}
+
+		if ( '' !== $custom_subject ) {
+			$subject = self::apply_auto_reply_placeholders(
+				$custom_subject,
+				is_array( $submission_data ) ? $submission_data : array(),
+				$form_name,
+				get_bloginfo( 'name' ),
+				$inquiry_id
+			);
+
+			// 送信データに入らなかった項目（任意で空の項目、条件分岐で隠れた項目など）の差し込みを消す。
+			$leftovers = array();
+			foreach ( self::get_field_placeholder_keys( $form_config ) as $key ) {
+				$leftovers[ '{' . $key . '}' ] = '';
+			}
+			if ( ! empty( $leftovers ) ) {
+				$subject = strtr( $subject, $leftovers );
+			}
+
+			$subject = (string) preg_replace( '/[\r\n]+/', ' ', $subject );
 		} else {
 			// デフォルト件名
 			/* translators: %s: フォーム名 */
@@ -1304,24 +1391,31 @@ class Formii_Email_Notification {
 			}
 		}
 
-		$result = $template;
-		// ビルダーが案内する短縮プレースホルダー（{name}/{email}/{message}）。
-		$result = str_replace( '{name}', $raw_sender_name, $result );
-		$result = str_replace( '{email}', $raw_sender_email, $result );
-		$result = str_replace( '{message}', $raw_message, $result );
-		// 従来のプレースホルダーも後方互換で置換。
-		$result = str_replace( '{sender_name}', $raw_sender_name, $result );
-		$result = str_replace( '{form_name}', $form_name, $result );
-		$result = str_replace( '{site_name}', $site_name, $result );
-		$result = str_replace( '{inquiry_id}', (string) $inquiry_id, $result );
+		// 置換表を1つにまとめ、strtr で1回だけ置き換える。順に str_replace をかけると、
+		// 送信者が入力した値の中の「{...}」が後の置換で別の差し込みとして展開されてしまうため。
+		$map = array(
+			// ビルダーが案内する短縮プレースホルダー（{name}/{email}/{message}）。
+			'{name}'        => $raw_sender_name,
+			'{email}'       => $raw_sender_email,
+			'{message}'     => $raw_message,
+			// 従来のプレースホルダーも後方互換で置換。
+			'{sender_name}' => $raw_sender_name,
+			'{form_name}'   => (string) $form_name,
+			'{site_name}'   => (string) $site_name,
+			'{inquiry_id}'  => (string) $inquiry_id,
+		);
 
-		// 問い合わせデータのプレースホルダー（{field_id}）を置換。
+		// 問い合わせデータのプレースホルダー（{field_id}）。上の名前と重なる項目は上を優先する（従来と同じ）。
 		foreach ( $inquiry_data as $field_id => $entry ) {
+			$token = '{' . $field_id . '}';
+			if ( array_key_exists( $token, $map ) ) {
+				continue;
+			}
 			list( , $field_value ) = self::resolve_field_entry( $field_id, $entry );
-			$result                = str_replace( '{' . $field_id . '}', self::format_field_value( $field_value ), $result );
+			$map[ $token ]         = self::format_field_value( $field_value );
 		}
 
-		return $result;
+		return strtr( (string) $template, $map );
 	}
 
 	/**
