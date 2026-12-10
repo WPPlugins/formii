@@ -1,84 +1,97 @@
 === Formii ===
 Contributors: spiraledge
-Tags: contact form, form builder, inquiry management, confirmation, japanese
+Tags: contact form, form builder, form submissions, inbox, japanese
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.10.0
+Stable tag: 1.11.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Contact forms with built-in inquiry management and a confirmation screen. Drag-and-drop builder, plus optional fields for Japanese forms.
+Contact forms that save every submission to a built-in inbox in your WordPress admin. Drag-and-drop builder, review step, and auto-replies.
 
 == Description ==
 
-**Formii** is a contact form plugin with an intuitive drag-and-drop form builder and built-in inquiry management — no external service required. It also includes optional fields for Japanese forms, such as furigana and a 47-prefecture address field.
+**Formii** is a contact form plugin that keeps every message you receive. Each submission is saved to your WordPress database and lands in a built-in inbox, where you can search it, open it, and mark it as read or unread. You don't need a separate plugin to store entries, and you don't need an outside service to receive them.
+
+Build forms with the drag-and-drop editor, let visitors review their answers before they send, and send them an automatic reply. When the form has an email field, admin notifications use the sender's address as Reply-To, so you can answer straight from your mail app. The free plugin has no limit on the number of forms and makes no external network requests.
+
+Switching from Contact Form 7? Formii can import your forms, including fields and email settings (admin notifications and auto-replies). It also imports from MW WP Form. Imported forms are created as drafts, and your original forms are not changed. See the guides for [Contact Form 7](https://formii.net/en/articles/migrate-from-contact-form-7) and [MW WP Form](https://formii.net/en/articles/migrate-from-mw-wp-form).
 
 = Key Features =
+
+**Built-in Inbox**
+
+* Every submission is saved to your own WordPress database
+* Inbox with filters by form, read status, and date, plus search by name or email
+* Open any entry to see everything the visitor sent
+* New messages stay highlighted until you open them
 
 **Form Builder**
 
 * Drag-and-drop form creation
-* Create as many forms as you need — each form gets its own shortcode
-* Form status management (draft / published)
+* Create as many forms as you need, each with its own shortcode
+* Save forms as drafts and publish them when they're ready
+* Live preview tab, so you can check a form before it goes live
 * Real-time save indicator in the editor
-* Live preview tab (see your form before publishing)
-* Confirmation screen before submission — on by default, and you can turn it off for each form
 
-**Field Types**
+**Review Step & Emails**
+
+* Visitors can review their answers before sending. The review step is on by default, and you can turn it off for each form
+* Admin notification for every new submission, with the sender's address set as Reply-To
+* Optional CC and BCC recipients for admin notifications
+* Auto-reply email to the person who filled in the form
+* Subject and body can be customized for each form
+* Optional "Powered by Formii" credit in auto-reply emails. It's off by default, and you can turn it on in Settings
+
+**Field Types & Validation**
 
 * Text, email, textarea, select, radio, checkbox, and privacy consent
-* Full name (last / first), birthdate, gender, and confirmation email
+* Name (separate inputs for family name and given name, always shown family name first), birthdate, gender, and a confirm-email field
+* Required fields, minimum and maximum length, and regular-expression patterns
+* Custom error messages for each field
 
-**Fields for Japanese Forms**
+**Privacy**
 
-Use these optional fields when your form collects Japanese contact details:
+* Submissions stay in your WordPress database and are never sent to a third-party service
+* The free plugin makes no external network requests
+* Sender IP addresses and user agents are not stored unless you turn that on in Settings
+* Works with the WordPress personal data export and erase tools, and adds suggested text to your privacy policy guide
 
-* Postal code field (auto-inserts hyphens as you type)
-* Phone number field (auto-inserts hyphens as you type)
-* Address field — postal code, a 47-prefecture select, and city / town / building inputs (all offline; the prefecture list is bundled)
-* Furigana field — choose katakana, hiragana, or no restriction; input in the other kana is converted automatically
+**Import from Contact Form 7**
 
-> **Note:** Postal-code **address auto-fill** (fills prefecture / city / town from the postal code) is part of **Formii Pro** (Personal plan and above). The free plugin makes no external network requests.
-
-**Validation**
-
-* Required field check
-* Min/max character length
-* Regular expression validation
-* Custom error messages per field
-
-**Inquiry Management**
-
-Formii stores every submission in your own WordPress database and gives you a built-in inbox:
-
-* Inquiry list with keyword search and pagination
-* Inquiry detail view — see all submitted data at a glance
-* Read / unread tracking — new inquiries stay highlighted until you open them
-
-**Email Notifications**
-
-* Admin notification email on new inquiry
-* Auto-reply email to the submitter
-* Customizable subject and body per form
-* Optional "Powered by Formii" credit in auto-reply emails — off by default; you can turn it on in Settings
+* Bring over your Contact Form 7 forms, including fields, admin notifications, and auto-replies
+* Forms from MW WP Form can be imported too
+* Imported forms are created as drafts, and the original forms are left untouched
 
 **Thank You Page**
 
 * Show a custom message after submission
 * Or redirect to a URL of your choice
 
+**Accessibility**
+
+* Built to WCAG 2.1 AA guidelines, with keyboard navigation, ARIA attributes, focus management, and sufficient color contrast
+
 **Security**
 
+* Auto-reply sending limits stop your form from being used to send mass email
+* Line breaks are stripped from email headers to block header injection
 * Nonce verification on all endpoints
 * Permission checks (manage_options / edit_posts)
 * `$wpdb->prepare()` for all database queries
 * Output escaping (`esc_html`, `esc_attr`, `esc_url`)
 * ABSPATH guard (prevents direct file access)
 
-**Accessibility**
+**Fields for Japanese Forms (optional)**
 
-* Follows WCAG 2.1 AA guidelines — keyboard navigation, ARIA attributes, focus management, and sufficient color contrast
+If your site serves visitors in Japan, these fields follow Japanese conventions. Sites elsewhere can skip them and use text fields instead.
+
+* Address: postal code, a 47-prefecture select, and city / town / building inputs (works offline; the prefecture list is bundled)
+* Postal code and phone number in Japanese formats, with hyphens added as you type. The phone number field accepts Japanese numbers only
+* Furigana (the katakana or hiragana reading of a name). Choose katakana, hiragana, or either; input in the other kana is converted automatically
+
+Postal-code address auto-fill, which fills in the prefecture and city from the postal code, is part of Formii Pro (Personal plan and above).
 
 = Shortcode =
 
@@ -96,7 +109,7 @@ It shows a notice only when it is needed — for example, when the auto-reply em
 
 = Formii Pro =
 
-Formii Pro is a separate paid add-on available from https://formii.net/en/pricing. It adds team workflow and extra field types on top of the free plugin: inquiry status tracking for your team (in progress / completed / spam, plus custom statuses), starred inquiries, advanced field types (date/time, number, rating, confirmation, section, hidden, file upload), internal memos, replying to inquiries by email from the admin screen with a reply history, bulk operations, CSV export (UTF-8 & Shift_JIS), postal-code address auto-fill, furigana auto-fill, adding forms to pages and posts from the form editor, spam protection (reCAPTCHA v3, honeypot, rate limiting), submission periods and capacity limits, inquiry retention (automatic deletion of old inquiries), and conditional logic. Formii Pro is optional — the free plugin above works fully on its own, with no limit on the number of forms.
+Formii Pro is a separate paid add-on available from https://formii.net/en/pricing. It adds team workflow and extra field types on top of the free plugin: status tracking for your team (in progress / completed / spam, plus custom statuses), starred submissions, advanced field types (date/time, number, rating, confirmation, section, hidden, file upload), internal memos, replying to submissions by email from the admin screen with a reply history, bulk operations, CSV export (UTF-8 & Shift_JIS), postal-code address auto-fill, furigana auto-fill, adding forms to pages and posts from the form editor, spam protection (reCAPTCHA v3, honeypot, rate limiting), submission periods and capacity limits, data retention (automatic deletion of old submissions), and conditional logic. Formii Pro is optional — the free plugin above works fully on its own, with no limit on the number of forms.
 
 = External Services =
 
@@ -134,21 +147,25 @@ The build uses `@wordpress/scripts` (webpack); the entry points are defined in `
 
 Yes. The free plugin has no limit on the number of forms, and each form has its own shortcode.
 
-= Does it have a confirmation screen? =
+= Can I move my forms from MW WP Form or Contact Form 7? =
 
-Yes. The free plugin can show visitors a confirmation screen before they submit. It is on by default, and you can turn it off for each form.
+Yes. Go to Inquiry Management → Form Builder and click "Import from another plugin". Keep the original plugin deactivated rather than deleted until you finish: deleting it from the admin removes its form data.
+
+= Can visitors review their answers before sending? =
+
+Yes. The free plugin shows visitors a review screen with their answers before they submit. It is on by default, and you can turn it off for each form.
 
 = Can I use Formii outside Japan? =
 
-Yes. Formii works on any WordPress site, and its screens are in English unless your site uses a language with a translation. The postal code, phone number, address, and furigana fields follow Japanese formats, so for other countries, use text fields instead.
+Yes. Formii is a general-purpose contact form plugin. It works on any WordPress site, and its screens are in English unless your site uses a language with a translation. The postal code, phone number, address, and furigana fields follow Japanese formats, and the phone number field accepts Japanese numbers only, so for other countries, use text fields instead. The name field shows the family name before the given name, and that order cannot be changed. If you prefer a single name input, use a text field.
 
-= Where is inquiry data stored? =
+= Where are submissions stored? =
 
-All inquiry data is stored in your own WordPress database (`wp_formii_inquiries` table). The free plugin makes no external network requests at all — no submission data or any other data ever leaves your site.
+All submissions are stored in your own WordPress database (`wp_formii_inquiries` table). The free plugin makes no external network requests at all — no submission data or any other data ever leaves your site.
 
 = Does Formii store the sender's IP address? =
 
-Not by default. Formii does not store the sender's IP address or browser user agent. To store them with each inquiry, turn on "Sender technical information" in Settings. If you do, mention it in your privacy policy.
+Not by default. Formii does not store the sender's IP address or browser user agent. To store them with each submission, turn on "Sender technical information" in Settings. If you do, mention it in your privacy policy.
 
 = Does the address field work offline? =
 
@@ -160,7 +177,7 @@ Yes. Formii has been tested with PHP 8.0, 8.1, and 8.2.
 
 = Is the plugin accessible? =
 
-Yes. The plugin follows WCAG 2.1 AA guidelines — keyboard navigation, ARIA attributes, focus management, and sufficient color contrast are all implemented.
+Yes. Formii is built to WCAG 2.1 AA guidelines, with keyboard navigation, ARIA attributes, focus management, and sufficient color contrast.
 
 = Where do I report security bugs found in this plugin? =
 
@@ -174,11 +191,18 @@ Yes. Email security@spiraledge.jp. Please do not post security issues in the sup
 
 1. Form Builder — add fields with a click and drag them to reorder
 2. Form List — manage your forms and copy their shortcodes
-3. Inquiry List — filter inquiries by form, read status, and date, or search by name or email
-4. Inquiry Detail — view the submitted data and mark it as read or unread
+3. Inbox — filter submissions by form, read status, and date, or search by name or email
+4. Submission Detail — view everything the visitor sent and mark it as read or unread
 5. Settings — set the sender address and where notifications are sent
 
 == Changelog ==
+
+= 1.11.0 =
+* Security: field labels on the confirmation screen are now escaped before they are inserted into the page, so a label containing HTML entities can no longer run as markup
+* Changed: fields without a character limit now have a default limit: 10,000 characters for multi-line text and 1,000 characters for other inputs. Limits set in the form builder still take priority. Email fields are always limited to 254 characters
+* Fixed: a submission failed to save when the first text field was longer than 255 characters
+* Fixed: commas and angle brackets in the submitter's name are removed from the Reply-To header of the admin notification email
+* Fixed: deleting the plugin now also removes uploaded attachments in uploads/formii/
 
 = 1.10.0 =
 * New: import forms from MW WP Form and Contact Form 7. Click "Import from another plugin" in the form list, review what will be imported, and the forms are created as Formii drafts. The original forms are not changed, and settings that cannot be imported are listed on the review and result screens
@@ -264,6 +288,9 @@ Yes. Email security@spiraledge.jp. Please do not post security issues in the sup
 * Full GPL v2 license
 
 == Upgrade Notice ==
+
+= 1.11.0 =
+Security fix for the confirmation screen, and a default character limit for fields that had none. Updating is recommended.
 
 = 1.10.0 =
 Adds importing forms from MW WP Form and Contact Form 7, and CC, BCC, and a custom subject for admin notification emails. No changes to your forms are needed.

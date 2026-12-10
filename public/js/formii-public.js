@@ -420,6 +420,11 @@
 		// 姓・名 / フリガナ等の複合フィールドは 1 行にまとめるため、処理済みラッパーを記録。
 		const processedComposites = [];
 
+		// 項目名を HTML に入れる前にエスケープする。.text() は実体参照を文字に戻すため、
+		// 保存値の「&lt;img …&gt;」がそのままつなぐとタグになる（点検報告 低-1）。
+		const labelHtml = ( $label ) =>
+			$( '<div>' ).text( $label.text().trim() ).html();
+
 		form.find( 'input, textarea, select' ).each( function () {
 			const field = $( this );
 
@@ -486,7 +491,7 @@
 				html += '<tr>';
 				html +=
 					'<th class="formii-confirmation-label">' +
-					addrLabel.text().trim() +
+					labelHtml( addrLabel ) +
 					'</th>';
 				html +=
 					'<td class="formii-confirmation-value">' +
@@ -531,7 +536,7 @@
 				html += '<tr>';
 				html +=
 					'<th class="formii-confirmation-label">' +
-					bdLabel.text().trim() +
+					labelHtml( bdLabel ) +
 					'</th>';
 				html +=
 					'<td class="formii-confirmation-value">' +
@@ -570,7 +575,7 @@
 				html += '<tr>';
 				html +=
 					'<th class="formii-confirmation-label">' +
-					compLabel.text().trim() +
+					labelHtml( compLabel ) +
 					'</th>';
 				html +=
 					'<td class="formii-confirmation-value">' +
@@ -617,7 +622,7 @@
 				html += '<tr>';
 				html +=
 					'<th class="formii-confirmation-label">' +
-					cbLabel.text().trim() +
+					labelHtml( cbLabel ) +
 					'</th>';
 				html +=
 					'<td class="formii-confirmation-value">' + cbVal + '</td>';
@@ -692,11 +697,11 @@
 			// 改行をHTMLの<br>に変換
 			value = $( '<div>' ).text( value ).html().replace( /\n/g, '<br>' );
 
-			const labelText = fieldLabel.text().trim();
-
 			html += '<tr>';
 			html +=
-				'<th class="formii-confirmation-label">' + labelText + '</th>';
+				'<th class="formii-confirmation-label">' +
+				labelHtml( fieldLabel ) +
+				'</th>';
 			html += '<td class="formii-confirmation-value">' + value + '</td>';
 			html += '</tr>';
 		} );

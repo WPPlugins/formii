@@ -234,8 +234,11 @@ class Formii_Email_Notification {
 
 		// 送信者のメールアドレスがある場合はReply-Toを設定
 		if ( ! empty( $sender_email ) ) {
-			$reply_to  = $sender_name ? "{$sender_name} <{$sender_email}>" : $sender_email;
-			$headers[] = "Reply-To: {$reply_to}";
+			// wp_mail はカンマで宛先を区切り、<> で表示名とアドレスを分けるため、名前に含まれる
+			// これらの記号で Reply-To に別の宛先を足せないよう取り除く。
+			$sender_name = trim( preg_replace( '/\s+/u', ' ', str_replace( array( ',', ';', '<', '>', '"' ), ' ', $sender_name ) ) );
+			$reply_to    = '' !== $sender_name ? "{$sender_name} <{$sender_email}>" : $sender_email;
+			$headers[]   = "Reply-To: {$reply_to}";
 		}
 
 		// フォームごとの CC・BCC（検証を通ったアドレスだけを付ける。空なら付けない）。

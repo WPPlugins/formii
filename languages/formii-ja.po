@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Formii 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/formii\n"
-"POT-Creation-Date: 2026-12-04T09:47:51+00:00\n"
+"POT-Creation-Date: 2026-12-04T18:27:40+00:00\n"
 "PO-Revision-Date: 2026-02-02T09:00:00+00:00\n"
 "Last-Translator: \n"
 "Language-Team: Japanese\n"
@@ -329,73 +329,73 @@ msgid "Contact"
 msgstr "お問い合わせ"
 
 #. translators: %s: フォーム名
-#: includes/class-formii-email-notification.php:409
+#: includes/class-formii-email-notification.php:412
 #, php-format
 msgid "[%s] New inquiry received"
 msgstr "[%s] 新しい問い合わせを受信しました"
 
-#: includes/class-formii-email-notification.php:478
-#: includes/class-formii-email-notification.php:693 build/admin/form-builder.js:7
+#: includes/class-formii-email-notification.php:481
+#: includes/class-formii-email-notification.php:696 build/admin/form-builder.js:7
 #: src/admin/components/FormBuilder/FormSettings.jsx:401
 msgid "New inquiry received"
 msgstr "新しい問い合わせを受信しました"
 
 #. translators: %s: form name
-#: includes/class-formii-email-notification.php:486
-#: includes/class-formii-email-notification.php:696
+#: includes/class-formii-email-notification.php:489
+#: includes/class-formii-email-notification.php:699
 #, php-format
 msgid "An inquiry was submitted from the form \"%s\"."
 msgstr "フォーム「%s」から問い合わせが送信されました。"
 
-#: includes/class-formii-email-notification.php:492
-#: includes/class-formii-email-notification.php:699
+#: includes/class-formii-email-notification.php:495
+#: includes/class-formii-email-notification.php:702
 msgid "Inquiry ID"
 msgstr "問い合わせ ID"
 
-#: includes/class-formii-email-notification.php:501
-#: includes/class-formii-email-notification.php:703
+#: includes/class-formii-email-notification.php:504
+#: includes/class-formii-email-notification.php:706
 msgid "Sender name"
 msgstr "送信者名"
 
-#: includes/class-formii-email-notification.php:510
-#: includes/class-formii-email-notification.php:705
-#: includes/class-formii-email-notification.php:1509
-#: includes/class-formii-email-notification.php:1510 includes/class-formii-privacy.php:225
+#: includes/class-formii-email-notification.php:513
+#: includes/class-formii-email-notification.php:708
+#: includes/class-formii-email-notification.php:1512
+#: includes/class-formii-email-notification.php:1513 includes/class-formii-privacy.php:225
 msgid "Email address"
 msgstr "メールアドレス"
 
-#: includes/class-formii-email-notification.php:543
-#: includes/class-formii-email-notification.php:719
+#: includes/class-formii-email-notification.php:546
+#: includes/class-formii-email-notification.php:722
 msgid "Submission date"
 msgstr "送信日時"
 
-#: includes/class-formii-email-notification.php:550
-#: includes/class-formii-email-notification.php:719
+#: includes/class-formii-email-notification.php:553
+#: includes/class-formii-email-notification.php:722
 msgctxt "email submission date format"
 msgid "Y-m-d H:i:s"
 msgstr "Y年n月j日 H:i:s"
 
-#: includes/class-formii-email-notification.php:557
-#: includes/class-formii-email-notification.php:726 includes/class-formii-privacy.php:255
+#: includes/class-formii-email-notification.php:560
+#: includes/class-formii-email-notification.php:729 includes/class-formii-privacy.php:255
 #: build/admin/inquiry-list.js:1 src/admin/components/InquiryDetailModal.jsx:409
 msgid "Attachments"
 msgstr "添付ファイル"
 
-#: includes/class-formii-email-notification.php:567
+#: includes/class-formii-email-notification.php:570
 msgid "Please view the attachment in the admin panel."
 msgstr "添付ファイルは管理画面でご確認ください。"
 
-#: includes/class-formii-email-notification.php:579
-#: includes/class-formii-email-notification.php:731
+#: includes/class-formii-email-notification.php:582
+#: includes/class-formii-email-notification.php:734
 msgid "View details in admin panel"
 msgstr "管理画面で詳細を確認"
 
-#: includes/class-formii-email-notification.php:590
-#: includes/class-formii-email-notification.php:734
+#: includes/class-formii-email-notification.php:593
+#: includes/class-formii-email-notification.php:737
 msgid "This email was sent automatically."
 msgstr "このメールは自動送信されています。"
 
-#: includes/class-formii-email-notification.php:851
+#: includes/class-formii-email-notification.php:854
 msgid ""
 "Your inquiry has been sent. However, because many inquiries were received in a short period, the "
 "confirmation email (auto-reply) was not sent for security reasons."
@@ -403,110 +403,110 @@ msgstr ""
 "お問い合わせは送信されました。ただし、短時間に多くのお問い合わせがあったため、セキュリティ上の理"
 "由から確認メール (自動返信) は送信していません。"
 
-#: includes/class-formii-email-notification.php:1040
-#: includes/class-formii-email-notification.php:1357 build/admin/form-builder.js:7
+#: includes/class-formii-email-notification.php:1043
+#: includes/class-formii-email-notification.php:1360 build/admin/form-builder.js:7
 #: src/admin/components/FormBuilder/FormSettings.jsx:240
 #: src/admin/components/FormBuilder/FormSettings.jsx:274
 msgid "Thank you for your inquiry"
 msgstr "お問い合わせありがとうございます"
 
 #. translators: %s: 送信者名
-#: includes/class-formii-email-notification.php:1151
-#: includes/class-formii-email-notification.php:1289
+#: includes/class-formii-email-notification.php:1154
+#: includes/class-formii-email-notification.php:1292
 #, php-format
 msgid "Dear %s"
 msgstr "%s 様"
 
-#: includes/class-formii-email-notification.php:1164
-#: includes/class-formii-email-notification.php:1296
+#: includes/class-formii-email-notification.php:1167
+#: includes/class-formii-email-notification.php:1299
 msgid "Thank you very much for contacting us."
 msgstr "この度はお問い合わせいただき、誠にありがとうございます。"
 
-#: includes/class-formii-email-notification.php:1165
-#: includes/class-formii-email-notification.php:1297
+#: includes/class-formii-email-notification.php:1168
+#: includes/class-formii-email-notification.php:1300
 msgid "We have received your inquiry with the following details."
 msgstr "以下の内容でお問い合わせを承りました。"
 
-#: includes/class-formii-email-notification.php:1174
-#: includes/class-formii-email-notification.php:1302
+#: includes/class-formii-email-notification.php:1177
+#: includes/class-formii-email-notification.php:1305
 msgid "Submitted content"
 msgstr "送信内容"
 
-#: includes/class-formii-email-notification.php:1197
-#: includes/class-formii-email-notification.php:1315
+#: includes/class-formii-email-notification.php:1200
+#: includes/class-formii-email-notification.php:1318
 msgid "Reference number"
 msgstr "受付番号"
 
-#: includes/class-formii-email-notification.php:1217
-#: includes/class-formii-email-notification.php:1322
+#: includes/class-formii-email-notification.php:1220
+#: includes/class-formii-email-notification.php:1325
 msgid "We will review your inquiry and a representative will contact you shortly."
 msgstr "内容を確認の上、担当者よりご連絡いたします。"
 
-#: includes/class-formii-email-notification.php:1218
-#: includes/class-formii-email-notification.php:1323
+#: includes/class-formii-email-notification.php:1221
+#: includes/class-formii-email-notification.php:1326
 msgid "Thank you for your patience."
 msgstr "今しばらくお待ちくださいますようお願いいたします。"
 
-#: includes/class-formii-email-notification.php:1227
-#: includes/class-formii-email-notification.php:1327
+#: includes/class-formii-email-notification.php:1230
+#: includes/class-formii-email-notification.php:1330
 msgid "This email was sent automatically. Please do not reply to this email."
 msgstr "このメールは自動送信されています。このメールに返信しないでください。"
 
 #. translators: %s: Formii のリンク
-#: includes/class-formii-email-notification.php:1238
-#: includes/class-formii-email-notification.php:1333
+#: includes/class-formii-email-notification.php:1241
+#: includes/class-formii-email-notification.php:1336
 #, php-format
 msgid "Powered by %s"
 msgstr "Powered by %s"
 
-#: includes/class-formii-email-notification.php:1458 includes/class-formii-shortcode.php:482
+#: includes/class-formii-email-notification.php:1461 includes/class-formii-shortcode.php:482
 #: build/admin/inquiry-list.js:1 src/admin/components/InquiryDetailModal.jsx:363
 msgid "Agreed"
 msgstr "同意する"
 
-#: includes/class-formii-email-notification.php:1507
-#: includes/class-formii-email-notification.php:1508 includes/class-formii-privacy.php:221
+#: includes/class-formii-email-notification.php:1510
+#: includes/class-formii-email-notification.php:1511 includes/class-formii-privacy.php:221
 #: build/admin/inquiry-list.js:18 src/admin/pages/InquiryListPage.jsx:767
 msgid "Name"
 msgstr "名前"
 
-#: includes/class-formii-email-notification.php:1511
+#: includes/class-formii-email-notification.php:1514
 msgid "Phone number"
 msgstr "電話番号"
 
-#: includes/class-formii-email-notification.php:1512
+#: includes/class-formii-email-notification.php:1515
 msgid "Company name"
 msgstr "会社名"
 
-#: includes/class-formii-email-notification.php:1513
+#: includes/class-formii-email-notification.php:1516
 msgid "Subject"
 msgstr "件名"
 
-#: includes/class-formii-email-notification.php:1514
-#: includes/class-formii-email-notification.php:1515
-#: includes/class-formii-email-notification.php:1516 build/admin/form-builder.js:8
+#: includes/class-formii-email-notification.php:1517
+#: includes/class-formii-email-notification.php:1518
+#: includes/class-formii-email-notification.php:1519 build/admin/form-builder.js:8
 #: src/admin/pages/FormEditorPage.jsx:56
 msgid "Inquiry content"
 msgstr "お問い合わせ内容"
 
-#: includes/class-formii-email-notification.php:1517 build/admin/form-builder.js:1
+#: includes/class-formii-email-notification.php:1520 build/admin/form-builder.js:1
 #: build/admin/form-builder.js:7 src/admin/components/FormBuilder/FieldEditorSidebar.jsx:260
 #: src/admin/data/createField.js:26 src/admin/data/fieldTypes.js:166
 msgid "Address"
 msgstr "住所"
 
-#: includes/class-formii-email-notification.php:1518 public/partials/form-display.php:592
+#: includes/class-formii-email-notification.php:1521 public/partials/form-display.php:592
 #: build/admin/form-builder.js:7 build/admin/form-builder.js:8
 #: src/admin/components/FormBuilder/FieldEditorSidebar.jsx:544
 #: src/admin/components/FormBuilder/FormPreview.jsx:342
 msgid "Prefecture"
 msgstr "都道府県"
 
-#: includes/class-formii-email-notification.php:1519
+#: includes/class-formii-email-notification.php:1522
 msgid "Category"
 msgstr "カテゴリー"
 
-#: includes/class-formii-email-notification.php:1520
+#: includes/class-formii-email-notification.php:1523
 msgid "Inquiry type"
 msgstr "お問い合わせ種別"
 
@@ -548,79 +548,86 @@ msgstr "無効なフォーム設定です。"
 msgid "Duplicate submission detected. Please try again later."
 msgstr "重複送信が検出されました。しばらくしてからもう一度お試しください。"
 
-#: includes/class-formii-form-handler.php:476
+#: includes/class-formii-form-handler.php:480
 msgid "Failed to save to database."
 msgstr "データベースへの保存に失敗しました。"
 
+#. translators: %d: 最大文字数
+#: includes/class-formii-form-handler.php:600 includes/class-formii-shortcode.php:496
+#: includes/class-formii-validator.php:323
+#, php-format
+msgid "Please enter no more than %d characters"
+msgstr "%d文字以内で入力してください"
+
 #. translators: %s: フィールド名
-#: includes/class-formii-form-handler.php:615 includes/class-formii-form-handler.php:669
-#: includes/class-formii-form-handler.php:729 includes/class-formii-form-handler.php:776
-#: includes/class-formii-form-handler.php:803 includes/class-formii-form-handler.php:839
-#: includes/class-formii-form-handler.php:903
+#: includes/class-formii-form-handler.php:632 includes/class-formii-form-handler.php:686
+#: includes/class-formii-form-handler.php:746 includes/class-formii-form-handler.php:793
+#: includes/class-formii-form-handler.php:820 includes/class-formii-form-handler.php:856
+#: includes/class-formii-form-handler.php:920
 #, php-format
 msgid "%s is required."
 msgstr "%s は必須項目です。"
 
 #. translators: %s: フィールド名
-#: includes/class-formii-form-handler.php:637 includes/class-formii-form-handler.php:954
+#: includes/class-formii-form-handler.php:654 includes/class-formii-form-handler.php:971
 #, php-format
 msgid "%s contains an invalid selection."
 msgstr "%s の選択が正しくありません。"
 
-#: includes/class-formii-form-handler.php:644 includes/class-formii-validator.php:303
+#: includes/class-formii-form-handler.php:661 includes/class-formii-validator.php:303
 msgid "Please enter a valid postal code (e.g. 123-4567)"
 msgstr "有効な郵便番号を入力してください (例: 123-4567)"
 
-#: includes/class-formii-form-handler.php:688
+#: includes/class-formii-form-handler.php:705
 #, php-format
 msgid "Please enter %s in full-width hiragana."
 msgstr "%s は全角ひらがなで入力してください。"
 
-#: includes/class-formii-form-handler.php:690
+#: includes/class-formii-form-handler.php:707
 #, php-format
 msgid "Please enter %s in full-width katakana."
 msgstr "%s は全角カタカナで入力してください。"
 
 #. translators: %s: フィールド名
-#: includes/class-formii-form-handler.php:740
+#: includes/class-formii-form-handler.php:757
 #, php-format
 msgid "Please enter a valid date for %s."
 msgstr "%s には実在する日付を入力してください。"
 
 #. translators: %s: フィールド名
-#: includes/class-formii-form-handler.php:808 includes/class-formii-form-handler.php:1014
-#: includes/class-formii-form-handler.php:1028
+#: includes/class-formii-form-handler.php:825 includes/class-formii-form-handler.php:1031
+#: includes/class-formii-form-handler.php:1045
 #, php-format
 msgid "%s format is invalid."
 msgstr "%s の形式が正しくありません。"
 
 #. translators: %s: フィールド名
-#: includes/class-formii-form-handler.php:890
+#: includes/class-formii-form-handler.php:907
 #, php-format
 msgid "%s does not match the confirmation input."
 msgstr "%s が確認用の入力と一致しません。"
 
-#: includes/class-formii-form-handler.php:979
+#: includes/class-formii-form-handler.php:996
 msgid "There are errors in the input."
 msgstr "入力内容にエラーがあります。"
 
-#: includes/class-formii-form-handler.php:990
+#: includes/class-formii-form-handler.php:1007
 msgid "Anonymous"
 msgstr "匿名"
 
 #. translators: %s: フィールド名
-#: includes/class-formii-form-handler.php:1046 includes/class-formii-form-handler.php:1061
+#: includes/class-formii-form-handler.php:1063 includes/class-formii-form-handler.php:1078
 #, php-format
 msgid "Please enter a valid phone number for %s."
 msgstr "%s には有効な電話番号を入力してください。"
 
 #. translators: %s: フィールド名
-#: includes/class-formii-form-handler.php:1074
+#: includes/class-formii-form-handler.php:1091
 #, php-format
 msgid "Please enter a number for %s."
 msgstr "%s には数値を入力してください。"
 
-#: includes/class-formii-form-handler.php:1160 includes/class-formii-shortcode.php:476
+#: includes/class-formii-form-handler.php:1234 includes/class-formii-shortcode.php:476
 #: includes/class-formii-validator.php:329
 msgid "Invalid input format"
 msgstr "入力形式が正しくありません"
@@ -814,7 +821,7 @@ msgid "Settings data is empty"
 msgstr "設定データが空です"
 
 #: includes/class-formii-rest-api.php:1359 includes/class-formii-validator.php:297
-#: includes/importers/class-formii-importer.php:360 build/admin/form-builder.js:1
+#: includes/importers/class-formii-importer.php:362 build/admin/form-builder.js:1
 #: build/admin/settings.js:1 src/admin/data/createField.js:55 src/admin/pages/SettingsPage.jsx:125
 msgid "Please enter a valid email address"
 msgstr "有効なメールアドレスを入力してください"
@@ -987,12 +994,6 @@ msgstr "値が一致しません。もう一度入力してください。"
 #, php-format
 msgid "Please enter at least %d characters"
 msgstr "%d文字以上入力してください"
-
-#. translators: %d: 最大文字数
-#: includes/class-formii-shortcode.php:496 includes/class-formii-validator.php:323
-#, php-format
-msgid "Please enter no more than %d characters"
-msgstr "%d文字以内で入力してください"
 
 #. translators: %d: 最大ファイルサイズ（MB）
 #: includes/class-formii-shortcode.php:498
@@ -1284,7 +1285,7 @@ msgstr "自動返信メールの差出人名にあった差し込みを取り除
 #. translators: %s: email address or placeholder in the source plugin.
 #: includes/importers/class-formii-importer-contact-form-7.php:550
 #: includes/importers/class-formii-importer-mw-wp-form.php:529
-#: includes/importers/class-formii-importer.php:886
+#: includes/importers/class-formii-importer.php:888
 #, php-format
 msgid ""
 "The email address \"%s\" was not imported because it is not valid or contains a placeholder."
@@ -1307,32 +1308,32 @@ msgid "The validation rule \"%1$s\" on \"%2$s\" was not imported."
 msgstr "「%2$s」の検証ルール「%1$s」は取り込んでいません。"
 
 #. translators: %s: field name in the source form.
-#: includes/importers/class-formii-importer.php:318
+#: includes/importers/class-formii-importer.php:320
 #, php-format
 msgid "The password field \"%s\" was not imported."
 msgstr "パスワードのフィールド「%s」は取り込んでいません。"
 
 #. translators: 1: field label or name, 2: field type in the source plugin.
-#: includes/importers/class-formii-importer.php:325
+#: includes/importers/class-formii-importer.php:327
 #, php-format
 msgid "The spam protection field \"%1$s\" (%2$s) was not imported."
 msgstr "スパム対策のフィールド「%1$s」（%2$s）は取り込んでいません。"
 
 #. translators: 1: field label or name, 2: field type in the source plugin.
-#: includes/importers/class-formii-importer.php:333
+#: includes/importers/class-formii-importer.php:335
 #, php-format
 msgid "The field \"%1$s\" (%2$s) was not imported because Formii has no matching field type."
 msgstr ""
 "フィールド「%1$s」（%2$s）は、Formii に対応するフィールドタイプがないため、取り込んでいません。"
 
 #. translators: %s: field label or name.
-#: includes/importers/class-formii-importer.php:391
+#: includes/importers/class-formii-importer.php:393
 #, php-format
 msgid "The multiple-choice select \"%s\" was imported as checkboxes."
 msgstr "複数選択のセレクト「%s」は、チェックボックスとして取り込みました。"
 
 #. translators: %s: field label or name.
-#: includes/importers/class-formii-importer.php:401
+#: includes/importers/class-formii-importer.php:403
 #, php-format
 msgid ""
 "The initial selection of the checkboxes \"%s\" was not imported because Formii checkboxes always "
@@ -1342,7 +1343,7 @@ msgstr ""
 "選択です。"
 
 #. translators: 1: field label or name, 2: field type in the source plugin.
-#: includes/importers/class-formii-importer.php:462
+#: includes/importers/class-formii-importer.php:464
 #, php-format
 msgid ""
 "The field \"%1$s\" (%2$s) was not imported because this field type is not available in the free "
@@ -1351,13 +1352,13 @@ msgstr ""
 "フィールド「%1$s」（%2$s）は、無料版では使えないフィールドタイプのため、取り込んでいません。"
 
 #. translators: 1: field label or name, 2: field type in the source plugin.
-#: includes/importers/class-formii-importer.php:504
+#: includes/importers/class-formii-importer.php:506
 #, php-format
 msgid "The field \"%1$s\" (%2$s) was imported as a text field."
 msgstr "フィールド「%1$s」（%2$s）は、テキストのフィールドとして取り込みました。"
 
 #. translators: %s: field label or name.
-#: includes/importers/class-formii-importer.php:523
+#: includes/importers/class-formii-importer.php:525
 #, php-format
 msgid ""
 "The minimum and maximum values of \"%s\" were not imported because it was imported as a text "
@@ -1365,7 +1366,7 @@ msgid ""
 msgstr "「%s」の最小値と最大値は、テキストのフィールドとして取り込んだため、取り込んでいません。"
 
 #. translators: %s: field label or name.
-#: includes/importers/class-formii-importer.php:536
+#: includes/importers/class-formii-importer.php:538
 #, php-format
 msgid ""
 "The date or year-month format check on \"%s\" was not imported because it was imported as a text "
@@ -1374,7 +1375,7 @@ msgstr ""
 "「%s」の日付・年月の形式の検証は、テキストのフィールドとして取り込んだため、取り込んでいません。"
 
 #. translators: %s: field name of the auto-reply recipient in the source form.
-#: includes/importers/class-formii-importer.php:633
+#: includes/importers/class-formii-importer.php:635
 #, php-format
 msgid ""
 "The auto-reply recipient \"%s\" was not found among the imported email fields, so the auto-reply "
@@ -1384,26 +1385,26 @@ msgstr ""
 "フィールドに送ります。"
 
 #. translators: %s: field label.
-#: includes/importers/class-formii-importer.php:651
+#: includes/importers/class-formii-importer.php:653
 #, php-format
 msgid ""
 "The field \"%s\" was moved before the other email fields so that the auto-reply is sent to it."
 msgstr "自動返信がフィールド「%s」に届くよう、ほかのメールのフィールドより前に移しました。"
 
 #. translators: %s: placeholder in the source plugin, such as {your_name} or [your-name].
-#: includes/importers/class-formii-importer.php:670
+#: includes/importers/class-formii-importer.php:672
 #, php-format
 msgid "Field placeholders cannot be used in the auto-reply subject, so \"%s\" was removed."
 msgstr "自動返信メールの件名ではフィールドの差し込みを使えないため、「%s」を取り除きました。"
 
 #. translators: %s: placeholder in the source plugin, such as {your_name} or [your-name].
-#: includes/importers/class-formii-importer.php:690
+#: includes/importers/class-formii-importer.php:692
 #, php-format
 msgid "The placeholder \"%s\" was removed because the field was not imported or is not supported."
 msgstr "差し込み「%s」は、フィールドを取り込まなかったか対応していないため、取り除きました。"
 
 #. translators: %s: placeholder in the source plugin, such as {tracking_number}.
-#: includes/importers/class-formii-importer.php:703
+#: includes/importers/class-formii-importer.php:705
 #, php-format
 msgid ""
 "The placeholder \"%s\" was replaced with the Formii inquiry ID, which is numbered differently."
@@ -1411,14 +1412,14 @@ msgstr ""
 "差し込み「%s」は、Formii の問い合わせ ID に置き換えました。番号の振り方は元のプラグインと異なりま"
 "す。"
 
-#: includes/importers/class-formii-importer.php:810
+#: includes/importers/class-formii-importer.php:812
 msgid ""
 "Empty quotation marks and brackets, honorifics and extra spaces left after removing placeholders "
 "were also removed."
 msgstr "差し込みを取り除いたあとに残った空の引用符と括弧、敬称、余分な空白も取り除きました。"
 
 #. translators: 1: the removed greeting line, such as "{your_name} 様", 2: field label.
-#: includes/importers/class-formii-importer.php:853
+#: includes/importers/class-formii-importer.php:855
 #, php-format
 msgid ""
 "The greeting line \"%1$s\" at the start of the auto-reply body was removed because Formii adds a "
@@ -1427,13 +1428,13 @@ msgstr ""
 "自動返信メールの本文の先頭にあった宛名の行「%1$s」を取り除きました。Formii がフィールド「%2$s」の"
 "値を入れたあいさつを自動で入れるためです。"
 
-#: includes/importers/class-formii-importer.php:896
+#: includes/importers/class-formii-importer.php:898
 msgid "The admin email body was not imported. Formii lists all submitted fields in a fixed format."
 msgstr ""
 "管理者宛てメールの本文は取り込んでいません。Formii は送信されたすべてのフィールドを決まった書式で"
 "並べます。"
 
-#: includes/importers/class-formii-importer.php:903
+#: includes/importers/class-formii-importer.php:905
 msgid ""
 "The admin email sender, Reply-To and Return-Path were not imported. Formii sets Reply-To to the "
 "email address of the person who submitted the form."
@@ -1441,7 +1442,7 @@ msgstr ""
 "管理者宛てメールの差出人、Reply-To、Return-Path は取り込んでいません。Formii は Reply-To にフォー"
 "ムを送信した人のメールアドレスを入れます。"
 
-#: includes/importers/class-formii-importer.php:910
+#: includes/importers/class-formii-importer.php:912
 msgid ""
 "Formii adds a list of the submitted fields after the auto-reply body. If the original body also "
 "lists the fields, remove them to avoid showing them twice."
@@ -1450,12 +1451,12 @@ msgstr ""
 "場合は、重ならないように本文から削除してください。"
 
 #. translators: %s: tag or shortcode type in the source plugin.
-#: includes/importers/class-formii-importer.php:922
+#: includes/importers/class-formii-importer.php:924
 #, php-format
 msgid "The display tag \"%s\" was not imported because Formii has no matching feature."
 msgstr "表示用のタグ「%s」は、Formii に同じ機能がないため、取り込んでいません。"
 
-#: includes/importers/class-formii-importer.php:930
+#: includes/importers/class-formii-importer.php:932
 msgid ""
 "The layout (tables, headings, descriptions, CSS classes and styles) was not imported. Formii "
 "shows the fields one per row in their original order."
@@ -1463,7 +1464,7 @@ msgstr ""
 "レイアウト（表、見出し、説明文、CSS クラス、スタイル）は取り込んでいません。Formii はフィールドを"
 "元の順番で1行に1つずつ表示します。"
 
-#: includes/importers/class-formii-importer.php:937
+#: includes/importers/class-formii-importer.php:939
 msgid "The completion message and redirect settings were not imported."
 msgstr "送信完了のメッセージとリダイレクトの設定は取り込んでいません。"
 

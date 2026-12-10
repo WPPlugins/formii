@@ -3,7 +3,8 @@
  * プラグイン削除時の処理
  *
  * WordPress 管理画面でプラグインを削除したときに実行され、
- * 無料コアが作成したテーブル・オプション・user_meta・transient・予約 cron を削除します。
+ * 無料コアが作成したテーブル・オプション・user_meta・transient・予約 cron と、
+ * 添付ファイルの保存先（uploads/formii/）を削除します。
  * 別アドオン（Broadcast の wp_formii_bcast_* など）のデータは対象外です。
  *
  * @package    Formii
@@ -75,6 +76,22 @@ $formii_uninstall_site = static function () {
 
 	// 予約済みの日次クリーンアップを解除する
 	wp_clear_scheduled_hook( 'formii_daily_cleanup' );
+
+	/*
+	 * 添付ファイルの実体（uploads/formii/）を削除する。
+	 * 上で formii_attachments テーブルを消すと、残ったファイルはどこからも参照されず、
+	 * 問い合わせ者の個人情報を含むファイルが利用者の知らないうちに残り続けるため。
+	 * uploads の外を指すシンボリックリンクなどは、誤って消さないよう対象にしない。
+	 */
+	$upload_base = realpath( wp_upload_dir( null, false )['basedir'] );
+	$attach_dir  = false !== $upload_base ? realpath( $upload_base . '/formii' ) : false;
+	if ( false !== $attach_dir && is_dir( $attach_dir ) && trailingslashit( $upload_base ) . 'formii' === $attach_dir ) {
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+		if ( WP_Filesystem() ) {
+			global $wp_filesystem;
+			$wp_filesystem->rmdir( $attach_dir, true );
+		}
+	}
 
 	// 直接 SQL で削除したため、オブジェクトキャッシュ上の古い値を捨てる
 	wp_cache_delete( 'alloptions', 'options' );

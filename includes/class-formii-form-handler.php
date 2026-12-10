@@ -451,6 +451,10 @@ class Formii_Form_Handler {
 
 		$store_technical = self::should_store_technical_info();
 
+		// sender_name 列は VARCHAR(255)。最初のテキスト項目が長文だと挿入が失敗するため、
+		// 一覧表示用の列だけ切り詰める（全文は inquiry_data に残る）。
+		$sender_name = mb_substr( (string) $sender_name, 0, 255, 'UTF-8' );
+
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		$inserted = $wpdb->insert(
 			$table_name,
@@ -583,6 +587,19 @@ class Formii_Form_Handler {
 				} elseif ( ! empty( $field_result['data'] ) ) {
 					$submission_data[ $field_name ] = $field_result['data'];
 				}
+				continue;
+			}
+
+			// 管理画面で上限を決めていない項目にも既定の上限をかけ、巨大な入力の保存とメール送信を防ぐ。
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- 文字数を数えるだけで、値は使わない。
+			$raw_input     = isset( $_POST[ $field_name ] ) ? wp_unslash( $_POST[ $field_name ] ) : '';
+			$default_limit = self::default_max_length( $field );
+			if ( $default_limit > 0 && self::longest_string_length( $raw_input ) > $default_limit ) {
+				$validation_errors[ $field_id ] = sprintf(
+					/* translators: %d: 最大文字数 */
+					__( 'Please enter no more than %d characters', 'formii' ),
+					$default_limit
+				);
 				continue;
 			}
 
@@ -1091,6 +1108,63 @@ class Formii_Form_Handler {
 			default:
 				return sanitize_text_field( $value );
 		}
+	}
+
+	/**
+	 * textarea の既定の最大文字数。
+	 */
+	const DEFAULT_MAX_LENGTH_TEXTAREA = 10000;
+
+	/**
+	 * textarea 以外の既定の最大文字数（複合型は入力欄ごと）。
+	 */
+	const DEFAULT_MAX_LENGTH = 1000;
+
+	/**
+	 * メールアドレスの最大文字数（RFC 5321 のパスの上限 256 から <> を除いた値）。
+	 */
+	const MAX_LENGTH_EMAIL = 254;
+
+	/**
+	 * 管理画面で上限を決めていない項目に使う既定の最大文字数を返す。
+	 *
+	 * 管理者が validation.maxLength を数値で設定した項目は、その値を validate_field_rules で
+	 * 判定するため、ここでは 0（既定の上限なし）を返す。メールアドレスだけは常に 254 字を返す。
+	 *
+	 * @param  array $field フィールド定義.
+	 * @return int 既定の最大文字数（0 は判定しない）.
+	 */
+	private static function default_max_length( array $field ) {
+		$type = isset( $field['type'] ) ? $field['type'] : 'text';
+
+		// メールアドレスは RFC 5321 の上限（254字）を常にかける。sender_email 列（VARCHAR(255)）への
+		// 保存の失敗も防ぐ。管理者がこれより短い上限を決めていれば validate_field_rules で判定する。
+		if ( in_array( $type, array( 'email', 'email_confirm' ), true ) ) {
+			return self::MAX_LENGTH_EMAIL;
+		}
+
+		$validation = ( isset( $field['validation'] ) && is_array( $field['validation'] ) ) ? $field['validation'] : array();
+		if ( isset( $validation['maxLength'] ) && is_numeric( $validation['maxLength'] ) && (int) $validation['maxLength'] > 0 ) {
+			return 0;
+		}
+		return 'textarea' === $type ? self::DEFAULT_MAX_LENGTH_TEXTAREA : self::DEFAULT_MAX_LENGTH;
+	}
+
+	/**
+	 * 送信値（配列は入れ子もたどる）の中で、いちばん長い文字列の文字数を返す。
+	 *
+	 * @param  mixed $value 送信値.
+	 * @return int 文字数.
+	 */
+	private static function longest_string_length( $value ) {
+		if ( is_array( $value ) ) {
+			$max = 0;
+			foreach ( $value as $item ) {
+				$max = max( $max, self::longest_string_length( $item ) );
+			}
+			return $max;
+		}
+		return is_scalar( $value ) ? mb_strlen( (string) $value, 'UTF-8' ) : 0;
 	}
 
 	/**
