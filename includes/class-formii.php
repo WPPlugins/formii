@@ -93,6 +93,9 @@ class Formii {
 		// メール通知クラス
 		require_once FORMII_PLUGIN_DIR . 'includes/class-formii-email-notification.php';
 
+		// 項目の差し込み名を補う処理
+		require_once FORMII_PLUGIN_DIR . 'includes/class-formii-merge-tags.php';
+
 		// WordPress 標準のプライバシー機能（個人データのエクスポート等）との連携
 		require_once FORMII_PLUGIN_DIR . 'includes/class-formii-privacy.php';
 
@@ -148,6 +151,9 @@ class Formii {
 		add_filter( 'plugin_action_links_' . FORMII_PLUGIN_BASENAME, array( $plugin_admin, 'add_plugin_action_links' ) );
 		add_action( 'admin_notices', array( $plugin_admin, 'maybe_render_onboarding_notice' ) );
 		add_action( 'admin_post_' . Formii_Admin::ONBOARDING_DISMISS_ACTION, array( $plugin_admin, 'handle_dismiss_onboarding_notice' ) );
+
+		// Formii の画面の下端に、レビューをお願いする一文を出す.
+		add_filter( 'admin_footer_text', array( $plugin_admin, 'filter_admin_footer_text' ) );
 	}
 
 	/**
@@ -268,6 +274,10 @@ class Formii {
 			Formii_Database::create_tables();
 			update_option( 'formii_db_version', FORMII_DB_VERSION );
 		}
+
+		// 既存フォームの項目に差し込み名を一度だけ入れる（DB バージョンとは別のオプションで管理する。
+		// 再有効化では DB バージョンだけが更新され、移行が飛ばされるため）。
+		Formii_Merge_Tags::maybe_backfill_existing_forms();
 	}
 
 	/**

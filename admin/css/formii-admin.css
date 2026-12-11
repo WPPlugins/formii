@@ -646,6 +646,35 @@
 	padding: 0;
 }
 
+/*
+ * プランのロック中のカード（FormiiSection の locked）。
+ * 見出しは何がロックされているか読めるよう残し、本文だけ薄くして操作できないことを示す。
+ * 本文は fieldset disabled なので、ブラウザ既定の枠と余白を消す。
+ */
+.formii-section--locked {
+	background: var(--formii-bg);
+	box-shadow: none;
+}
+
+.formii-section__body--locked {
+	min-width: 0;
+	margin: 0;
+	border: 0;
+	opacity: 0.5;
+	filter: grayscale(1);
+	user-select: none;
+}
+
+.formii-section__body--locked * {
+	cursor: not-allowed;
+}
+
+/* 見出し左のアイコンも本文と同じ薄さにそろえ、ロック中であることを揃えて示す */
+.formii-section--locked .formii-section__icon-chip {
+	opacity: 0.5;
+	filter: grayscale(1);
+}
+
 /* ========================================
  * Field Row（FormiiRow）
  * ======================================== */
@@ -2898,6 +2927,197 @@
 	width: 100px;
 }
 
+/* ショートコードとコピーボタンを1行に並べる。PC ではショートコードを途中で折り返さない。 */
+.formii-forms-table__shortcode-row {
+	display: flex;
+	align-items: center;
+	gap: var(--formii-space-2);
+}
+
+.formii-forms-table__shortcode-row .formii-forms-table__shortcode {
+	white-space: nowrap;
+}
+
+/* 行内の操作ボタン（.formii-table__actions .formii-btn）と同じ高さ 32px にそろえる。 */
+.formii-shortcode-copy.formii-btn {
+	height: 32px;
+	padding: 7px var(--formii-space-3);
+	line-height: 16px;
+}
+
+/* 「更新」の添え字はカード表示でだけ出す（PC では列見出しがある）。 */
+.formii-forms-table__date-label {
+	display: none;
+}
+
+/* 見出しの「…」メニュー。PC では「更新」「取り込む」をそのまま並べるため出さない。 */
+.formii-forms-hero__narrow-only {
+	display: none;
+}
+
+.formii-overflow-menu {
+	position: relative;
+}
+
+/* 文字のない正方形のボタンにする（高さは .formii-btn の 36px）。 */
+.formii-overflow-menu__toggle.formii-btn {
+	justify-content: center;
+	width: 36px;
+	padding: 0;
+}
+
+/* ========================================
+ * フォーム一覧のカード表示（782px 以下）
+ * 表のままでは横にはみ出すため、1件を1枚のカードにして
+ * 名前と状態・ショートコード・更新日と操作の3段に並べる。
+ * ======================================== */
+@media screen and (max-width: 782px) {
+
+	.formii-forms-hero__wide-only {
+		display: none;
+	}
+
+	.formii-forms-hero__narrow-only {
+		display: block;
+	}
+
+	/* 768〜782px は見出しのボタンが右側に並ぶので、ボタンの右端にそろえる。 */
+	.formii-overflow-menu .formii-overflow-menu__menu {
+		right: 0;
+		left: auto;
+		width: auto;
+		min-width: 220px;
+	}
+}
+
+/*
+ * 767px 以下はボタンが左側に移る。「…」の位置から右に開くと画面の外にはみ出すため、
+ * ボタンの並び全体を基準にし、並びの左端から開く。
+ */
+@media screen and (max-width: 767px) {
+
+	.formii-page-hero__actions:has(> .formii-overflow-menu) {
+		position: relative;
+	}
+
+	.formii-page-hero__actions > .formii-overflow-menu {
+		position: static;
+	}
+
+	.formii-overflow-menu .formii-overflow-menu__menu {
+		right: auto;
+		left: 0;
+		width: min(260px, calc(100vw - var(--formii-space-8)));
+		min-width: 0;
+	}
+}
+
+@media screen and (max-width: 782px) {
+
+	.formii-forms-table-block .formii-table-wrap {
+		overflow: visible;
+		border: 0;
+		border-radius: 0;
+		box-shadow: none;
+	}
+
+	.formii-table.formii-forms-table {
+		display: block;
+		background: transparent;
+		border-radius: 0;
+		overflow: visible;
+	}
+
+	.formii-forms-table thead {
+		display: none;
+	}
+
+	.formii-forms-table tbody {
+		display: flex;
+		flex-direction: column;
+		gap: var(--formii-space-3);
+	}
+
+	.formii-forms-table tbody tr,
+	.formii-forms-table tbody tr:last-child {
+		display: grid;
+		grid-template-columns: auto auto 1fr auto;
+		grid-template-areas:
+			"name name name status"
+			"code code code code"
+			"date id . actions";
+		align-items: center;
+		gap: var(--formii-space-3) var(--formii-space-2);
+		padding: var(--formii-space-4);
+		background: var(--formii-surface);
+		border: 1px solid var(--formii-border);
+		border-radius: var(--formii-radius-lg);
+		box-shadow: var(--formii-shadow-card);
+	}
+
+	.formii-forms-table tbody tr:hover {
+		background: var(--formii-surface);
+	}
+
+	.formii-forms-table td {
+		display: block;
+		padding: 0;
+	}
+
+	.formii-forms-table td.formii-forms-table__name-cell {
+		grid-area: name;
+		min-width: 0;
+	}
+
+	.formii-forms-table__name {
+		font-size: var(--formii-fs-body);
+		font-weight: var(--formii-fw-bold);
+		overflow-wrap: anywhere;
+	}
+
+	.formii-forms-table td.formii-forms-table__status-cell {
+		grid-area: status;
+		justify-self: end;
+	}
+
+	.formii-forms-table td.formii-forms-table__shortcode-cell {
+		grid-area: code;
+		min-width: 0;
+	}
+
+	/* 狭い画面ではショートコードを枠いっぱいに広げ、収まらなければ折り返す。 */
+	.formii-forms-table__shortcode-row .formii-forms-table__shortcode {
+		flex: 1;
+		min-width: 0;
+		padding: var(--formii-space-2);
+		white-space: normal;
+		overflow-wrap: anywhere;
+	}
+
+	.formii-forms-table td.formii-forms-table__date {
+		grid-area: date;
+	}
+
+	.formii-forms-table__date-label {
+		display: inline;
+		margin-right: var(--formii-space-1);
+	}
+
+	.formii-forms-table td.formii-forms-table__id {
+		grid-area: id;
+	}
+
+	/* 「更新 2026/12/10 ・ #1」のように中黒で区切る。 */
+	.formii-forms-table td.formii-forms-table__id::before {
+		content: "\30FB";
+		margin-right: var(--formii-space-1);
+	}
+
+	.formii-forms-table td.formii-forms-table__actions-cell {
+		grid-area: actions;
+	}
+}
+
 /* ステータストグルバッジ（テーブル用） */
 .formii-form-card__status {
 	display: inline-flex;
@@ -3142,6 +3362,12 @@
 	background: var(--formii-surface, #fff);
 }
 
+/* role="tablist" の枠。タブだけを並べ、畳んだ案内のボタンは外に置く。 */
+.formii-editor-tabs__list {
+	display: flex;
+	gap: 2px;
+}
+
 .formii-editor-tabs__tab {
 	display: inline-flex;
 	align-items: center;
@@ -3172,6 +3398,36 @@
 .formii-editor-tabs__tab--active {
 	color: var(--formii-accent, #533afd);
 	border-bottom-color: var(--formii-accent, #533afd);
+}
+
+/* 畳んだ同意確認の案内。タブの右端に1行で残し、押すと案内を開く。 */
+.formii-editor-tabs__notice-badge {
+	display: inline-flex;
+	align-items: center;
+	align-self: center;
+	gap: 6px;
+	margin: 6px 0 6px auto;
+	padding: 4px 10px;
+	font-family: var(--formii-font-sans);
+	font-size: 0.8125rem;
+	font-weight: 500;
+	line-height: 1.4;
+	white-space: nowrap;
+	color: var(--formii-warn, #9a5b00);
+	background: var(--formii-warn-soft, #fdf3e0);
+	border: 1px solid color-mix(in srgb, var(--formii-warn, #9a5b00) 30%, transparent);
+	border-radius: 999px;
+	cursor: pointer;
+	transition: background 0.15s;
+}
+
+.formii-editor-tabs__notice-badge:hover {
+	background: color-mix(in srgb, var(--formii-warn, #9a5b00) 14%, var(--formii-warn-soft, #fdf3e0));
+}
+
+.formii-editor-tabs__notice-badge:focus-visible {
+	outline: 2px solid var(--formii-accent, #533afd);
+	outline-offset: 2px;
 }
 
 /* ── Editor content ── */
@@ -3398,38 +3654,80 @@
 
 @media (max-width: 782px) {
 
+	/* 編集バーは2行（フォーム名／操作ボタン）に収め、画面を占める高さを抑える。 */
 	.formii-editor-bar {
 		flex-wrap: wrap;
 		top: 46px; /* WP mobile admin bar */
+		gap: var(--formii-space-2, 8px);
+		padding: var(--formii-space-2, 8px) var(--formii-space-3, 12px);
 	}
 
 	.formii-editor-bar__left {
-		flex-wrap: wrap;
+		flex-basis: 100%;
+	}
+
+	/* 「フォーム名」の見出しは隠す。入力欄は aria-label で名前を持つ。 */
+	.formii-editor-bar .formii-breadcrumbs {
+		display: none;
 	}
 
 	.formii-editor-bar__name {
 		max-width: 100%;
 	}
 
-	.formii-editor-bar__status {
+	/* 狭い画面では「保存中」「保存しました」を省き、未保存の表示だけ残す。
+	   編集はその場でプレビューに反映されるため、保存が要ることをスマホでも伝える。 */
+	.formii-editor-bar__status:not(:has(.formii-editor-bar__dot)) {
 		display: none;
 	}
 
-	/* 操作ボタン欄は縮めて折り返し、バーの幅を超えないようにする。 */
+	/* 未保存の表示は次の行に回し、フォーム名の入力欄を押し縮めない。 */
+	.formii-editor-bar__status:has(.formii-editor-bar__dot) {
+		flex-basis: 100%;
+	}
+
+	/* 操作ボタンは1行に並べる。「ヘルプ」「フォーム一覧に戻る」はアイコンだけにし、
+	   保存ボタンを右端に置く。エラー文が出たときだけ次の行へ折り返す。 */
 	.formii-editor-bar__actions {
 		flex-wrap: wrap;
 		flex-shrink: 1;
 		min-width: 0;
 		width: 100%;
-		justify-content: flex-end;
+		gap: var(--formii-space-1, 4px);
+	}
+
+	.formii-editor-bar__btn-label {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		padding: 0;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+		border: 0;
+	}
+
+	.formii-editor-bar__actions .formii-btn--ghost {
+		justify-content: center;
+		min-width: 40px;
+		height: 40px;
+		padding: 0 10px;
+	}
+
+	.formii-editor-bar__save {
+		margin-left: auto;
+		height: 40px;
 	}
 
 	.formii-editor-bar__error {
 		max-width: 100%;
 	}
 
-	/* タブは余白を詰め、タブ名を1行で表示する。 */
+	/* タブは余白を詰め、タブ名を1行で表示する。
+	   畳んだ案内が入りきらないときは、タブの下の行へ回す。 */
 	.formii-editor-tabs {
+		flex-wrap: wrap;
 		padding: 0 var(--formii-space-3, 12px);
 	}
 
@@ -3437,6 +3735,14 @@
 		flex-shrink: 0;
 		padding: 10px;
 		white-space: nowrap;
+	}
+}
+
+/* 600px 以下では WP の管理バーが固定されずに流れるため、編集バーは画面の上端に留める。 */
+@media (max-width: 600px) {
+
+	.formii-editor-bar {
+		top: 0;
 	}
 }
 
@@ -3630,8 +3936,14 @@
 
 /* インラインバリアント: セクション内・コンパクト */
 .formii-upgrade-prompt--inline {
-	padding: 10px 14px;
+	gap: var(--formii-space-4);
+	padding: var(--formii-space-4) var(--formii-space-5);
 	background: var(--formii-warn-soft, #fdf3e0);
+}
+
+/* 下に設定カードなどが続くときは、カード同士の間隔（.formii-section の margin-bottom）とそろえて離す */
+.formii-upgrade-prompt--inline:not(:last-child) {
+	margin-bottom: var(--formii-space-6);
 }
 
 /* バナーバリアント: ページ上部の全幅通知 */
@@ -3707,6 +4019,16 @@
 	line-height: 1.5;
 }
 
+.formii-upgrade-prompt--inline .formii-upgrade-prompt__description {
+	margin-top: var(--formii-space-1);
+}
+
+/* 説明の下の行に置くので、行頭をそろえて上に間隔をあける */
+.formii-upgrade-prompt__body .formii-plan-badge {
+	margin-top: var(--formii-space-2);
+	margin-left: 0;
+}
+
 .formii-upgrade-prompt--block .formii-upgrade-prompt__description {
 	font-size: 13px;
 	margin-bottom: 8px;
@@ -3745,10 +4067,18 @@
 		flex-wrap: wrap;
 	}
 
-	/* アイコン36px＋間隔12pxの分を引いた幅を本文に割り当てる */
-	.formii-upgrade-prompt--inline .formii-upgrade-prompt__body,
+	/* アイコン36px＋間隔の分を引いた幅を本文に割り当てる */
 	.formii-upgrade-prompt--banner .formii-upgrade-prompt__body {
 		flex-basis: calc(100% - 48px);
+	}
+
+	.formii-upgrade-prompt--inline .formii-upgrade-prompt__body {
+		flex-basis: calc(100% - 36px - var(--formii-space-4));
+	}
+
+	/* 下の行に送ったボタンは本文の行頭にそろえる */
+	.formii-upgrade-prompt--inline .formii-upgrade-prompt__cta {
+		margin-left: calc(36px + var(--formii-space-4));
 	}
 }
 
@@ -3767,6 +4097,50 @@
 	color: var(--formii-accent, #533afd);
 	border: 1px solid rgba(83, 58, 253, 0.2);
 	margin-left: 6px;
+}
+
+/* ── 鍵バッジ（見出しの右に出す、プラン不足の印） ── */
+
+.formii-lock-badge {
+	display: inline-flex;
+	flex-shrink: 0;
+	align-items: center;
+	gap: var(--formii-space-1);
+	margin-left: auto;
+	padding: 0 var(--formii-space-2);
+	border: 1px solid var(--formii-border);
+	border-radius: var(--formii-radius-btn);
+	background: var(--formii-surface);
+	color: var(--formii-text-sub);
+	font-size: var(--formii-fs-caption);
+	font-weight: var(--formii-fw-medium);
+	line-height: var(--formii-lh-caption);
+	white-space: nowrap;
+}
+
+/* 見出しのアイコン指定（色・大きさ）より優先する */
+.formii-lock-badge i,
+.formii-settings-aside__section-title .formii-lock-badge i {
+	color: var(--formii-warn);
+	font-size: 0.85em;
+}
+
+/* 鍵中の説明文の末尾に付ける「プランを表示」 */
+.formii-lock-link {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--formii-space-1);
+	color: var(--formii-accent);
+	font-weight: var(--formii-fw-medium);
+	text-decoration: underline;
+	text-underline-offset: 2px;
+	white-space: nowrap;
+}
+
+.formii-lock-link:hover,
+.formii-lock-link:focus {
+	color: var(--formii-accent);
+	text-decoration-thickness: 2px;
 }
 
 /* ── 機能ステータスバッジ ── */

@@ -370,6 +370,71 @@ class Formii_Admin {
 	}
 
 	/**
+	 * WordPress.org のレビュー投稿画面の URL
+	 *
+	 * @since 1.12.0
+	 * @var   string
+	 */
+	const REVIEW_URL = 'https://wordpress.org/support/plugin/formii/reviews/#new-post';
+
+	/**
+	 * Formii の画面でだけ、管理画面の下端の文字をレビューのお願いに差し替える
+	 *
+	 * Formii のメニューに属する画面（スラッグが formii- で始まる画面。アドオンが
+	 * 足す画面を含む）だけが対象。ほかの画面では受け取った文字をそのまま返す。
+	 *
+	 * @since  1.12.0
+	 * @param  string $text 既定の下端の文字.
+	 * @return string
+	 */
+	public function filter_admin_footer_text( $text ) {
+		if ( ! $this->is_formii_screen() ) {
+			return $text;
+		}
+
+		$link_open = sprintf(
+			'<a href="%s" target="_blank" rel="noopener noreferrer">',
+			esc_url( self::REVIEW_URL )
+		);
+
+		return wp_kses(
+			sprintf(
+				/* translators: 1: opening link tag, 2: closing link tag. */
+				esc_html__( 'If you like Formii, please %1$sleave a review on WordPress.org%2$s.', 'formii' ),
+				$link_open,
+				'</a>'
+			),
+			array(
+				'a' => array(
+					'href'   => true,
+					'target' => true,
+					'rel'    => true,
+				),
+			)
+		);
+	}
+
+	/**
+	 * 今の画面が Formii のメニューに属する画面かを返す
+	 *
+	 * 画面 ID は、トップレベルなら toplevel_page_formii-inquiries、サブメニューなら
+	 * 「親メニュー名_page_スラッグ」になる。親メニュー名は翻訳で変わるため、
+	 * 「page_formii-」を含むかで判定する。
+	 *
+	 * @since  1.12.0
+	 * @access private
+	 * @return bool
+	 */
+	private function is_formii_screen() {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( ! $screen ) {
+			return false;
+		}
+
+		return false !== strpos( (string) $screen->id, 'page_formii-' );
+	}
+
+	/**
 	 * 削除されていないフォームの件数を返す
 	 *
 	 * @since  1.7.0

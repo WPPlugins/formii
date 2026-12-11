@@ -393,7 +393,8 @@ class Formii_Email_Notification {
 				is_array( $submission_data ) ? $submission_data : array(),
 				$form_name,
 				get_bloginfo( 'name' ),
-				$inquiry_id
+				$inquiry_id,
+				$form_config
 			);
 
 			// 送信データに入らなかった項目（任意で空の項目、条件分岐で隠れた項目など）の差し込みを消す。
@@ -1142,7 +1143,7 @@ class Formii_Email_Notification {
 								<span class="formii-blend-screen"><span class="formii-blend-difference"><?php echo esc_html( $site_name ); ?></span></span>
 							</div>
 							<div style="color: #ffffff; font-size: 20px; font-weight: 700; margin-top: 8px; line-height: 1.4;">
-								<span class="formii-blend-screen"><span class="formii-blend-difference"><?php echo esc_html( self::get_auto_reply_heading( $auto_reply_config, $submission_data, $form_name, $site_name, $inquiry_id ) ); ?></span></span>
+								<span class="formii-blend-screen"><span class="formii-blend-difference"><?php echo esc_html( self::get_auto_reply_heading( $auto_reply_config, $submission_data, $form_name, $site_name, $inquiry_id, $form_config ) ); ?></span></span>
 							</div>
 						</td>
 					</tr>
@@ -1159,7 +1160,7 @@ class Formii_Email_Notification {
 							<div style="margin: 0 0 24px; color: #0d253d; font-size: 14px;">
 								<?php
 								// プレースホルダーを置換し、まとめて nl2br( esc_html() ) で安全に出力。
-								echo nl2br( esc_html( self::apply_auto_reply_placeholders( $custom_body, $submission_data, $form_name, $site_name, $inquiry_id ) ) );
+								echo nl2br( esc_html( self::apply_auto_reply_placeholders( $custom_body, $submission_data, $form_name, $site_name, $inquiry_id, $form_config ) ) );
 								?>
 							</div>
 						<?php else : ?>
@@ -1212,7 +1213,7 @@ class Formii_Email_Notification {
 								<p style="margin: 24px 0 4px; color: #0d253d; font-size: 14px;">
 									<?php
 									// カスタム結び文もプレースホルダー置換のうえ安全に出力。
-									echo nl2br( esc_html( self::apply_auto_reply_placeholders( $custom_closing, $submission_data, $form_name, $site_name, $inquiry_id ) ) );
+									echo nl2br( esc_html( self::apply_auto_reply_placeholders( $custom_closing, $submission_data, $form_name, $site_name, $inquiry_id, $form_config ) ) );
 									?>
 								</p>
 							<?php else : ?>
@@ -1284,7 +1285,7 @@ class Formii_Email_Notification {
 
 		$lines   = array();
 		$lines[] = $site_name;
-		$lines[] = self::get_auto_reply_heading( $auto_reply_config, $submission_data, $form_name, $site_name, $inquiry_id );
+		$lines[] = self::get_auto_reply_heading( $auto_reply_config, $submission_data, $form_name, $site_name, $inquiry_id, $form_config );
 		$lines[] = '';
 
 		if ( '' !== $sender_name ) {
@@ -1294,7 +1295,7 @@ class Formii_Email_Notification {
 		}
 
 		if ( '' !== $custom_body ) {
-			$lines[] = self::apply_auto_reply_placeholders( $custom_body, $submission_data, $form_name, $site_name, $inquiry_id );
+			$lines[] = self::apply_auto_reply_placeholders( $custom_body, $submission_data, $form_name, $site_name, $inquiry_id, $form_config );
 		} else {
 			$lines[] = __( 'Thank you very much for contacting us.', 'formii' );
 			$lines[] = __( 'We have received your inquiry with the following details.', 'formii' );
@@ -1320,7 +1321,7 @@ class Formii_Email_Notification {
 		$lines[] = '';
 
 		if ( '' !== $custom_closing ) {
-			$lines[] = self::apply_auto_reply_placeholders( $custom_closing, $submission_data, $form_name, $site_name, $inquiry_id );
+			$lines[] = self::apply_auto_reply_placeholders( $custom_closing, $submission_data, $form_name, $site_name, $inquiry_id, $form_config );
 		} else {
 			$lines[] = __( 'We will review your inquiry and a representative will contact you shortly.', 'formii' );
 			$lines[] = __( 'Thank you for your patience.', 'formii' );
@@ -1352,14 +1353,15 @@ class Formii_Email_Notification {
 	 * @param string $form_name         フォーム名.
 	 * @param string $site_name         サイト名.
 	 * @param int    $inquiry_id        問い合わせ ID.
+	 * @param array  $form_config       フォーム設定（項目の差し込み名を解決する）.
 	 * @return string 見出し（生）.
 	 */
-	private static function get_auto_reply_heading( $auto_reply_config, $submission_data, $form_name, $site_name, $inquiry_id ) {
+	private static function get_auto_reply_heading( $auto_reply_config, $submission_data, $form_name, $site_name, $inquiry_id, $form_config = array() ) {
 		$custom_heading = isset( $auto_reply_config['heading'] ) ? trim( (string) $auto_reply_config['heading'] ) : '';
 		if ( '' === $custom_heading ) {
 			return __( 'Thank you for your inquiry', 'formii' );
 		}
-		return self::apply_auto_reply_placeholders( $custom_heading, $submission_data, $form_name, $site_name, $inquiry_id );
+		return self::apply_auto_reply_placeholders( $custom_heading, $submission_data, $form_name, $site_name, $inquiry_id, $form_config );
 	}
 
 	/**
@@ -1376,9 +1378,10 @@ class Formii_Email_Notification {
 	 * @param string $form_name       フォーム名.
 	 * @param string $site_name       サイト名.
 	 * @param int    $inquiry_id      問い合わせ ID.
+	 * @param array  $form_config     フォーム設定。渡すと、項目に付けた差し込み名（{お名前} など）も置換する.
 	 * @return string 置換後テキスト（生）.
 	 */
-	public static function apply_auto_reply_placeholders( $template, $submission_data, $form_name, $site_name, $inquiry_id ) {
+	public static function apply_auto_reply_placeholders( $template, $submission_data, $form_name, $site_name, $inquiry_id, $form_config = array() ) {
 		$inquiry_data     = isset( $submission_data['inquiry_data'] ) ? $submission_data['inquiry_data'] : array();
 		$raw_sender_name  = isset( $submission_data['sender_name'] ) ? (string) $submission_data['sender_name'] : '';
 		$raw_sender_email = isset( $submission_data['sender_email'] ) ? (string) $submission_data['sender_email'] : '';
@@ -1418,7 +1421,54 @@ class Formii_Email_Notification {
 			$map[ $token ]         = self::format_field_value( $field_value );
 		}
 
+		// 項目に付けた差し込み名（{お名前} など）。送信データに無い項目（任意で空など）は空文字にする。
+		// 上の名前と重なるものは上を優先する。
+		foreach ( self::get_field_merge_tags( $form_config ) as $merge_tag => $data_key ) {
+			$token = '{' . $merge_tag . '}';
+			if ( array_key_exists( $token, $map ) ) {
+				continue;
+			}
+			$value = '';
+			if ( array_key_exists( $data_key, $inquiry_data ) ) {
+				list( , $field_value ) = self::resolve_field_entry( $data_key, $inquiry_data[ $data_key ] );
+				$value                 = self::format_field_value( $field_value );
+			}
+			$map[ $token ] = $value;
+		}
+
 		return strtr( (string) $template, $map );
+	}
+
+	/**
+	 * 項目に付けた差し込み名と、送信データのキーの対応を返す。
+	 *
+	 * 差し込み名はフォームビルダーで項目ごとに付ける任意の名前（field.mergeTag）。
+	 * 使える文字は文字・数字・「_」「-」で、50文字まで。形式の合わないものは無視する。
+	 *
+	 * @since 1.12.0
+	 * @param array $form_config フォーム設定.
+	 * @return array<string,string> 差し込み名 => 送信データのキー.
+	 */
+	private static function get_field_merge_tags( $form_config ) {
+		$tags = array();
+		if ( ! is_array( $form_config ) || empty( $form_config['fields'] ) || ! is_array( $form_config['fields'] ) ) {
+			return $tags;
+		}
+		foreach ( $form_config['fields'] as $field ) {
+			if ( ! is_array( $field ) || empty( $field['mergeTag'] ) || ! is_string( $field['mergeTag'] ) ) {
+				continue;
+			}
+			$merge_tag = $field['mergeTag'];
+			if ( ! preg_match( '/^[\p{L}\p{N}_-]{1,50}$/u', $merge_tag ) || isset( $tags[ $merge_tag ] ) ) {
+				continue;
+			}
+			$id  = isset( $field['id'] ) ? sanitize_key( (string) $field['id'] ) : '';
+			$key = isset( $field['name'] ) ? sanitize_key( (string) $field['name'] ) : $id;
+			if ( '' !== $key ) {
+				$tags[ $merge_tag ] = $key;
+			}
+		}
+		return $tags;
 	}
 
 	/**

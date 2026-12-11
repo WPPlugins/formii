@@ -452,7 +452,10 @@ class Formii_REST_API {
 		}
 
 		// form_configのデフォルト値
+		// 既定の文言はフォームを見る訪問者向けに保存するため、サイトの言語で作る
+		// （管理画面は `_locale=user` で要求するので、要求の言語は利用者の言語になっている）。
 		if ( empty( $form_config ) ) {
+			$switched    = switch_to_locale( get_locale() );
 			$form_config = array(
 				'fields'     => array(),
 				'settings'   => array(
@@ -465,6 +468,9 @@ class Formii_REST_API {
 					'redirectUrl' => '',
 				),
 			);
+			if ( $switched ) {
+				restore_previous_locale();
+			}
 		}
 
 		$form = $this->insert_form( $name, $form_config, $status );
@@ -508,6 +514,9 @@ class Formii_REST_API {
 		// 同名フォームが既に存在する場合は連番を付与して一意にする
 		// （「新規フォーム」等の既定名や、同じフォームの再取り込みで名前が重複するのを防ぐ）。
 		$name = $this->generate_unique_form_name( $name, $table_name );
+
+		// 新しいフォーム（標準・テンプレート・取り込み）の項目にも差し込み名を入れておく。
+		$form_config = Formii_Merge_Tags::fill_missing( $form_config );
 
 		// ショートコード生成（挿入後に id で更新する）。
 		// shortcode は UNIQUE 制約があるため、確定前の一時値は必ず一意にする

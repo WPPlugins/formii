@@ -2,9 +2,9 @@
 Contributors: spiraledge
 Tags: contact form, form builder, form submissions, inbox, japanese
 Requires at least: 6.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.11.0
+Stable tag: 1.12.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -197,6 +197,19 @@ Yes. Email security@spiraledge.jp. Please do not post security issues in the sup
 
 == Changelog ==
 
+= 1.12.0 =
+* New: give each field a merge name in the field settings, such as `{company}`, and use it in the subject and body of the auto-reply and notification emails. New fields get a merge name made from their label. Existing `{field ID}` tags keep working
+* New: "Insert" buttons under the email subject and body fields add merge tags at the cursor. The buttons are grouped by sender, form, and fields. A tag that matches no field is flagged with a warning
+* New: existing forms get merge names made from their field labels the first time the admin screen loads after the update. Reserved or duplicate names get a number at the end. The form's last-updated date does not change
+* Improved: changes in the field settings now appear in the form right away. The Apply and Cancel buttons are gone, and unsaved changes are shown by the "You have unsaved changes" notice
+* Improved: the Settings tab is split into three sections: Basic Settings, After Submission, and Email. The Fields, Settings, and Preview tabs can be switched with the arrow keys, Home, and End
+* Improved: the side columns of the form editor stay in view while you scroll, and on phones the field settings open as a sheet from the bottom of the screen
+* Improved: on phones, the form list shows each form as a card, and Refresh and "Import from another plugin" move into a "More actions" menu. A copy button is added next to each shortcode
+* Improved: after you close the consent notice in the form editor, it folds into a one-line button next to the tabs. The choice is remembered for each form
+* Fixed: error messages and notices from the server on admin screens now use the language in your profile instead of the site language. Text saved for visitors, such as the default text of a new form, still uses the site language
+* Fixed: the "Add to Page" upgrade notice in the narrow right column of the form editor no longer breaks its text into a vertical strip
+* Changed: the plugin description now starts from the built-in inbox that stores every submission
+
 = 1.11.0 =
 * Security: field labels on the confirmation screen are now escaped before they are inserted into the page, so a label containing HTML entities can no longer run as markup
 * Changed: fields without a character limit now have a default limit: 10,000 characters for multi-line text and 1,000 characters for other inputs. Limits set in the form builder still take priority. Email fields are always limited to 254 characters
@@ -288,6 +301,9 @@ Yes. Email security@spiraledge.jp. Please do not post security issues in the sup
 * Full GPL v2 license
 
 == Upgrade Notice ==
+
+= 1.12.0 =
+Adds merge names for fields and buttons to insert merge tags into emails, and applies field settings to the form as you edit. Existing forms get merge names automatically, and existing tags keep working.
 
 = 1.11.0 =
 Security fix for the confirmation screen, and a default character limit for fields that had none. Updating is recommended.
